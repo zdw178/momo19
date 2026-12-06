@@ -292,7 +292,7 @@
   function showMemoryDetails(index, withMotion) {
     const memory = memories[index];
     memoryNote.dataset.city = memory.city;
-    memoryImage.src = 'assets/' + memory.city + '-memory.webp';
+    memoryImage.src = './' + memory.city + '-memory.webp';
     memoryImage.alt = memory.photo;
     memoryTitle.textContent = memory.title;
     memoryCopy.textContent = memory.copy;

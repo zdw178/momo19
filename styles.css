@@ -86,7 +86,7 @@ body { margin: 0; background: #1d120f; }
     transform: translateX(-50%);
     border: 1px solid #cab392;
     border-radius: 3px;
-    background: #fffaea url("assets/paper-grain.webp");
+    background: #fffaea url("./paper-grain.webp");
     background-blend-mode: multiply;
     box-shadow: 2px 6px 10px #68473233;
   }
@@ -147,7 +147,7 @@ body { margin: 0; background: #1d120f; }
     border-radius: 3px 7px 7px 3px;
     background:
       linear-gradient(175deg, #554237, #231e1b 48%, #35251e 79%, #5e4430),
-      url("assets/paper-grain.webp");
+      url("./paper-grain.webp");
     background-blend-mode: multiply;
     mask:
       linear-gradient(#000 0 0) center / 100% calc(100% - 30px) no-repeat,
@@ -341,7 +341,7 @@ body { background: #eee3cc; }
 #birthday-mobile .site-header a:focus-visible { outline-color: var(--wine); }
 #birthday-mobile .site-header a[aria-current] { color: var(--wine); }
 #birthday-mobile .scene {
-  background-image: url("assets/paper-grain.webp");
+  background-image: url("./paper-grain.webp");
   background-blend-mode: multiply;
 }
 #birthday-mobile h1, #birthday-mobile .scene:not(.cover) h2 {
@@ -390,7 +390,7 @@ body { background: #eee3cc; }
   flex-shrink: 0;
   width: 100%;
   aspect-ratio: 1;
-  background: url("assets/paper-props.webp") no-repeat 0 0 / 300% 200%;
+  background: url("./paper-props.webp") no-repeat 0 0 / 300% 200%;
   mix-blend-mode: multiply;
 }
 #birthday-mobile .prop-mailbox { background-position: 50% 0; }
@@ -494,7 +494,7 @@ body { background: #eee3cc; }
   position: relative;
   padding: clamp(20px, 3.2vw, 44px);
   gap: 14px;
-  background: #fff9e9 url("assets/paper-grain.webp");
+  background: #fff9e9 url("./paper-grain.webp");
   background-blend-mode: multiply;
 }
 #birthday-mobile #greeting .letter h2 {
@@ -548,7 +548,7 @@ body { background: #eee3cc; }
 }
 #birthday-mobile .travel-route {
   height: clamp(235px, 27vw, 385px);
-  background: #f6eedb url("assets/travel-map.webp") center / cover no-repeat;
+  background: #f6eedb url("./travel-map.webp") center / cover no-repeat;
   color: #7d4b42;
   transform: rotate(-1deg);
 }
@@ -857,7 +857,7 @@ body { background: #eee3cc; }
   gap: 19px;
   min-height: 280px;
   padding: 26px 16px;
-  background: url("assets/paper-grain.webp"), linear-gradient(145deg, #cd9b69, #a56744);
+  background: url("./paper-grain.webp"), linear-gradient(145deg, #cd9b69, #a56744);
   background-blend-mode: multiply;
 }
 #birthday-mobile .phone-radio-disc {
