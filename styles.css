@@ -1,0 +1,991 @@
+body { margin: 0; background: #1d120f; }
+#birthday-mobile {
+    --ink: #30241f;
+    --wine: #752a36;
+    --paper: #f8efdd;
+    --line: #b39a7b;
+    box-sizing: border-box;
+    isolation: isolate;
+    color: var(--ink);
+    font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  }
+  #birthday-mobile *, #birthday-mobile *::before, #birthday-mobile *::after { box-sizing: border-box; }
+  #birthday-mobile [hidden] { display: none !important; }
+  #birthday-mobile .birthday-paper {
+    background-color: var(--paper);
+  }
+  #birthday-mobile .postmark {
+    position: absolute;
+    inset: 32px var(--page-gutter) auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid #b39a7b85;
+    padding-bottom: 12px;
+    color: #75473f;
+    font: 500 12px/16px system-ui, sans-serif;
+    letter-spacing: .12em;
+  }
+  #birthday-mobile .scene {
+    position: relative;
+    --page-gutter: max(40px, calc((100vw - 1120px) / 2));
+    min-height: calc(100svh - 64px);
+    padding: 100px var(--page-gutter) 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    text-align: center;
+  }
+  #birthday-mobile .scene[data-scene="1"] { background-color: #f4e4d8; }
+  #birthday-mobile .scene[data-scene="2"] { background-color: #efe3cd; }
+  #birthday-mobile .scene[data-scene="3"] { background-color: #f1e5cb; gap: 16px; }
+  #birthday-mobile .scene[data-scene="4"] { background-color: #f7ebd4; }
+  #birthday-mobile .scene[data-scene="5"] { background-color: #eae4d3; gap: 12px; }
+  #birthday-mobile .scene[data-scene="6"] { background-color: #f3e1d5; gap: 16px; }
+  #birthday-mobile h2 { font-family: inherit; font-size: 36px; line-height: 40px; font-weight: 600; letter-spacing: .04em; text-wrap: balance; margin: 0; }
+  #birthday-mobile p { margin: 0; }
+  #birthday-mobile button { color: inherit; font: inherit; cursor: pointer; }
+  #birthday-mobile button:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
+  #birthday-mobile .hint { color: #75473f; font: 400 14px/20px system-ui, sans-serif; }
+  #birthday-mobile .art-button { flex-shrink: 0; transition: transform 300ms cubic-bezier(.22,1,.36,1); }
+  #birthday-mobile .art-button:hover { transform: rotate(3deg) scale(1.03); }
+  #birthday-mobile .art-button:active { transform: scale(.96); }
+  #birthday-mobile .envelope {
+    position: relative;
+    display: block;
+    width: min(100%, 470px);
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    perspective: 700px;
+    transform: rotate(-6deg);
+  }
+  #birthday-mobile .envelope-art {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 50svh;
+    object-fit: contain;
+    filter: drop-shadow(6px 13px 10px #77563c60);
+  }
+  #birthday-mobile .envelope-insert {
+    position: absolute;
+    top: 24%;
+    left: 50%;
+    display: grid;
+    align-content: center;
+    gap: 10px;
+    width: 67%;
+    height: 58%;
+    padding: 16px 20px;
+    opacity: 0;
+    transform: translateX(-50%);
+    border: 1px solid #cab392;
+    border-radius: 3px;
+    background: #fffaea url("assets/paper-grain.webp");
+    background-blend-mode: multiply;
+    box-shadow: 2px 6px 10px #68473233;
+  }
+  #birthday-mobile .envelope-insert span { height: 1px; background: #b39378; }
+  #birthday-mobile .envelope-insert span:last-child { width: 63%; }
+  #birthday-mobile .envelope-art,
+  #birthday-mobile .envelope-insert,
+  #birthday-mobile .mailbox-letter { will-change: transform, opacity; }
+  #birthday-mobile .letter {
+    background: #fff9e9;
+    border: 1px solid var(--line);
+    text-align: start;
+    width: min(100%, 290px);
+    padding: 24px;
+    display: grid;
+    gap: 16px;
+    box-shadow: 4px 5px #895b3720;
+  }
+  #birthday-mobile .letter p { font-size: 16px; line-height: 24px; text-wrap: pretty; }
+  #birthday-mobile .action, #birthday-mobile .reveal { min-height: 44px; padding: 8px 16px; font: 500 14px/20px system-ui, sans-serif; }
+  #birthday-mobile .action { background: var(--wine); color: #fff9e9; border: 1px solid var(--wine); border-radius: 6px; }
+  #birthday-mobile .reveal { border: 0; background: transparent; color: var(--wine); text-decoration: underline; }
+  #birthday-mobile .travel-route {
+    width: min(100%, 280px);
+    height: 160px;
+    position: relative;
+    border: 1px solid #bfaa84;
+    background: #fff7e5;
+    color: #677b70;
+    box-shadow: 3px 4px #895b3720;
+  }
+  #birthday-mobile .travel-route svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #birthday-mobile .travel-stop {
+    position: absolute;
+    min-width: 50px;
+    min-height: 44px;
+    transform: translate(-50%, -50%);
+    border: 1px solid #977e65;
+    border-radius: 50%;
+    background: #fff6df;
+    color: #4e352a;
+    font: 500 14px/20px system-ui, sans-serif;
+  }
+  #birthday-mobile .travel-stop[aria-pressed="true"] { background: var(--wine); border-color: var(--wine); color: #fff9e9; }
+  #birthday-mobile [data-memory="0"] { left: 78%; top: 41%; }
+  #birthday-mobile [data-memory="1"] { left: 24%; top: 69%; }
+  #birthday-mobile [data-memory="2"] { left: 43%; top: 25%; }
+  #birthday-mobile .travel-note { min-height: 76px; width: min(100%, 280px); text-align: start; }
+  #birthday-mobile .travel-note h3 { margin: 0 0 4px; color: var(--wine); font-size: 16px; line-height: 24px; font-weight: 600; }
+  #birthday-mobile .travel-note p, #birthday-mobile .wardrobe-note { font-size: 16px; line-height: 24px; }
+  #birthday-mobile .film { margin: 0; width: min(100%, 272px); }
+  #birthday-mobile .film-print {
+    display: grid;
+    /* The three portrait ratios and the fourth photo's ratio after rotation. */
+    grid-template-columns: minmax(0, .714286fr) minmax(0, .749707fr) minmax(0, .5625fr) minmax(0, 1.777778fr);
+    gap: var(--film-frame-gap);
+    padding: var(--film-rail) var(--film-edge);
+    border-radius: 3px 7px 7px 3px;
+    background:
+      linear-gradient(175deg, #554237, #231e1b 48%, #35251e 79%, #5e4430),
+      url("assets/paper-grain.webp");
+    background-blend-mode: multiply;
+    mask:
+      linear-gradient(#000 0 0) center / 100% calc(100% - 30px) no-repeat,
+      linear-gradient(#000 0 0) top / 100% 5px no-repeat,
+      linear-gradient(#000 0 0) bottom / 100% 5px no-repeat,
+      repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 18px) center top 4px / 100% 12px no-repeat,
+      repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 18px) center bottom 4px / 100% 12px no-repeat;
+    transform-origin: left center;
+  }
+  #birthday-mobile .film-frame {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: #332b25;
+    opacity: .8;
+  }
+  #birthday-mobile .film-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid #9b7553;
+    pointer-events: none;
+  }
+  #birthday-mobile .film-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+  #birthday-mobile .film-frame-sideways { container-type: size; }
+  #birthday-mobile .film-frame-sideways img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100cqh;
+    height: 100cqw;
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+  #birthday-mobile .film-frame:hover { opacity: 1; }
+  #birthday-mobile .film-frame[aria-pressed="true"] { opacity: 1; }
+  #birthday-mobile .film-frame[aria-pressed="true"]::after { border-color: #f2c996; }
+  #birthday-mobile .film-frame:focus-visible { outline-color: #f2c996; outline-offset: -5px; }
+  #birthday-mobile .film-caption { min-height: 48px; padding-top: 8px; font-size: 14px; line-height: 20px; }
+  #birthday-mobile .film-controls { display: flex; align-items: center; gap: 16px; font: 500 14px/20px system-ui, sans-serif; }
+  #birthday-mobile .film-controls button { min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 50%; background: #fbf2df; }
+  #birthday-mobile .film-controls button:disabled { opacity: .5; cursor: default; }
+  #birthday-mobile .wardrobe { position: relative; width: 168px; height: 176px; perspective: 380px; background-color: #512e27; border: 6px solid #744135; border-radius: 8px 8px 2px 2px; }
+  #birthday-mobile .wardrobe-interior { position: absolute; inset: 0; background: #dcc4a4; }
+  #birthday-mobile .wardrobe[data-open="false"] .wardrobe-interior { visibility: hidden; }
+  #birthday-mobile .wardrobe-door { position: absolute; inset: 0 auto 0 0; width: 50%; border: 2px solid #9d5d46; background: #b87556; transition: transform 500ms cubic-bezier(.22,1,.36,1); transform-origin: left; }
+  #birthday-mobile .door-right { left: 50%; transform-origin: right; }
+  #birthday-mobile .wardrobe-door::before, #birthday-mobile .wardrobe-door::after { content: ""; position: absolute; }
+  #birthday-mobile .wardrobe-door::before { inset: 9px; border: 1px solid #754135; }
+  #birthday-mobile .wardrobe-door::after { top: 46%; right: 12px; width: 5px; height: 16px; background: #f6cb85; border-radius: 4px; }
+  #birthday-mobile .door-right::after { right: auto; left: 12px; }
+  #birthday-mobile .wardrobe[data-open="true"] .door-left { transform: rotateY(-110deg); }
+  #birthday-mobile .wardrobe[data-open="true"] .door-right { transform: rotateY(110deg); }
+  #birthday-mobile .wardrobe-note { min-height: 48px; }
+  @media (prefers-reduced-motion: reduce) {
+    #birthday-mobile .art-button, #birthday-mobile .wardrobe-door { transition: none; }
+  }
+
+#birthday-mobile .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #211510;
+  color: #f5e5cf;
+  border-bottom: 1px solid #533b30;
+}
+#birthday-mobile .header-inner {
+  width: min(100% - 80px, 1200px);
+  min-height: 63px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+#birthday-mobile .site-header a { color: inherit; text-decoration: none; }
+#birthday-mobile .site-header a:hover { text-decoration: underline; text-underline-offset: 4px; }
+#birthday-mobile .site-header a[aria-current] { text-decoration: underline; text-underline-offset: 5px; }
+#birthday-mobile .wordmark { font-size: 18px; line-height: 28px; letter-spacing: .16em; white-space: nowrap; }
+#birthday-mobile nav { display: flex; gap: 32px; font: 400 14px/20px system-ui, sans-serif; }
+#birthday-mobile .site-header a:focus-visible, #birthday-mobile .cover-action:focus-visible { outline: 2px solid #f3d6b3; outline-offset: 4px; }
+
+#birthday-mobile .cover {
+  --page-gutter: max(40px, calc((100vw - 1200px) / 2));
+  min-height: calc(100svh - 64px);
+  background-color: #211510;
+  color: #f5e5cf;
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+  padding: 48px var(--page-gutter) 64px;
+  text-align: start;
+}
+#birthday-mobile .cover-copy { display: grid; justify-items: start; gap: 24px; }
+#birthday-mobile .cover-kicker { color: #d9a584; font: 500 14px/20px system-ui, sans-serif; letter-spacing: .24em; }
+#birthday-mobile h1 {
+  margin: 0;
+  font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  font-size: clamp(36px, 4.6vw, 72px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+#birthday-mobile .cover-deck { color: #dbc2ad; font-size: 18px; line-height: 28px; }
+#birthday-mobile .cover .cover-action {
+  border-radius: 4px;
+  border-color: #e5c4a5;
+  background: #e5c4a5;
+  color: #351e16;
+  padding-inline: 24px;
+}
+#birthday-mobile .cover-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 48% 50%;
+  display: block;
+  border: 1px solid #825035;
+  box-shadow: 12px 12px #492c21;
+}
+
+#birthday-mobile .scene:not(.cover) h2 { font-size: clamp(36px, 4.5vw, 64px); line-height: 1.13; }
+#birthday-mobile .scene:not(.cover) .action:hover { background-color: #5d1f29; }
+#birthday-mobile .cover .cover-action:hover { background-color: #f1d5b7; }
+#birthday-mobile .scene .hint, #birthday-mobile .film-caption { font-size: 16px; line-height: 24px; }
+#birthday-mobile .postmark { font-size: 14px; line-height: 20px; }
+#birthday-mobile .letter { width: min(100%, 548px); padding: clamp(24px, 5vw, 64px); gap: 24px; }
+#birthday-mobile .letter p, #birthday-mobile .travel-note p { font-size: 18px; line-height: 28px; }
+#birthday-mobile .travel-route { width: 100%; height: clamp(216px, 24vw, 310px); }
+#birthday-mobile .travel-note { width: 100%; min-height: auto; }
+#birthday-mobile .travel-note h3 { font-size: 20px; line-height: 28px; }
+#birthday-mobile .film { width: 100%; }
+#birthday-mobile .wardrobe { width: 208px; height: 220px; }
+
+@media (min-width: 800px) {
+  #birthday-mobile [data-scene="1"],
+  #birthday-mobile [data-scene="3"],
+  #birthday-mobile [data-scene="5"] {
+    display: grid;
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+    grid-template-rows: 1fr auto 1fr;
+    gap: 24px 64px;
+    align-items: center;
+    justify-items: start;
+    text-align: start;
+  }
+  #birthday-mobile [data-scene="1"] h2,
+  #birthday-mobile [data-scene="3"] h2,
+  #birthday-mobile [data-scene="5"] h2 { grid-area: 1 / 1; align-self: end; }
+  #birthday-mobile [data-scene="1"] .hint,
+  #birthday-mobile .travel-note,
+  #birthday-mobile .film-controls { grid-area: 2 / 1; }
+  #birthday-mobile [data-scene="5"] .action { grid-area: 3 / 1; align-self: start; }
+  #birthday-mobile .envelope,
+  #birthday-mobile .travel-route,
+  #birthday-mobile .film { grid-area: 1 / 2 / 4; justify-self: center; }
+}
+
+@media (max-width: 799px) {
+  #birthday-mobile .header-inner { width: calc(100% - 40px); min-height: 55px; gap: 12px; }
+  #birthday-mobile nav { flex-wrap: wrap; gap: 4px clamp(8px, 2vw, 24px); }
+  #birthday-mobile .wordmark { font-size: 16px; letter-spacing: .08em; }
+  #birthday-mobile .scene, #birthday-mobile .cover { --page-gutter: 24px; min-height: calc(100svh - 56px); }
+  #birthday-mobile .cover { grid-template-columns: 1fr; min-height: 0; gap: 32px; padding-top: 40px; }
+  #birthday-mobile h1 { font-size: clamp(40px, 7vw, 60px); }
+  #birthday-mobile .cover-photo { aspect-ratio: 3/2; box-shadow: 6px 6px #492c21; }
+  #birthday-mobile .travel-note { text-align: center; }
+}
+
+/* The desk and its paper cut-outs stay in place while the reader turns pages. */
+body { background: #eee3cc; }
+#birthday-mobile {
+  --ink: #362e25;
+  --wine: #8c373c;
+  --paper: #f5eddc;
+  --line: #b8a589;
+}
+#birthday-mobile .site-header {
+  background: #f5eddc;
+  color: var(--ink);
+  border-color: #cdbda4;
+}
+#birthday-mobile .site-header a:focus-visible { outline-color: var(--wine); }
+#birthday-mobile .site-header a[aria-current] { color: var(--wine); }
+#birthday-mobile .scene {
+  background-image: url("assets/paper-grain.webp");
+  background-blend-mode: multiply;
+}
+#birthday-mobile h1, #birthday-mobile .scene:not(.cover) h2 {
+  font-family: KaiTi, "STKaiti", "Songti SC", serif;
+  font-weight: 700;
+  text-wrap: balance;
+}
+#birthday-mobile .cover {
+  display: flex;
+  min-height: calc(100svh - 64px);
+  justify-content: center;
+  gap: 12px;
+  padding: 32px var(--page-gutter) 40px;
+  background-color: #f5eddc;
+  color: var(--ink);
+  text-align: center;
+}
+#birthday-mobile .cover-copy { justify-items: center; gap: 8px; }
+#birthday-mobile .cover-deck { color: #674f40; }
+#birthday-mobile .cover-props {
+  width: min(100%, 880px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  justify-items: center;
+}
+#birthday-mobile .cover-prop,
+#birthday-mobile .film-spool {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--wine);
+}
+#birthday-mobile .cover-prop {
+  width: min(100%, 330px, 43svh);
+  min-width: 0;
+  cursor: pointer;
+}
+#birthday-mobile .paper-prop {
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  background: url("assets/paper-props.webp") no-repeat 0 0 / 300% 200%;
+  mix-blend-mode: multiply;
+}
+#birthday-mobile .prop-mailbox { background-position: 50% 0; }
+#birthday-mobile .prop-envelope { background-position: 50% 100%; }
+#birthday-mobile .cover-prop .mailbox-letter {
+  position: absolute;
+  width: min(35%, 116px);
+  height: auto;
+  top: 43%;
+  left: 15%;
+  filter: drop-shadow(2px 3px 2px #4f302b66);
+  pointer-events: none;
+  transform: rotate(-12deg);
+}
+#birthday-mobile .phone-prop .prop-phone {
+  transform-origin: 50% 22%;
+  animation: phone-ring 3.8s ease-in-out infinite;
+}
+#birthday-mobile .phone-cord {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 12%;
+  width: 5px;
+  border-left: 2px dashed var(--wine);
+  opacity: .8;
+}
+#birthday-mobile .prop-label {
+  padding: 8px 18px;
+  border: 1px solid var(--line);
+  background: #fff8eb;
+  font: 500 16px/24px system-ui, sans-serif;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #birthday-mobile .mailbox-letter { transition: translate 220ms ease-out; }
+  #birthday-mobile .mailbox-prop:hover .mailbox-letter { translate: 0 -6px; }
+}
+@keyframes phone-ring {
+  0%, 12%, 27%, 100% { rotate: 0deg; }
+  16%, 23% { rotate: -9deg; }
+  20% { rotate: 9deg; }
+}
+
+#birthday-mobile .birthday-cake {
+  display: grid;
+  grid-template-rows: auto 48px;
+  justify-items: center;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 390px);
+}
+#birthday-mobile .birthday-cake img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 15px #6b3f3626);
+}
+#birthday-mobile .birthday-cake .open-wish {
+  padding-inline: 24px;
+  border-radius: 999px;
+}
+#birthday-mobile .birthday-wish {
+  width: min(1360px, 100%);
+  height: min(940px, 100dvh);
+  max-width: calc(100% - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #8e6e76;
+  border-radius: 16px;
+  background: #1f1535;
+  overflow: hidden;
+}
+#birthday-mobile .birthday-wish[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+#birthday-mobile .birthday-wish::backdrop { background: #251825cb; }
+#birthday-mobile .birthday-wish-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px 12px;
+  background: #241831;
+}
+#birthday-mobile .close-wish {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #9f7d80;
+  border-radius: 999px;
+  color: #fff4e5;
+  background: #3f2945;
+}
+#birthday-mobile .close-wish:hover { background: #59364e; }
+#birthday-mobile .birthday-wish iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+#birthday-mobile #greeting .letter {
+  position: relative;
+  padding: clamp(20px, 3.2vw, 44px);
+  gap: 14px;
+  background: #fff9e9 url("assets/paper-grain.webp");
+  background-blend-mode: multiply;
+}
+#birthday-mobile #greeting .letter h2 {
+  font-size: clamp(25px, 2.6vw, 39px);
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+#birthday-mobile #greeting .letter p { font: 400 clamp(17px, 1.65vw, 23px)/1.65 KaiTi, STKaiti, serif; }
+#birthday-mobile #greeting .letter-quotes {
+  display: grid;
+  gap: 2px;
+  padding-left: 12px;
+  border-left: 2px solid #b68b6c;
+}
+#birthday-mobile #greeting .letter-quotes p { font-size: clamp(22px, 2.1vw, 29px); }
+#birthday-mobile .pencil-readable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#birthday-mobile .pencil-cluster,
+#birthday-mobile .pencil-glyph { display: inline-block; }
+#birthday-mobile .pencil-glyph { position: relative; }
+#birthday-mobile .pencil-hanzi {
+  width: 1em;
+  height: 1em;
+  vertical-align: -.14em;
+}
+#birthday-mobile .pencil-hanzi canvas { display: block; width: 100%; height: 100%; opacity: .9; }
+#birthday-mobile .pencil-symbol {
+  display: inline-block;
+  color: #4c433d;
+  font-weight: 400;
+}
+#birthday-mobile .pencil-active::after {
+  content: "";
+  position: absolute;
+  left: var(--pencil-x, 50%);
+  top: var(--pencil-y, 65%);
+  z-index: 1;
+  width: 22px;
+  height: 4px;
+  transform: rotate(-57deg);
+  transform-origin: 0 50%;
+  clip-path: polygon(0 50%, 25% 0, 100% 0, 100% 100%, 25% 100%);
+  background: linear-gradient(90deg, #443b36 0 10%, #dbbc93 10% 26%, #9d6b4a 26% 91%, #bd9484 91%);
+  pointer-events: none;
+}
+#birthday-mobile .travel-route {
+  height: clamp(235px, 27vw, 385px);
+  background: #f6eedb url("assets/travel-map.webp") center / cover no-repeat;
+  color: #7d4b42;
+  transform: rotate(-1deg);
+}
+#birthday-mobile .travel-stop {
+  box-shadow: 2px 3px #59433430;
+  border-radius: 4px;
+}
+#birthday-mobile .travel-note {
+  display: grid;
+  grid-template-columns: minmax(104px, .8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  background: #fff8e6;
+  border: 1px solid #cbb598;
+  padding: 16px;
+  box-shadow: 4px 5px #725b4024;
+}
+#birthday-mobile .travel-note .travel-order-hint {
+  margin-top: 8px;
+  color: var(--wine);
+  font-size: 14px;
+  line-height: 20px;
+}
+#birthday-mobile .travel-next {
+  position: absolute;
+  right: max(16px, calc(var(--page-gutter) - 8px));
+  bottom: 16px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--wine);
+  border-radius: 5px;
+  color: #fff9e9;
+  background: var(--wine);
+  font: 400 24px/1 system-ui, sans-serif;
+}
+#birthday-mobile .travel-next:hover { background: #5d1f29; }
+#birthday-mobile .memory-photo {
+  background: #f8edda;
+  padding: 5px 5px 12px;
+  box-shadow: 1px 3px 6px #725b4030;
+  transform: rotate(-2deg);
+}
+#birthday-mobile .memory-photo img {
+  display: block;
+  width: 100%;
+  height: clamp(126px, 15vw, 198px);
+  object-fit: contain;
+}
+#birthday-mobile [data-city="zhengzhou"] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+#birthday-mobile [data-city="zhengzhou"] .memory-photo { transform: rotate(-.8deg); }
+#birthday-mobile [data-city="zhengzhou"] .memory-photo img { height: auto; }
+#birthday-mobile .travel-couple {
+  position: absolute;
+  z-index: 1;
+  left: 77.857%;
+  top: 41.25%;
+  width: clamp(56px, 8vw, 115px);
+  transform: translate(-50%, calc(-100% - 17px));
+  pointer-events: none;
+}
+#birthday-mobile .travel-couple img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(2px 2px 1px #42392966);
+}
+#birthday-mobile .travel-couple.is-walking img {
+  animation: travel-step .36s ease-in-out infinite alternate;
+}
+@keyframes travel-step {
+  from { transform: translateY(0) rotate(-3deg); }
+  to { transform: translateY(-5px) rotate(3deg); }
+}
+#birthday-mobile .ticket-tray {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 24px);
+  width: min(100%, 760px);
+}
+#birthday-mobile .scratch-card {
+  border: 4px double #68568a;
+  border-radius: 12px;
+  padding: clamp(8px, 1.5vw, 16px);
+  background: #f0e6ef;
+  color: #4c3b6c;
+  box-shadow: 3px 5px #59433430;
+}
+#birthday-mobile .scratch-card:nth-child(2) { background: #f3e1da; border-color: #99615e; color: #75443e; }
+#birthday-mobile .scratch-card:nth-child(3) { background: #e7ebdd; border-color: #617d62; color: #465840; }
+#birthday-mobile .scratch-heading { display: block; margin-bottom: 10px; font-size: 15px; }
+#birthday-mobile .scratch-window {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(144px, 16vw, 205px);
+  overflow: hidden;
+  border: 1px solid #796a5956;
+  border-radius: 7px;
+  background: #fff8e9;
+}
+#birthday-mobile .scratch-blessing {
+  padding: 10px;
+  font: 700 clamp(17px, 2vw, 25px)/1.5 KaiTi, STKaiti, serif;
+}
+#birthday-mobile .scratch-window canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+#birthday-mobile .scratch-keyboard {
+  position: absolute;
+  clip-path: inset(50%);
+  border: 1px solid var(--wine);
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: #fff8e9;
+}
+#birthday-mobile .scratch-keyboard:focus-visible { clip-path: none; }
+#birthday-mobile .scratch-next { border-radius: 999px; }
+#birthday-mobile .site-header a[aria-disabled="true"] { opacity: .6; }
+#birthday-mobile .confetti { position: absolute; inset: 0; pointer-events: none; }
+#birthday-mobile .confetti span { position: absolute; left: 50%; top: 50%; width: 7px; height: 12px; }
+#birthday-mobile .film-assembly {
+  --cartridge-width: clamp(72px, 15vw, 216px);
+  --film-height: calc(var(--cartridge-width) * 1.04);
+  --film-overlap: calc(var(--cartridge-width) * -.075);
+  --film-frame-gap: clamp(3px, .6vw, 7px);
+  --film-rail: clamp(16px, 1.6vw, 22px);
+  --film-edge: 8px;
+  /* Cap the common photo height so the strip stays within the cartridge. */
+  --film-max-width: calc((var(--film-height) - 2 * var(--film-rail)) * 3.804271 + 3 * var(--film-frame-gap) + 2 * var(--film-edge));
+  display: grid;
+  grid-template-columns: var(--cartridge-width) minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  max-width: calc(var(--cartridge-width) + var(--film-overlap) + var(--film-max-width));
+}
+#birthday-mobile .film-spool {
+  width: 100%;
+  z-index: 1;
+}
+#birthday-mobile .film-spool img {
+  display: block;
+  width: 100%;
+  height: auto;
+  clip-path: polygon(
+    8% 15%, 14% 13%, 34% 12%, 36% 6%, 39% 3.5%, 44% 2.9%, 66% 3.1%,
+    69% 4.5%, 72% 12.8%, 88% 12.8%, 93% 12.2%, 96% 14%, 96% 72%,
+    93% 88%, 92% 93%, 89.5% 95%, 77% 96.4%, 58% 96.7%, 39% 96%,
+    20% 94.7%, 14% 93.4%, 10% 91%, 8% 87%
+  );
+}
+#birthday-mobile .film-spool .prop-label {
+  min-height: 40px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+#birthday-mobile .film-spool:hover .prop-label { border-color: var(--wine); }
+#birthday-mobile .film-spool[aria-disabled="true"] { cursor: default; }
+#birthday-mobile .film-controls button {
+  color: #674232;
+  font-size: 19px;
+}
+#birthday-mobile .film-controls button:enabled:hover {
+  border-color: var(--wine);
+  background: #f1dec8;
+}
+#birthday-mobile .film-next {
+  padding-inline: 22px;
+  border-radius: 999px;
+}
+#birthday-mobile .film {
+  grid-area: auto;
+  justify-self: stretch;
+  width: auto;
+  min-width: 0;
+  max-width: var(--film-max-width);
+  margin-left: var(--film-overlap);
+  margin-top: calc(var(--cartridge-width) * .11);
+}
+#birthday-mobile .film-transport {
+  position: relative;
+  overflow: clip;
+  overflow-clip-margin: 9px;
+}
+#birthday-mobile .film-curl {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#birthday-mobile .film-curl::before,
+#birthday-mobile .film-curl::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: clamp(15px, 3vw, 42px);
+  transform: translateX(-50%);
+}
+#birthday-mobile .film-curl::before {
+  top: -5px;
+  bottom: -4px;
+  border: 1px solid #553827;
+  border-radius: 48% / 3%;
+  background: linear-gradient(90deg, #2a1c17, #634431 34%, #ab8056 56%, #543727 84%, #291b15);
+  box-shadow: 5px 3px 12px #3e2a235c;
+}
+#birthday-mobile .film-curl::after {
+  top: -6px;
+  height: 10px;
+  border: 1px solid #b38960;
+  border-radius: 50%;
+  background: repeating-radial-gradient(ellipse, #39271f 0 1px, #9a6c49 2px 3px);
+}
+#birthday-mobile .film-assembly.is-rolling .film-caption,
+#birthday-mobile .film-assembly.is-rolling ~ .film-controls,
+#birthday-mobile .film-assembly.is-rolling ~ .film-next { visibility: hidden; }
+#birthday-mobile .film-assembly:has(.film[hidden])::after {
+  content: "";
+  width: clamp(28px, 7vw, 96px);
+  height: calc(var(--film-height) * .88);
+  margin-left: var(--film-overlap);
+  margin-top: -22px;
+  background: linear-gradient(160deg, #49382e, #26201a);
+  clip-path: polygon(0 0, 100% 0, 100% 65%, 75% 71%, 68% 100%, 0 100%);
+}
+#birthday-mobile .wardrobe-gift {
+  width: min(1120px, calc(100% - 32px));
+  height: min(900px, calc(100% - 28px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid #b89f83;
+  border-radius: 12px;
+  background: #fff8ee;
+  box-shadow: 0 24px 72px #2b1b1360;
+  overflow: hidden;
+  transform-origin: top left;
+}
+#birthday-mobile .wardrobe-gift[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+#birthday-mobile .wardrobe-gift::backdrop { background: #2f231bb8; }
+#birthday-mobile .wardrobe-gift.is-entering::backdrop {
+  animation: gift-backdrop 1080ms 240ms cubic-bezier(.22,1,.36,1) both;
+}
+#birthday-mobile .wardrobe-gift.is-entering iframe { pointer-events: none; }
+#birthday-mobile .wardrobe-gift.is-entering .wardrobe-gift-close { visibility: hidden; }
+@keyframes gift-backdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+#birthday-mobile .wardrobe-gift-bar {
+  display: flex;
+  justify-content: end;
+  padding: 8px 12px;
+  background: #fff8ee;
+  border-bottom: 1px solid #dfcbba;
+}
+#birthday-mobile .wardrobe-gift-close {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid #b89f83;
+  border-radius: 4px;
+  color: var(--wine);
+  background: #fffdf8;
+}
+#birthday-mobile .wardrobe-gift iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+#birthday-mobile .phone-radio {
+  width: min(690px, calc(100% - 28px));
+  max-width: none;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #b89973;
+  border-radius: 26px;
+  color: #3d2c24;
+  background: #fff5e4;
+  box-shadow: 0 24px 75px #35221863;
+}
+#birthday-mobile .phone-radio[open] {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+}
+#birthday-mobile .phone-radio::backdrop { background: #3c281eb2; }
+#birthday-mobile .phone-radio-art {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 19px;
+  min-height: 280px;
+  padding: 26px 16px;
+  background: url("assets/paper-grain.webp"), linear-gradient(145deg, #cd9b69, #a56744);
+  background-blend-mode: multiply;
+}
+#birthday-mobile .phone-radio-disc {
+  width: min(140px, 90%);
+  aspect-ratio: 1;
+  border: 5px double #edc996;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #543527;
+  box-shadow: 1px 4px 9px #523b2f69;
+}
+#birthday-mobile .phone-radio-disc img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: phone-photo-spin 12s linear infinite paused;
+}
+#birthday-mobile .phone-radio[data-playing="true"] .phone-radio-disc img {
+  animation-play-state: running;
+}
+@keyframes phone-photo-spin {
+  to { transform: rotate(1turn); }
+}
+#birthday-mobile .phone-radio-lights {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 25px;
+}
+#birthday-mobile .phone-radio-lights span {
+  width: 4px;
+  height: 17px;
+  border-radius: 8px;
+  background: #ffdc9e;
+  box-shadow: 0 0 5px #ffc67d94;
+  transform: scaleY(.33);
+}
+#birthday-mobile .phone-radio[data-playing="true"] .phone-radio-lights span {
+  animation: phone-radio-pulse .74s ease-in-out infinite alternate;
+}
+#birthday-mobile .phone-radio-lights span:nth-child(even) { animation-delay: -.3s; }
+#birthday-mobile .phone-radio-lights span:nth-child(3) { animation-delay: -.5s; }
+@keyframes phone-radio-pulse {
+  from { transform: scaleY(.35); }
+  to { transform: scaleY(1.4); }
+}
+#birthday-mobile .phone-radio-content {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 58px clamp(18px, 4vw, 38px) 32px;
+}
+#birthday-mobile .phone-radio h2 { font: 700 38px/1.1 KaiTi, STKaiti, serif; }
+#birthday-mobile .phone-radio-note { color: #674d3e; line-height: 1.6; }
+#birthday-mobile .phone-radio-controls { display: flex; align-items: center; gap: 12px; }
+#birthday-mobile .phone-play,
+#birthday-mobile .phone-hangup { border-radius: 999px; min-height: 42px; font: 500 14px/20px system-ui, sans-serif; }
+#birthday-mobile .phone-play {
+  padding: 8px 16px;
+  background: #803c37;
+  border: 1px solid #803c37;
+  color: #fff7e4;
+  white-space: nowrap;
+}
+#birthday-mobile .phone-play:hover { background: #672d2a; }
+#birthday-mobile .phone-hangup {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding-inline: 13px;
+  color: #70483a;
+  background: #f7e7cf;
+  border: 1px solid #bfa17d;
+}
+#birthday-mobile .phone-radio-track { flex: 1; min-width: 0; }
+#birthday-mobile .phone-seek { width: 100%; margin: 0; accent-color: #8c4239; cursor: pointer; }
+#birthday-mobile .phone-radio-time {
+  display: flex;
+  justify-content: space-between;
+  color: #6a4c3a;
+  font: 500 12px/16px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#birthday-mobile .phone-error { color: var(--wine); font-size: 14px; }
+@media (max-width: 540px) {
+  #birthday-mobile .ticket-tray { grid-template-columns: minmax(0, 1fr); max-width: 300px; }
+  #birthday-mobile .phone-radio[open] { grid-template-columns: minmax(0, 1fr); }
+  #birthday-mobile .phone-radio-art { min-height: 0; padding: 19px; gap: 7px; }
+  #birthday-mobile .phone-radio-disc { width: 84px; }
+  #birthday-mobile .phone-radio-content { padding-top: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #birthday-mobile .phone-radio[data-playing="true"] .phone-radio-lights span { animation: none; }
+  #birthday-mobile .phone-radio-disc img { animation: none; }
+}
+
+@media (min-width: 800px) {
+  #birthday-mobile #greeting {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-content: center;
+    justify-items: center;
+    gap: 24px 56px;
+  }
+  #birthday-mobile #greeting .birthday-cake { grid-area: 1 / 1 / 3; align-self: center; }
+  #birthday-mobile #greeting > .action { grid-column: 2; }
+  #birthday-mobile #album {
+    --page-gutter: max(32px, calc((100vw - 1320px) / 2));
+    display: flex;
+    text-align: center;
+    gap: 14px;
+  }
+  #birthday-mobile #album .film-assembly {
+    --cartridge-width: clamp(120px, min(18vw, max(216px, 30svh)), 266px);
+  }
+  #birthday-mobile #album h2, #birthday-mobile #album .film-next { align-self: center; }
+}
+@media (max-width: 799px) {
+  #birthday-mobile .cover { min-height: calc(100svh - 56px); gap: 24px; }
+  #birthday-mobile .cover-prop .mailbox-letter { width: 30%; left: 24%; }
+  #birthday-mobile .birthday-cake { width: min(68%, 250px); }
+  #birthday-mobile .travel-note { text-align: start; gap: 12px; padding: 12px; }
+  #birthday-mobile .travel-note p { font-size: 16px; line-height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #birthday-mobile .phone-prop .prop-phone { animation: none; }
+  #birthday-mobile .travel-couple.is-walking img { animation: none; }
+}

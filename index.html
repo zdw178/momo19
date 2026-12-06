@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一封可以拆开、翻看和分享回忆的互动生日来信。">
+  <meta name="robots" content="noindex">
+  <title>生日来信</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="pencil-strokes.js" defer></script>
+  <script src="pencil.js" defer></script>
+  <script src="birthday.js" defer></script>
+</head>
+<body>
+<div id="birthday-mobile">
+<header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#cover">生日来信</a>
+      <nav aria-label="章节">
+        <a href="#letter">来信</a>
+        <a href="#travel">回忆</a>
+        <a href="#surprise">惊喜</a>
+        <a href="#album">相册</a>
+        <a href="#finale">彩蛋</a>
+      </nav>
+    </div>
+  </header>
+  <main class="birthday-paper" aria-label="生日贺卡">
+    <section id="cover" class="scene cover" data-scene="0">
+      <div class="cover-copy">
+        <h1>今天，有你的信。</h1>
+        <p class="cover-deck">也有人打来电话，想第一个祝你生日快乐。</p>
+      </div>
+      <div class="cover-props">
+        <button class="cover-prop phone-prop" type="button" aria-haspopup="dialog" aria-controls="phone-radio" aria-label="接听电话">
+          <span class="phone-cord" aria-hidden="true"></span>
+          <span class="paper-prop prop-phone" aria-hidden="true"></span>
+        </button>
+        <button class="cover-prop mailbox-prop" type="button" data-go="1" aria-label="从邮箱取出信封">
+          <span class="paper-prop prop-mailbox" aria-hidden="true"></span>
+          <img class="mailbox-letter" src="assets/stamped-envelope.webp" width="1000" height="666" alt="" aria-hidden="true">
+        </button>
+      </div>
+    </section>
+
+    <section class="scene" id="letter" data-scene="1" hidden>
+      <header class="postmark"><span>生日来信</span><span>信封</span></header>
+      <h2>有一封信<br>想亲手交给你</h2>
+      <button class="art-button envelope" type="button" data-go="2" aria-label="拆开信封">
+        <span class="envelope-insert" aria-hidden="true"><span></span><span></span><span></span></span>
+        <img class="envelope-art" src="assets/stamped-envelope.webp" width="1000" height="666" alt="">
+      </button>
+      <p class="hint">点信封，拆开生日来信</p>
+    </section>
+
+    <section class="scene" id="greeting" data-scene="2" hidden>
+      <header class="postmark"><span>生日来信</span><span>祝福</span></header>
+      <div class="birthday-cake">
+        <img src="assets/wish-cake.webp" width="800" height="760" alt="点着蜡烛的三层生日蛋糕">
+        <button class="action open-wish" type="button" aria-haspopup="dialog" aria-controls="birthday-wish" hidden>许个愿吧</button>
+      </div>
+      <div class="letter">
+        <h2 data-pencil>世界上最好的陌陌，祝你19岁生日快乐！</h2>
+        <p data-pencil>很高兴能在今年遇见你，谢谢你陪我度过这大半年。</p>
+        <p data-pencil>想用很多话来证明你在我心中有多重要，但我最想说的，只有两句：</p>
+        <div class="letter-quotes">
+          <p data-pencil data-pencil-slow>“平平安安就好”</p>
+          <p data-pencil data-pencil-slow>“一直在我身边”。</p>
+        </div>
+      </div>
+      <button class="action" type="button" data-go="3">看看旅行回忆</button>
+    </section>
+
+    <section class="scene" id="travel" data-scene="3" hidden>
+      <header class="postmark"><span>生日来信</span><span>旅行手账</span></header>
+      <h2>一起走过的路</h2>
+      <div class="travel-route" role="group" aria-label="旅行路线示意，南京、武汉、郑州">
+        <svg viewBox="0 0 280 160" preserveAspectRatio="none" aria-hidden="true">
+          <path class="travel-leg" d="M218 66 C186 95 129 117 67 110" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
+          <path class="travel-leg" d="M67 110 C51 78 77 46 121 40" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
+        </svg>
+        <button type="button" class="travel-stop" data-memory="0" aria-pressed="true">1 南京</button>
+        <button type="button" class="travel-stop" data-memory="1" aria-pressed="false">2 武汉</button>
+        <button type="button" class="travel-stop" data-memory="2" aria-pressed="false">3 郑州</button>
+        <div class="travel-couple" aria-hidden="true"><img src="assets/travel-couple.webp" alt=""></div>
+      </div>
+      <div class="travel-note" aria-live="polite" data-city="nanjing">
+        <div class="memory-photo"><img src="assets/nanjing-memory.webp" alt="两个人牵着手"></div>
+        <div class="memory-text">
+          <h3 class="memory-title">第一站 · 南京</h3>
+          <p class="memory-copy">在这里，我们第一次见面，小心翼翼地牵起你的手，不会再放开。</p>
+          <p class="travel-order-hint" hidden>先到武汉，再走到郑州。</p>
+        </div>
+      </div>
+      <button class="travel-next" type="button" data-go="4" aria-label="下一页，挑一张好运卡" hidden>→</button>
+    </section>
+
+    <section class="scene" id="surprise" data-scene="4" hidden>
+      <header class="postmark"><span>生日来信</span><span>惊喜</span></header>
+      <h2 tabindex="-1">今天的好运</h2>
+      <div class="ticket-tray" role="group" aria-label="三张生日祝福卡">
+        <article class="scratch-card">
+          <span class="scratch-heading">第一张</span>
+          <div class="scratch-window">
+            <p class="scratch-blessing" aria-hidden="true">愿你想做的事，都能从今天迈出第一步。</p>
+            <canvas width="320" height="260" aria-hidden="true"></canvas>
+            <button class="scratch-keyboard" type="button" aria-label="揭晓第一张祝福">揭晓这张祝福</button>
+          </div>
+        </article>
+        <article class="scratch-card">
+          <span class="scratch-heading">第二张</span>
+          <div class="scratch-window">
+            <p class="scratch-blessing" aria-hidden="true">愿你每天都能睡个香香软软的好觉</p>
+            <canvas width="320" height="260" aria-hidden="true"></canvas>
+            <button class="scratch-keyboard" type="button" aria-label="揭晓第二张祝福">揭晓这张祝福</button>
+          </div>
+        </article>
+        <article class="scratch-card">
+          <span class="scratch-heading">第三张</span>
+          <div class="scratch-window">
+            <p class="scratch-blessing" aria-hidden="true">愿我们新的一岁，多见几面，多拍几张合照。</p>
+            <canvas width="320" height="260" aria-hidden="true"></canvas>
+            <button class="scratch-keyboard" type="button" aria-label="揭晓第三张祝福">揭晓这张祝福</button>
+          </div>
+        </article>
+      </div>
+      <div class="confetti" aria-hidden="true"></div>
+      <p class="hint scratch-message" aria-live="polite">按住并拖动，擦开三张卡片 · 0 / 3</p>
+      <button class="action scratch-next" type="button" data-go="5" aria-label="下一页，去翻胶卷" hidden>去翻胶卷 →</button>
+    </section>
+
+    <section class="scene" id="album" data-scene="5" hidden>
+      <header class="postmark"><span>生日来信</span><span>胶卷相册</span></header>
+      <h2>把那天留住</h2>
+      <div class="film-assembly">
+        <button class="film-spool" type="button" aria-expanded="false" aria-controls="film-strip">
+          <img src="assets/hand-drawn-film-cartridge.png" width="369" height="589" alt="">
+          <span class="prop-label">拉开胶卷</span>
+        </button>
+        <figure class="film" id="film-strip" hidden>
+          <div class="film-transport">
+            <div class="film-print" role="group" aria-label="胶卷照片">
+            <button class="film-frame" data-film-index="0" type="button" aria-pressed="true" aria-label="和你的第一张合照。">
+              <img src="assets/film-photo-1.jpg" alt="">
+            </button>
+            <button class="film-frame" data-film-index="1" type="button" aria-pressed="false" aria-label="面要多吃，面要多见。">
+              <img src="assets/film-photo-2.jpg" alt="">
+            </button>
+            <button class="film-frame" data-film-index="2" type="button" aria-pressed="false" aria-label="为了不让我留遗憾，送给我一张合照。">
+              <img src="assets/film-photo-3.jpg" alt="">
+            </button>
+            <button class="film-frame film-frame-sideways" data-film-index="3" type="button" aria-pressed="false" aria-label="当摩天轮转到最高处。">
+              <img src="assets/film-photo-4.jpg" alt="">
+            </button>
+            </div>
+            <div class="film-curl" aria-hidden="true" hidden></div>
+          </div>
+          <figcaption class="film-caption" aria-live="polite">和你的第一张合照。</figcaption>
+        </figure>
+      </div>
+      <div class="film-controls" aria-label="翻看相册" hidden>
+        <button type="button" data-frame-step="-1" aria-label="上一张" disabled>←</button>
+        <output class="film-count">1 / 4</output>
+        <button type="button" data-frame-step="1" aria-label="下一张">→</button>
+      </div>
+      <button class="action film-next" type="button" data-go="6" hidden>看看最后一个彩蛋</button>
+    </section>
+
+    <section class="scene" id="finale" data-scene="6" hidden>
+      <header class="postmark"><span>生日来信</span><span>最后一件事</span></header>
+      <h2>衣柜里有动静</h2>
+      <div class="wardrobe" data-open="false">
+        <div class="wardrobe-interior" aria-hidden="true"></div>
+        <div class="wardrobe-door door-left" aria-hidden="true"></div>
+        <div class="wardrobe-door door-right" aria-hidden="true"></div>
+      </div>
+      <button class="action open-wardrobe" type="button" aria-expanded="false" aria-controls="wardrobe-gift" aria-haspopup="dialog">打开衣柜</button>
+      <p class="wardrobe-note" aria-live="polite">好像有人在里面等你。</p>
+      <button class="reveal restart" type="button" data-go="0" hidden>从头再看</button>
+    </section>
+  </main>
+  <dialog class="phone-radio" id="phone-radio" aria-labelledby="phone-radio-title">
+    <div class="phone-radio-art">
+      <div class="phone-radio-disc"><img src="assets/phone-photo.jpg" width="959" height="960" alt="和猫咪的合照"></div>
+      <div class="phone-radio-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="phone-radio-content">
+      <button class="phone-hangup" type="button">挂断</button>
+      <h2 id="phone-radio-title">电话那头</h2>
+      <p class="phone-radio-note">每次拨打时间或长或短，但总能见到你的模样</p>
+      <audio src="assets/phone-message.mp3" preload="metadata"></audio>
+      <div class="phone-radio-controls">
+        <button class="phone-play" type="button" aria-label="播放录音">播放</button>
+        <div class="phone-radio-track">
+          <input class="phone-seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="录音进度" disabled>
+          <div class="phone-radio-time"><span class="phone-elapsed">0:00</span><span class="phone-duration">0:00</span></div>
+        </div>
+      </div>
+      <p class="phone-error" role="status" hidden></p>
+    </div>
+  </dialog>
+  <dialog class="wardrobe-gift" id="wardrobe-gift" aria-label="织给你的礼物">
+    <div class="wardrobe-gift-bar">
+      <button class="wardrobe-gift-close" type="button">返回衣柜</button>
+    </div>
+    <iframe title="织给你的礼物 · 解锁专属视频" sandbox="allow-scripts allow-forms allow-same-origin" allowfullscreen></iframe>
+  </dialog>
+  <dialog class="birthday-wish" id="birthday-wish" aria-label="生日蛋糕手势互动">
+    <div class="birthday-wish-bar">
+      <button type="button" class="close-wish" autofocus>退出互动</button>
+    </div>
+  </dialog>
+</div>
+</body></html>

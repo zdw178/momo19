@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>织给你的礼物 · 解锁专属视频</title>
+  <style>
+    :root {
+      --bg-base: #faf5ee;
+      --bg-warm: #f3e9dc;
+      --card-bg: rgba(255, 252, 247, 0.92);
+      --card-border: rgba(196, 139, 111, 0.24);
+      --ink-primary: #3b2c26;
+      --ink-secondary: #766157;
+      --ink-muted: #a08b80;
+      --accent: #c8664b;
+      --accent-hover: #b3553b;
+      --accent-soft: #f5dfd5;
+      --gold: #cfa06b;
+      --success: #4f8a65;
+      --error: #c74b4b;
+      --shadow-soft: 0 20px 50px -15px rgba(84, 52, 36, 0.14);
+      --shadow-card: 0 10px 30px -10px rgba(84, 52, 36, 0.1);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(235, 198, 175, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(212, 163, 115, 0.24) 0%, transparent 50%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(196, 139, 111, 0.03) 0px,
+          rgba(196, 139, 111, 0.03) 2px,
+          transparent 2px,
+          transparent 12px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(196, 139, 111, 0.03) 0px,
+          rgba(196, 139, 111, 0.03) 2px,
+          transparent 2px,
+          transparent 12px
+        );
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* 背景装饰粒子画布 */
+    #ambientCanvas, #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #ambientCanvas {
+      z-index: 0;
+    }
+
+    #celebrationCanvas {
+      z-index: 50;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 32px;
+    }
+
+    /* 通用卡片样式 */
+    .stage-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      padding: 36px 32px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage-card.wide {
+      max-width: 820px;
+      padding: 30px 30px 28px;
+    }
+
+    /* 顶部缝线装饰 */
+    .stage-card::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      left: 20px;
+      right: 20px;
+      height: 1px;
+      border-top: 1.5px dashed rgba(200, 102, 75, 0.25);
+      pointer-events: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .fade-out {
+      opacity: 0;
+      transform: translateY(-16px) scale(0.97);
+    }
+
+    .fade-in {
+      animation: cardEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .shake {
+      animation: shake 0.42s ease;
+    }
+
+    /* 顶部徽章 */
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    /* 锁屏顶部毛线球插画 */
+    .emblem-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .emblem-svg {
+      width: 96px;
+      height: 96px;
+      filter: drop-shadow(0 8px 16px rgba(200, 102, 75, 0.16));
+      animation: gentleFloat 4.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .question-title {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 5vw, 30px);
+      font-weight: 700;
+      text-align: center;
+      color: var(--ink-primary);
+      letter-spacing: 0.03em;
+      line-height: 1.38;
+      margin-bottom: 8px;
+    }
+
+    .question-sub {
+      text-align: center;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin-bottom: 24px;
+    }
+
+    /* 5字可视化预览格子 */
+    .char-slots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .char-slot {
+      width: 48px;
+      height: 54px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1.5px solid rgba(196, 139, 111, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      box-shadow: inset 0 2px 6px rgba(130, 88, 66, 0.05);
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .char-slot.filled {
+      border-color: var(--accent);
+      background: #fff9f5;
+      transform: translateY(-2px);
+    }
+
+    .char-slot.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(207, 160, 107, 0.2);
+    }
+
+    /* 真实输入框（完美兼容中文拼音输入法） */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .answer-input {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 17px;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      background: #ffffff;
+      border: 1.5px solid rgba(196, 139, 111, 0.38);
+      border-radius: var(--radius-md);
+      text-align: center;
+      letter-spacing: 0.14em;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .answer-input::placeholder {
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      font-size: 15px;
+    }
+
+    .answer-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(200, 102, 75, 0.13);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #d17156 0%, #bf5b41 100%);
+      color: #fffaf5;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 10px 22px -8px rgba(191, 91, 65, 0.55);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 26px -8px rgba(191, 91, 65, 0.62);
+      filter: brightness(1.03);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      padding: 9px 15px;
+      border: 1px solid rgba(196, 139, 111, 0.35);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: #fff;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .feedback-msg {
+      min-height: 22px;
+      margin-top: 12px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--error);
+      transition: opacity 0.2s ease;
+    }
+
+    .feedback-msg.success {
+      color: var(--success);
+    }
+
+    .hint-area {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .hint-toggle {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .hint-toggle:hover {
+      color: var(--accent);
+    }
+
+    .hint-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(245, 223, 213, 0.45);
+      color: var(--ink-secondary);
+      font-size: 13px;
+    }
+
+    /* 解锁后的视频舞台 */
+    .video-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .video-title-block {
+      text-align: left;
+    }
+
+    .video-title {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 4vw, 28px);
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .video-subtitle {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* 视频容器 */
+    .video-frame {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #231a17;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(196, 139, 111, 0.26);
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-frame.has-video {
+      aspect-ratio: auto;
+      min-height: 260px;
+      background: #1a1311;
+    }
+
+    #giftVideo {
+      width: 100%;
+      max-height: 70vh;
+      display: block;
+      object-fit: contain;
+      background: #1a1311;
+    }
+
+    /* 视频尚未放置时的温馨引导封面 */
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      padding: 24px 20px;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(236, 193, 169, 0.28), transparent 65%),
+        linear-gradient(160deg, #3c2b25 0%, #261b17 100%);
+      color: #fbf3eb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .placeholder-svg {
+      width: 112px;
+      height: 82px;
+      opacity: 0.95;
+    }
+
+    .placeholder-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      color: #fff6ee;
+    }
+
+    .placeholder-desc {
+      max-width: 440px;
+      font-size: 13.5px;
+      color: rgba(251, 243, 235, 0.78);
+      line-height: 1.65;
+    }
+
+    .placeholder-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-light {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 999px;
+      background: #e07f62;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-light:hover {
+      background: #cd6b4e;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost-light {
+      padding: 10px 16px;
+      border: 1px solid rgba(255, 246, 238, 0.34);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff6ee;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 246, 238, 0.6);
+    }
+
+    /* 视频下方暖心留言卡 */
+    .note-card {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(245, 223, 213, 0.38), rgba(255, 250, 243, 0.85));
+      border: 1px solid rgba(200, 102, 75, 0.16);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .note-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(191, 91, 65, 0.12);
+    }
+
+    .note-text {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--ink-primary);
+      line-height: 1.75;
+    }
+
+    .video-meta-bar {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* 弹窗：如何放入自己的视频 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(42, 29, 24, 0.52);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: #fffcf7;
+      border-radius: 22px;
+      padding: 26px 24px 22px;
+      box-shadow: 0 24px 60px rgba(34, 21, 16, 0.28);
+      border: 1px solid var(--card-border);
+      animation: cardEnter 0.28s ease forwards;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--ink-primary);
+    }
+
+    .guide-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .guide-steps li {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-base);
+      border: 1px solid rgba(196, 139, 111, 0.18);
+    }
+
+    .guide-steps code {
+      background: rgba(200, 102, 75, 0.12);
+      color: var(--accent-hover);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* 轻量 Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 70;
+      background: rgba(59, 44, 38, 0.92);
+      color: #fff8f2;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 移动端与窄屏适配 */
+    @media (max-width: 560px) {
+      .stage-card {
+        padding: 28px 20px 24px;
+        border-radius: 22px;
+      }
+
+      .stage-card.wide {
+        padding: 22px 16px 20px;
+      }
+
+      .char-slots {
+        gap: 7px;
+      }
+
+      .char-slot {
+        width: 42px;
+        height: 48px;
+        font-size: 19px;
+        border-radius: 12px;
+      }
+
+      .video-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .video-frame {
+        aspect-ratio: 4 / 3;
+      }
+
+      .placeholder-desc {
+        font-size: 12.5px;
+      }
+
+      .note-card {
+        padding: 14px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+
+  <main class="page-shell">
+    <!-- 阶段一：记忆问答解锁界面 -->
+    <section id="lockStage" class="stage-card fade-in" aria-label="解开专属礼物">
+      <div class="badge-row">
+        <span class="pill-badge" id="lockBadge">✦ 专属记忆锁 · 共五个字</span>
+      </div>
+
+      <div class="emblem-wrap">
+        <!-- 手工毛线球与织针插画 -->
+        <svg class="emblem-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" fill="#F8E7DC" />
+          <!-- 织针 -->
+          <line x1="25" y1="90" x2="94" y2="26" stroke="#8C6249" stroke-width="4.5" stroke-linecap="round" />
+          <circle cx="96" cy="24" r="5" fill="#CFA06B" />
+          <line x1="27" y1="28" x2="93" y2="91" stroke="#A6785C" stroke-width="4.5" stroke-linecap="round" />
+          <circle cx="25" cy="26" r="5" fill="#CFA06B" />
+          <!-- 毛线球 -->
+          <circle cx="60" cy="61" r="28" fill="#C8664B" />
+          <path d="M36 52C48 44 70 43 85 52" stroke="#F4D5C6" stroke-width="3" stroke-linecap="round" />
+          <path d="M34 64C49 56 71 57 86 67" stroke="#F4D5C6" stroke-width="3" stroke-linecap="round" />
+          <path d="M40 77C53 69 70 70 81 78" stroke="#F4D5C6" stroke-width="3" stroke-linecap="round" />
+          <path d="M48 36C55 50 56 72 48 86" stroke="#E8AE96" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M68 35C74 50 74 71 67 86" stroke="#E8AE96" stroke-width="2.6" stroke-linecap="round" />
+          <!-- 飘出的毛线尾巴 -->
+          <path d="M84 74C96 81 97 96 86 101C78 104 71 98 63 102" stroke="#C8664B" stroke-width="3.2" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <h1 class="question-title" id="questionText">第100天你送了我什么？</h1>
+      <p class="question-sub">解开这道属于我们的小问题，就能看到我为你准备的视频</p>
+
+      <!-- 5字进度显示槽 -->
+      <div class="char-slots" id="charSlots" aria-hidden="true">
+        <div class="char-slot active"></div>
+        <div class="char-slot"></div>
+        <div class="char-slot"></div>
+        <div class="char-slot"></div>
+        <div class="char-slot"></div>
+      </div>
+
+      <form id="unlockForm" class="input-group" autocomplete="off">
+        <input
+          id="answerInput"
+          class="answer-input"
+          type="text"
+          maxlength="20"
+          placeholder="请输入五个字答案…"
+          aria-label="第100天你送了我什么"
+          autofocus
+        />
+        <button type="submit" class="btn-primary" id="unlockBtn">
+          <span>解开这份惊喜</span>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </button>
+      </form>
+
+      <div id="feedbackMsg" class="feedback-msg" role="status" aria-live="polite"></div>
+
+      <div class="hint-area">
+        <button type="button" class="hint-toggle" id="hintToggleBtn">需要一点小提示？</button>
+        <div id="hintBox" class="hint-box hidden">
+          提示：一共五个字，和一位会吐丝的超级英雄有关哦～
+        </div>
+      </div>
+    </section>
+
+    <!-- 阶段二：解锁后的编织围巾视频展示页 -->
+    <section id="videoStage" class="stage-card wide hidden" aria-label="编织围巾视频">
+      <div class="video-header">
+        <div class="video-title-block">
+          <span class="pill-badge" style="margin-bottom: 10px;">✦ 已解锁 · 织给你的温暖</span>
+          <h2 class="video-title" id="videoTitle">一针一线，织给你的围巾</h2>
+          <p class="video-subtitle" id="videoSubtitle">答对啦，这是我亲手记录下来的编织时光</p>
+        </div>
+        <div class="header-actions" id="previewTools">
+          <button type="button" class="btn-secondary" id="pickVideoTopBtn">更换本地视频</button>
+          <button type="button" class="btn-secondary" id="guideTopBtn">替换教程</button>
+          <button type="button" class="btn-secondary" id="relockBtn">重新锁定</button>
+        </div>
+      </div>
+
+      <div class="video-frame" id="videoFrame">
+        <video id="giftVideo" controls playsinline preload="metadata"></video>
+
+        <!-- 未检测到默认视频文件时的温馨引导层 -->
+        <div id="videoPlaceholder" class="video-placeholder">
+          <svg class="placeholder-svg" viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- 围巾轮廓 -->
+            <rect x="26" y="22" width="88" height="24" rx="12" fill="#E07F62" />
+            <rect x="80" y="34" width="24" height="44" rx="8" fill="#C8664B" />
+            <!-- 围巾纹理 -->
+            <path d="M38 22V46M52 22V46M66 22V46M80 22V46M94 22V46" stroke="#F8DCCF" stroke-width="2.2" stroke-dasharray="4 4" />
+            <path d="M80 54H104M80 65H104" stroke="#F8DCCF" stroke-width="2.2" stroke-dasharray="4 4" />
+            <!-- 流苏 -->
+            <path d="M85 78V88M92 78V90M99 78V88" stroke="#F3C6B2" stroke-width="2.6" stroke-linecap="round" />
+            <!-- 播放徽标 -->
+            <circle cx="52" cy="64" r="18" fill="rgba(255,246,238,0.16)" stroke="#F8DCCF" stroke-width="2" />
+            <polygon points="48,57 60,64 48,71" fill="#FFF6EE" />
+          </svg>
+          <div class="placeholder-title">你的编织围巾视频将在这里播放</div>
+          <p class="placeholder-desc">
+            默认会自动加载同目录下的 <strong>scarf.mp4</strong>。你现在可以直接选择本地视频先预览效果，或查看教程把视频永久嵌入网页。
+          </p>
+          <div class="placeholder-actions">
+            <button type="button" class="btn-light" id="pickVideoCenterBtn">选择本地视频预览</button>
+            <button type="button" class="btn-ghost-light" id="guideCenterBtn">如何放入我的视频</button>
+          </div>
+        </div>
+      </div>
+
+      <input id="localVideoPicker" type="file" accept="video/*" class="hidden" />
+
+      <div class="note-card">
+        <div class="note-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <p class="note-text" id="noteText">
+          还记得第100天你送我的蜘蛛侠手办，现在轮到我把一针一线的温暖织成围巾送给你。希望戴上它的时候，就像我在你身边一样。
+        </p>
+      </div>
+
+      <div class="video-meta-bar">
+        <span id="videoStatusText">当前视频源：./scarf.mp4</span>
+        <span>支持电脑与手机全屏观看</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- 替换视频说明弹窗 -->
+  <div id="guideModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal-card">
+      <h3 class="modal-title" id="guideModalTitle">如何放入你的编织围巾视频</h3>
+      <ol class="guide-steps">
+        <li>
+          <strong>方法一（本地文件夹，最简单）：</strong>把你制作好的编织围巾视频重命名为 <code>scarf.mp4</code>，和这个 HTML 文件放在<strong>同一个文件夹</strong>里，双击打开网页就能自动播放。
+        </li>
+        <li>
+          <strong>方法二（在线分享给对方）：</strong>把视频上传到你的图床、云存储或托管平台，用记事本打开这个 HTML 文件，把开头 <code>CONFIG.videoSrc</code> 的 <code>./scarf.mp4</code> 改成你的视频直链（<code>https://...mp4</code>）。
+        </li>
+        <li>
+          <strong>送给对方前隐藏工具栏：</strong>在代码开头的 <code>CONFIG</code> 里把 <code>showPreviewTools</code> 改成 <code>false</code>，对方看到的就是纯净版惊喜页面。
+        </li>
+      </ol>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="closeGuideBtn">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================
+       ✨ 自定义配置区（可直接修改这里来定制你的专属网页）
+       ============================================================ */
+    const CONFIG = {
+      question: "第100天你送了我什么？",
+      answer: "蜘蛛侠手办",
+      videoSrc: "./scarf.mp4", // 把视频改名为 scarf.mp4 放同目录，或替换成 https://... 在线视频链接
+      videoTitle: "一针一线，织给你的围巾",
+      videoSubtitle: "答对啦，这是我亲手记录下来的编织时光",
+      noteText: "还记得第100天你送我的蜘蛛侠手办，现在轮到我把一针一线的温暖织成围巾送给你。希望戴上它的时候，就像我在你身边一样。",
+      showPreviewTools: false
+    };
+
+    /* ============================================================
+       DOM 引用与状态
+       ============================================================ */
+    const lockStage = document.getElementById("lockStage");
+    const videoStage = document.getElementById("videoStage");
+    const questionText = document.getElementById("questionText");
+    const unlockForm = document.getElementById("unlockForm");
+    const answerInput = document.getElementById("answerInput");
+    const charSlots = Array.from(document.querySelectorAll("#charSlots .char-slot"));
+    const feedbackMsg = document.getElementById("feedbackMsg");
+    const hintToggleBtn = document.getElementById("hintToggleBtn");
+    const hintBox = document.getElementById("hintBox");
+
+    const videoTitle = document.getElementById("videoTitle");
+    const videoSubtitle = document.getElementById("videoSubtitle");
+    const noteText = document.getElementById("noteText");
+    const previewTools = document.getElementById("previewTools");
+    const videoFrame = document.getElementById("videoFrame");
+    const giftVideo = document.getElementById("giftVideo");
+    const videoPlaceholder = document.getElementById("videoPlaceholder");
+    const videoStatusText = document.getElementById("videoStatusText");
+    const localVideoPicker = document.getElementById("localVideoPicker");
+
+    const pickVideoTopBtn = document.getElementById("pickVideoTopBtn");
+    const pickVideoCenterBtn = document.getElementById("pickVideoCenterBtn");
+    const guideTopBtn = document.getElementById("guideTopBtn");
+    const guideCenterBtn = document.getElementById("guideCenterBtn");
+    const relockBtn = document.getElementById("relockBtn");
+    const guideModal = document.getElementById("guideModal");
+    const closeGuideBtn = document.getElementById("closeGuideBtn");
+    const toastEl = document.getElementById("toast");
+
+    let isComposing = false;
+    let currentObjectUrl = null;
+    let toastTimer = null;
+    let wrongAttempts = 0;
+
+    /* ============================================================
+       初始化配置文案
+       ============================================================ */
+    function initConfig() {
+      questionText.textContent = CONFIG.question;
+      videoTitle.textContent = CONFIG.videoTitle;
+      videoSubtitle.textContent = CONFIG.videoSubtitle;
+      noteText.textContent = CONFIG.noteText;
+      if (!CONFIG.showPreviewTools) {
+        previewTools.classList.add("hidden");
+        videoPlaceholder.querySelector(".placeholder-actions").classList.add("hidden");
+        videoPlaceholder.querySelector(".placeholder-desc").textContent = "视频正在加载，稍等一下就可以播放。";
+      }
+      renderSlots("");
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2600);
+    }
+
+    /* ============================================================
+       5字格子同步（兼容中文输入法）
+       ============================================================ */
+    function renderSlots(rawValue) {
+      const cleaned = rawValue.replace(/\s+/g, "");
+      const chars = Array.from(cleaned);
+      charSlots.forEach((slot, idx) => {
+        const ch = chars[idx] || "";
+        slot.textContent = ch;
+        slot.classList.toggle("filled", Boolean(ch));
+        slot.classList.toggle("active", idx === Math.min(chars.length, charSlots.length - 1) && !ch);
+      });
+    }
+
+    answerInput.addEventListener("compositionstart", () => {
+      isComposing = true;
+    });
+
+    answerInput.addEventListener("compositionend", () => {
+      isComposing = false;
+      renderSlots(answerInput.value);
+    });
+
+    answerInput.addEventListener("input", () => {
+      feedbackMsg.textContent = "";
+      feedbackMsg.classList.remove("success");
+      if (!isComposing) {
+        renderSlots(answerInput.value);
+      }
+    });
+
+    hintToggleBtn.addEventListener("click", () => {
+      const willShow = hintBox.classList.contains("hidden");
+      hintBox.classList.toggle("hidden", !willShow);
+      hintToggleBtn.textContent = willShow ? "收起小提示" : "需要一点小提示？";
+    });
+
+    /* ============================================================
+       验证答案并解锁
+       ============================================================ */
+    function handleUnlockSubmit(event) {
+      event.preventDefault();
+      if (isComposing) return;
+
+      const userAnswer = answerInput.value.replace(/\s+/g, "").trim();
+
+      if (!userAnswer) {
+        triggerWrong("先写下你的答案再解锁哦～");
+        return;
+      }
+
+      if (userAnswer === CONFIG.answer) {
+        feedbackMsg.textContent = "答对啦！正在为你打开礼物…";
+        feedbackMsg.classList.add("success");
+        launchCelebration();
+
+        setTimeout(() => {
+          lockStage.classList.add("fade-out");
+          setTimeout(() => {
+            lockStage.classList.add("hidden");
+            lockStage.classList.remove("fade-out");
+            videoStage.classList.remove("hidden");
+            videoStage.classList.add("fade-in");
+            loadDefaultVideo();
+          }, 420);
+        }, 520);
+      } else {
+        wrongAttempts += 1;
+        if (userAnswer.length !== 5) {
+          triggerWrong("答案一共是五个字哦，再想想第100天那份礼物～");
+        } else if (wrongAttempts >= 2) {
+          triggerWrong("差一点点！可以点下面的小提示看看哦～");
+        } else {
+          triggerWrong("好像不是这个呢，再好好回忆一下第100天吧～");
+        }
+      }
+    }
+
+    function triggerWrong(message) {
+      feedbackMsg.textContent = message;
+      feedbackMsg.classList.remove("success");
+      lockStage.classList.remove("shake");
+      void lockStage.offsetWidth;
+      lockStage.classList.add("shake");
+      answerInput.focus();
+    }
+
+    unlockForm.addEventListener("submit", handleUnlockSubmit);
+
+    /* ============================================================
+       视频加载与本地预览
+       ============================================================ */
+    function showVideoReady(label) {
+      videoPlaceholder.classList.add("hidden");
+      videoFrame.classList.add("has-video");
+      videoStatusText.textContent = label;
+    }
+
+    function showVideoPlaceholder(label) {
+      videoPlaceholder.classList.remove("hidden");
+      videoFrame.classList.remove("has-video");
+      videoStatusText.textContent = label;
+    }
+
+    function loadDefaultVideo() {
+      if (currentObjectUrl) {
+        showVideoReady("当前视频源：已选择的本地预览视频");
+        return;
+      }
+      if (!CONFIG.videoSrc) {
+        showVideoPlaceholder("当前视频源：尚未配置视频路径");
+        return;
+      }
+      videoStatusText.textContent = "正在加载围巾视频…";
+      giftVideo.src = CONFIG.videoSrc;
+      giftVideo.load();
+    }
+
+    giftVideo.addEventListener("loadeddata", () => {
+      if (currentObjectUrl) {
+        showVideoReady("当前视频源：本地预览视频（点击播放）");
+      } else {
+        showVideoReady("编织视频已准备好，点击播放");
+      }
+    });
+
+    giftVideo.addEventListener("error", () => {
+      if (!currentObjectUrl) {
+        videoPlaceholder.querySelector(".placeholder-desc").textContent = CONFIG.showPreviewTools
+          ? "暂时无法播放，可选择本地视频预览。"
+          : "暂时无法播放，请重新打开这份礼物。";
+        showVideoPlaceholder("视频加载失败");
+      }
+    });
+
+    function openLocalPicker() {
+      localVideoPicker.value = "";
+      localVideoPicker.click();
+    }
+
+    pickVideoTopBtn.addEventListener("click", openLocalPicker);
+    pickVideoCenterBtn.addEventListener("click", openLocalPicker);
+
+    localVideoPicker.addEventListener("change", (event) => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (currentObjectUrl) {
+        URL.revokeObjectURL(currentObjectUrl);
+      }
+      currentObjectUrl = URL.createObjectURL(file);
+      giftVideo.src = currentObjectUrl;
+      giftVideo.load();
+      showVideoReady("当前视频源：" + file.name);
+      showToast("已加载视频：" + file.name);
+      giftVideo.play().catch(() => {});
+    });
+
+    /* 重新锁定，方便自己反复测试 */
+    relockBtn.addEventListener("click", () => {
+      giftVideo.pause();
+      videoStage.classList.add("hidden");
+      videoStage.classList.remove("fade-in");
+      answerInput.value = "";
+      renderSlots("");
+      feedbackMsg.textContent = "";
+      feedbackMsg.classList.remove("success");
+      lockStage.classList.remove("hidden");
+      lockStage.classList.add("fade-in");
+      answerInput.focus();
+      showToast("已重新锁定，可再次测试答题");
+    });
+
+    /* 替换教程弹窗 */
+    function openGuideModal() {
+      guideModal.classList.remove("hidden");
+    }
+
+    function closeGuideModal() {
+      guideModal.classList.add("hidden");
+    }
+
+    guideTopBtn.addEventListener("click", openGuideModal);
+    guideCenterBtn.addEventListener("click", openGuideModal);
+    closeGuideBtn.addEventListener("click", closeGuideModal);
+    guideModal.addEventListener("click", (event) => {
+      if (event.target === guideModal) closeGuideModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !guideModal.classList.contains("hidden")) {
+        closeGuideModal();
+      }
+    });
+
+    /* ============================================================
+       温暖漂浮背景粒子（纯 Canvas，无外链依赖）
+       ============================================================ */
+    const ambientCanvas = document.getElementById("ambientCanvas");
+    const ambientCtx = ambientCanvas.getContext("2d");
+    let ambientDots = [];
+
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      [ambientCanvas, celebrationCanvas].forEach((canvas) => {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        canvas.style.width = w + "px";
+        canvas.style.height = h + "px";
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      });
+    }
+
+    function initAmbientDots() {
+      const count = Math.min(28, Math.max(14, Math.floor(window.innerWidth / 50)));
+      ambientDots = Array.from({ length: count }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 2 + Math.random() * 4.5,
+        vy: -(0.15 + Math.random() * 0.35),
+        vx: (Math.random() - 0.5) * 0.25,
+        alpha: 0.14 + Math.random() * 0.24,
+        color: Math.random() > 0.5 ? "#d88a6f" : "#d4a373"
+      }));
+    }
+
+    function animateAmbient() {
+      ambientCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (const dot of ambientDots) {
+        dot.x += dot.vx;
+        dot.y += dot.vy;
+        if (dot.y < -12) {
+          dot.y = window.innerHeight + 12;
+          dot.x = Math.random() * window.innerWidth;
+        }
+        if (dot.x < -12) dot.x = window.innerWidth + 12;
+        if (dot.x > window.innerWidth + 12) dot.x = -12;
+
+        ambientCtx.save();
+        ambientCtx.globalAlpha = dot.alpha;
+        ambientCtx.fillStyle = dot.color;
+        ambientCtx.beginPath();
+        ambientCtx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
+        ambientCtx.fill();
+        ambientCtx.restore();
+      }
+      requestAnimationFrame(animateAmbient);
+    }
+
+    /* ============================================================
+       解锁成功时的暖色庆祝纸屑（纯 Canvas）
+       ============================================================ */
+    const celebrationCanvas = document.getElementById("celebrationCanvas");
+    const celebrationCtx = celebrationCanvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function launchCelebration() {
+      const colors = ["#c8664b", "#e08e73", "#cfa06b", "#f0c4b2", "#8ba888", "#e8b4bc"];
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight * 0.45;
+      confettiPieces = Array.from({ length: 75 }, () => {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * 8;
+        return {
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3.5,
+          size: 5 + Math.random() * 6,
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.24,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1
+        };
+      });
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      renderCelebration();
+    }
+
+    function renderCelebration() {
+      celebrationCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      let activeCount = 0;
+
+      for (const p of confettiPieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.16;
+        p.vx *= 0.99;
+        p.rotation += p.vRot;
+        p.life -= 0.012;
+
+        if (p.life > 0) {
+          activeCount += 1;
+          celebrationCtx.save();
+          celebrationCtx.globalAlpha = Math.max(0, p.life);
+          celebrationCtx.translate(p.x, p.y);
+          celebrationCtx.rotate(p.rotation);
+          celebrationCtx.fillStyle = p.color;
+          celebrationCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+          celebrationCtx.restore();
+        }
+      }
+
+      if (activeCount > 0) {
+        confettiAnimId = requestAnimationFrame(renderCelebration);
+      } else {
+        celebrationCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        confettiAnimId = null;
+      }
+    }
+
+    window.addEventListener("resize", () => {
+      resizeCanvases();
+      initAmbientDots();
+    });
+
+    initConfig();
+    resizeCanvases();
+    initAmbientDots();
+    animateAmbient();
+  </script>
+</body>
+</html>
