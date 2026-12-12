@@ -14,8 +14,10 @@
   let sceneChange = 0;
   const handwriting = createBirthdayHandwriting(root.querySelector('#greeting .letter'));
   const wishButton = root.querySelector('.open-wish');
+  const greetingNext = root.querySelector('.greeting-next');
   const wishDialog = root.querySelector('.birthday-wish');
   const wishClose = wishDialog.querySelector('.close-wish');
+  let wish3dCompleted = false;
 
   wishButton.addEventListener('click', () => {
     if (wishDialog.open) return;
@@ -29,7 +31,18 @@
   wishClose.addEventListener('click', () => wishDialog.close());
   wishDialog.addEventListener('close', () => {
     wishDialog.querySelector('iframe')?.remove();
-    if (!wishButton.hidden) wishButton.focus({ preventScroll: true });
+    if (!wish3dCompleted) {
+      wish3dCompleted = true;
+      if (greetingNext) {
+        greetingNext.hidden = false;
+        animate(greetingNext, [
+          { opacity: 0, transform: 'translateY(10px) scale(.96)' },
+          { opacity: 1, transform: 'translateY(0) scale(1)' }
+        ], 460);
+      }
+    }
+    if (greetingNext && !greetingNext.hidden) greetingNext.focus({ preventScroll: true });
+    else if (!wishButton.hidden) wishButton.focus({ preventScroll: true });
   });
 
   function animate(element, frames, duration, options = {}) {
@@ -118,21 +131,232 @@
     if (phoneRadio.open) endCall(true);
   });
 
-  function celebrate() {
+  /* ---------- 第二页：拍立得装扮 + 闭眼许愿互动 ---------- */
+  const wishStage = root.querySelector('.wish-stage');
+  const wishPolaroid = root.querySelector('.wish-polaroid');
+  const wishProps = Array.from(root.querySelectorAll('[data-wish-prop]'));
+  const wishProgress = root.querySelector('.wish-progress');
+  const wishGiftArea = root.querySelector('.wish-gift-area');
+  const wishEyelids = root.querySelector('.wish-eyelids');
+  const requiredWishProps = ['hat', 'glasses', 'cake'];
+  const wishPresetAnchors = {
+    hat: { x: 0.49, y: 0.11 },
+    glasses: { x: 0.49, y: 0.35 },
+    cake: { x: 0.51, y: 0.74 },
+    star: { x: 0.19, y: 0.19 }
+  };
+  let wishCompleted = false;
+  let wishAnimating = false;
+
+  function placePropOnPolaroid(prop, anchor) {
+    const stageRect = wishStage.getBoundingClientRect();
+    const polRect = wishPolaroid.getBoundingClientRect();
+    if (!stageRect.width || !stageRect.height) return;
+    const xPx = polRect.left - stageRect.left + polRect.width * anchor.x;
+    const yPx = polRect.top - stageRect.top + polRect.height * anchor.y;
+    prop.style.left = (xPx / stageRect.width * 100).toFixed(2) + '%';
+    prop.style.top = (yPx / stageRect.height * 100).toFixed(2) + '%';
+    prop.dataset.placed = 'true';
+  }
+
+  async function playWishSequence() {
+    if (wishCompleted || wishAnimating) return;
+    wishCompleted = true;
+    wishAnimating = true;
+    const starProp = wishProps.find(p => p.dataset.wishProp === 'star');
+    if (wishProgress) wishProgress.textContent = '闭上眼睛，许个愿吧…';
+
+    if (reducedMotion.matches) {
+      if (starProp) placePropOnPolaroid(starProp, wishPresetAnchors.star);
+      if (wishProgress) wishProgress.hidden = true;
+      wishGiftArea.hidden = false;
+      wishAnimating = false;
+      return;
+    }
+
+    await new Promise(resolve => setTimeout(resolve, 360));
+    wishEyelids.hidden = false;
+    const topLid = wishEyelids.querySelector('.eyelid-top');
+    const bottomLid = wishEyelids.querySelector('.eyelid-bottom');
+    const meteor = wishEyelids.querySelector('.wish-meteor');
+
+    const closeTop = topLid.animate(
+      [{ transform: 'translateY(-102%)' }, { transform: 'translateY(-4%)' }],
+      { duration: 640, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' }
+    );
+    const closeBottom = bottomLid.animate(
+      [{ transform: 'translateY(102%)' }, { transform: 'translateY(4%)' }],
+      { duration: 640, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' }
+    );
+    await Promise.allSettled([closeTop.finished, closeBottom.finished]);
+
+    const meteorFlight = meteor.animate(
+      [
+        { transform: 'translate(6vw, 76vh) scale(.9) rotate(-8deg)', opacity: 0 },
+        { transform: 'translate(24vw, 52vh) scale(1.25) rotate(0deg)', opacity: 1, offset: 0.22 },
+        { transform: 'translate(54vw, 20vh) scale(1.15) rotate(6deg)', opacity: 1, offset: 0.78 },
+        { transform: 'translate(70vw, 8vh) scale(.85) rotate(12deg)', opacity: 0 }
+      ],
+      { duration: 1180, easing: 'cubic-bezier(.22,.8,.36,1)', fill: 'both' }
+    );
+    await meteorFlight.finished.catch(() => {});
+
+    if (starProp) placePropOnPolaroid(starProp, wishPresetAnchors.star);
+    if (wishProgress) wishProgress.hidden = true;
+    wishGiftArea.hidden = false;
+
+    const openTop = topLid.animate(
+      [{ transform: 'translateY(-4%)' }, { transform: 'translateY(-102%)' }],
+      { duration: 740, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }
+    );
+    const openBottom = bottomLid.animate(
+      [{ transform: 'translateY(4%)' }, { transform: 'translateY(102%)' }],
+      { duration: 740, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }
+    );
+    await Promise.allSettled([openTop.finished, openBottom.finished]);
+    [closeTop, closeBottom, openTop, openBottom, meteorFlight].forEach(a => a.cancel());
+    wishEyelids.hidden = true;
+    wishAnimating = false;
+    animate(wishGiftArea, [
+      { opacity: 0, transform: 'translateY(16px) scale(.9)' },
+      { opacity: 1, transform: 'translateY(0) scale(1)' }
+    ], 520);
+  }
+
+  function updateWishProgress() {
+    const placedCount = requiredWishProps.filter(
+      key => wishProps.find(p => p.dataset.wishProp === key)?.dataset.placed === 'true'
+    ).length;
+    if (wishProgress && !wishCompleted) {
+      if (placedCount === 0) wishProgress.textContent = '把右侧道具拖到照片上 · 0 / 3';
+      else if (placedCount < 3) wishProgress.textContent = '已装扮 ' + placedCount + ' / 3，继续把道具拖到照片上';
+      else wishProgress.textContent = '闭上眼睛，许个愿吧…';
+    }
+    if (placedCount === requiredWishProps.length && !wishCompleted) {
+      playWishSequence();
+    }
+  }
+
+  function resetWishDressup() {
+    wishCompleted = false;
+    wishAnimating = false;
+    wishEyelids.hidden = true;
+    wishGiftArea.hidden = true;
+    if (wishProgress) {
+      wishProgress.hidden = false;
+      wishProgress.textContent = '把右侧道具拖到照片上 · 0 / 3';
+    }
+    wishProps.forEach(prop => {
+      prop.style.left = '';
+      prop.style.top = '';
+      delete prop.dataset.placed;
+    });
+  }
+
+  function isOverPolaroid(clientX, clientY) {
+    const r = wishPolaroid.getBoundingClientRect();
+    const pad = 28;
+    return clientX >= r.left - pad && clientX <= r.right + pad && clientY >= r.top - pad && clientY <= r.bottom + pad;
+  }
+
+  wishProps.forEach(prop => {
+    let dragState = null;
+
+    prop.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || wishAnimating) return;
+      const stageRect = wishStage.getBoundingClientRect();
+      const propRect = prop.getBoundingClientRect();
+      dragState = {
+        id: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        offsetX: event.clientX - (propRect.left + propRect.width / 2),
+        offsetY: event.clientY - (propRect.top + propRect.height / 2),
+        stageRect,
+        moved: false
+      };
+      prop.setPointerCapture(event.pointerId);
+    });
+
+    prop.addEventListener('pointermove', event => {
+      if (!dragState || dragState.id !== event.pointerId) return;
+      const dx = event.clientX - dragState.startX;
+      const dy = event.clientY - dragState.startY;
+      if (!dragState.moved && Math.hypot(dx, dy) > 5) {
+        dragState.moved = true;
+        prop.classList.add('is-dragging');
+      }
+      if (!dragState.moved) return;
+      const r = dragState.stageRect;
+      const cx = event.clientX - dragState.offsetX;
+      const cy = event.clientY - dragState.offsetY;
+      const leftPct = Math.min(96, Math.max(4, (cx - r.left) / r.width * 100));
+      const topPct = Math.min(95, Math.max(5, (cy - r.top) / r.height * 100));
+      prop.style.left = leftPct.toFixed(2) + '%';
+      prop.style.top = topPct.toFixed(2) + '%';
+      wishPolaroid.classList.toggle('is-drop-active', isOverPolaroid(cx, cy));
+    });
+
+    function finishDrag(event) {
+      if (!dragState || (event.pointerId !== undefined && dragState.id !== event.pointerId)) return;
+      const state = dragState;
+      dragState = null;
+      prop.classList.remove('is-dragging');
+      wishPolaroid.classList.remove('is-drop-active');
+      if (state.moved) {
+        const cx = event.clientX - state.offsetX;
+        const cy = event.clientY - state.offsetY;
+        if (isOverPolaroid(cx, cy)) {
+          prop.dataset.placed = 'true';
+        } else if (!wishCompleted) {
+          delete prop.dataset.placed;
+        }
+        updateWishProgress();
+      } else {
+        // 轻点或键盘触发：平滑自动戴到拍立得预设位置
+        const anchor = wishPresetAnchors[prop.dataset.wishProp];
+        if (anchor) {
+          placePropOnPolaroid(prop, anchor);
+          updateWishProgress();
+        }
+      }
+    }
+
+    prop.addEventListener('pointerup', finishDrag);
+    prop.addEventListener('pointercancel', finishDrag);
+    prop.addEventListener('keydown', event => {
+      if ((event.key === 'Enter' || event.key === ' ') && !wishAnimating) {
+        event.preventDefault();
+        const anchor = wishPresetAnchors[prop.dataset.wishProp];
+        if (anchor) {
+          placePropOnPolaroid(prop, anchor);
+          updateWishProgress();
+        }
+      }
+    });
+  });
+
+  function celebrate(count = 40) {
     if (reducedMotion.matches) return;
-    const colors = ['#a54642', '#d4a33f', '#6a8265', '#786397'];
-    for (let index = 0; index < 24; index += 1) {
+    const colors = ['#e64b45', '#f3b233', '#3b82d6', '#46b36b', '#d95ba3', '#f27830'];
+    for (let index = 0; index < count; index += 1) {
       const piece = document.createElement('span');
-      const angle = index * Math.PI * 2 / 24;
-      const reach = 100 + (index % 5) * 18;
-      const x = Math.round(Math.cos(angle) * reach);
-      const y = Math.round(Math.sin(angle) * reach);
+      const isRibbon = index % 3 === 0;
+      if (isRibbon) piece.classList.add('ribbon');
+      const startX = (Math.random() - 0.5) * 62;
+      const spreadX = startX + (Math.random() - 0.5) * 34;
+      const startY = -36 - Math.random() * 14;
+      const endY = 48 + Math.random() * 18;
+      const spin = (Math.random() > 0.5 ? 1 : -1) * (240 + Math.random() * 340);
       piece.style.backgroundColor = colors[index % colors.length];
       confetti.append(piece);
       animate(piece, [
-        { transform: 'translate(0, 0) rotate(0)', opacity: 1 },
-        { transform: 'translate(' + x + 'px,' + y + 'px) rotate(260deg)', opacity: 0 }
-      ], 720 + (index % 4) * 55).finished.then(() => piece.remove(), () => piece.remove());
+        { transform: `translate(${startX}vw, ${startY}vh) rotate(0deg)`, opacity: 1 },
+        { transform: `translate(${spreadX}vw, ${endY}vh) rotate(${spin}deg)`, opacity: 0.15 }
+      ], 1150 + Math.random() * 650, { delay: Math.random() * 220 }).finished.then(
+        () => piece.remove(),
+        () => piece.remove()
+      );
     }
   }
 
@@ -161,7 +385,6 @@
   }
 
   function resetScratchCards() {
-    const foilColors = ['#d7c5df', '#e5c9c4', '#cfdbcc'];
     scratchCards.forEach(({ canvas, context, blessing, keyboard }, index) => {
       scratchCards[index].pointer = null;
       canvas.hidden = false;
@@ -169,20 +392,15 @@
       keyboard.hidden = false;
       context.globalCompositeOperation = 'source-over';
       const tint = context.createLinearGradient(0, 0, canvas.width, canvas.height);
-      tint.addColorStop(0, foilColors[index]);
-      tint.addColorStop(.47, '#fff6eb');
-      tint.addColorStop(1, foilColors[index]);
+      tint.addColorStop(0, '#d5d6da');
+      tint.addColorStop(.5, '#e2e3e7');
+      tint.addColorStop(1, '#cfd1d6');
       context.fillStyle = tint;
       context.fillRect(0, 0, canvas.width, canvas.height);
-      context.fillStyle = '#66526b44';
-      for (let y = 8; y < canvas.height; y += 10) {
-        for (let x = 8; x < canvas.width; x += 10) context.fillRect(x, y, 1.3, 1.3);
+      context.fillStyle = '#9aa0b238';
+      for (let y = 10; y < canvas.height; y += 12) {
+        for (let x = 10; x < canvas.width; x += 12) context.fillRect(x, y, 1.2, 1.2);
       }
-      context.fillStyle = '#554253';
-      context.textAlign = 'center';
-      context.textBaseline = 'middle';
-      context.font = 'bold 52px KaiTi, serif';
-      context.fillText('好运', canvas.width / 2, canvas.height / 2);
     });
     confetti.replaceChildren();
     updateScratchProgress();
@@ -196,7 +414,7 @@
     card.keyboard.hidden = true;
     card.blessing.removeAttribute('aria-hidden');
     updateScratchProgress();
-    if (!scratchNext.hidden) celebrate();
+    celebrate(scratchNext.hidden ? 26 : 56);
     if (fromKeyboard) {
       const next = scratchCards.find(item => !item.keyboard.hidden)?.keyboard ?? scratchNext;
       next.focus({ preventScroll: true });
@@ -215,7 +433,7 @@
         if (pixels[(y * width + x) * 4 + 3] < 40) erased += 1;
       }
     }
-    if (erased >= sampled * .52) revealScratchCard(card);
+    if (erased >= sampled * .48) revealScratchCard(card);
   }
 
   function scratchAt(card, event) {
@@ -224,7 +442,7 @@
     const y = (event.clientY - bounds.top) * card.canvas.height / bounds.height;
     const brush = card.context;
     brush.globalCompositeOperation = 'destination-out';
-    brush.lineWidth = 58;
+    brush.lineWidth = 42;
     brush.lineCap = 'round';
     brush.beginPath();
     brush.moveTo(card.pointer.x ?? x, card.pointer.y ?? y);
@@ -256,6 +474,8 @@
   });
   resetScratchCards();
 
+  const travelRoute = root.querySelector('.travel-route');
+  const travelSvg = travelRoute.querySelector('svg');
   const memoryStops = Array.from(root.querySelectorAll('[data-memory]'));
   const travelLegs = Array.from(root.querySelectorAll('.travel-leg'));
   const travelCouple = root.querySelector('.travel-couple');
@@ -279,21 +499,25 @@
       photo: '两个人在武汉街头拿着气球和花束合影'
     },
     {
-      city: 'zhengzhou',
-      title: '第三站 · 郑州',
-      copy: '待解锁，最大的礼物——我把自己带来了，你可要请我喝正宗胡辣汤哦。',
-      photo: '抵达郑州东站的车票截图'
+      city: 'hefei',
+      title: '第三站 · 合肥',
+      copy: '这个冬天，我来陪你。2027，我们一同奔赴',
+      photo: '夜空中的彩色烟花与 2027 字样'
     }
   ];
   let walkedDistance = 0;
   let walkFrame = 0;
   let arrivedInWuhan = false;
+  let activeMemoryIndex = 0;
 
   function showMemoryDetails(index, withMotion) {
     const memory = memories[index];
     memoryNote.dataset.city = memory.city;
-    memoryImage.src = './' + memory.city + '-memory.webp';
-    memoryImage.alt = memory.photo;
+    memoryImage.parentElement.hidden = !memory.photo;
+    if (memory.photo) {
+      memoryImage.src = 'assets/' + memory.city + '-memory.webp';
+      memoryImage.alt = memory.photo;
+    }
     memoryTitle.textContent = memory.title;
     memoryCopy.textContent = memory.copy;
     if (withMotion) {
@@ -306,11 +530,16 @@
 
   function showMemory(index, withMotion = true) {
     cancelAnimationFrame(walkFrame);
+    activeMemoryIndex = index;
     const legLengths = travelLegs.map(leg => leg.getTotalLength());
     const stops = [0, legLengths[0], legLengths[0] + legLengths[1]];
     const destination = stops[index];
     const startingDistance = walkedDistance;
     const journey = destination - startingDistance;
+    const vb = travelSvg.viewBox.baseVal;
+    const vbW = vb.width || 300;
+    const vbH = vb.height || 200;
+    travelRoute.dataset.activeStop = String(index);
     memoryStops.forEach((stop, position) => stop.setAttribute('aria-pressed', String(position === index)));
 
     function placeCouple(distance) {
@@ -319,8 +548,8 @@
       const point = onFirstLeg
         ? travelLegs[0].getPointAtLength(distance)
         : travelLegs[1].getPointAtLength(distance - legLengths[0]);
-      travelCouple.style.left = (point.x / 280 * 100) + '%';
-      travelCouple.style.top = (point.y / 160 * 100) + '%';
+      travelCouple.style.left = (point.x / vbW * 100) + '%';
+      travelCouple.style.top = (point.y / vbH * 100) + '%';
     }
 
     function arrive() {
@@ -345,7 +574,7 @@
 
     travelCouple.classList.add('is-walking');
     const startTime = performance.now();
-    const duration = Math.min(1900, Math.max(420, Math.abs(journey) * 8));
+    const duration = Math.min(1700, Math.max(880, Math.abs(journey) * 14));
     function walk(now) {
       const progress = Math.min(1, (now - startTime) / duration);
       placeCouple(startingDistance + journey * progress);
@@ -473,8 +702,16 @@
     wardrobe.dataset.open = String(open);
     wardrobeButton.setAttribute('aria-expanded', String(open));
     wardrobeButton.textContent = open ? '衣柜打开了' : '打开衣柜';
-    wardrobeNote.textContent = open ? '衣柜里藏着一份礼物。' : '好像有人在里面等你。';
+    wardrobeNote.textContent = open ? '衣柜里藏着一份礼物。' : '点一点衣柜，看看藏着什么。';
   }
+
+  wardrobe.addEventListener('click', () => wardrobeButton.click());
+  wardrobe.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      wardrobeButton.click();
+    }
+  });
 
   wardrobeButton.addEventListener('click', async () => {
     if (wardrobe.dataset.open === 'true') return;
@@ -535,7 +772,17 @@
     scene.hidden = false;
     if (scene.id === 'greeting') {
       wishButton.hidden = true;
-      handwriting.play(() => { wishButton.hidden = false; });
+      if (greetingNext) greetingNext.hidden = !wish3dCompleted;
+      handwriting.play(() => {
+        wishButton.hidden = false;
+        animate(wishButton, [
+          { opacity: 0, transform: 'translateY(10px) scale(.95)' },
+          { opacity: 1, transform: 'translateY(0) scale(1)' }
+        ], 460);
+      });
+    }
+    if (scene.id === 'travel') {
+      showMemory(activeMemoryIndex, false);
     }
     updateScratchProgress();
     window.scrollTo(0, 0);
@@ -549,23 +796,48 @@
         .find(button => button.getClientRects().length)?.focus({ preventScroll: true });
       if (!envelopeFrom) animate(scene, [{ opacity: .85 }, { opacity: 1 }], 310);
       if (scene.id === 'letter') {
-        const envelope = scene.querySelector('.envelope');
-        if (envelopeFrom) {
-          const art = envelope.querySelector('.envelope-art');
-          const to = art.getBoundingClientRect();
-          const x = envelopeFrom.x + envelopeFrom.width / 2 - (to.x + to.width / 2);
-          const y = envelopeFrom.y + envelopeFrom.height / 2 - (to.y + to.height / 2);
-          const angle = 16 * Math.PI / 180;
-          const rotatedWidth = art.offsetWidth * Math.cos(angle) + art.offsetHeight * Math.sin(angle);
-          animate(envelope, [
-            { transform: 'translate(' + x + 'px,' + y + 'px) rotate(-16deg) scale(' + envelopeFrom.width / rotatedWidth + ')' },
-            { transform: 'translate(0, 0) rotate(-6deg) scale(1)' }
-          ], 450);
-        } else {
-          animate(envelope, [
-            { opacity: .6, transform: 'translateY(14px) rotate(-3deg)' },
-            { opacity: 1, transform: 'translateY(0) rotate(-6deg)' }
-          ], 400);
+        const env = scene.querySelector('.wish-envelope');
+        const pol = scene.querySelector('.wish-polaroid');
+        const note = scene.querySelector('.wish-note-card');
+        const banner = scene.querySelector('.wish-banner');
+        const orderedProps = [
+          scene.querySelector('.prop-hat'),
+          scene.querySelector('.prop-glasses'),
+          scene.querySelector('.prop-star'),
+          scene.querySelector('.prop-cake')
+        ].filter(Boolean);
+
+        if (env) {
+          animate(env, [
+            { opacity: 0, transform: 'translateX(-52px) scale(.92)' },
+            { opacity: 1, transform: 'translateX(0) scale(1)' }
+          ], 460, { delay: 0, fill: 'backwards' });
+        }
+        if (pol) {
+          animate(pol, [
+            { opacity: 0, transform: 'translateX(-120px) rotate(-10deg) scale(.86)' },
+            { opacity: 1, transform: 'translateX(0) rotate(-3deg) scale(1)' }
+          ], 540, { delay: 180, fill: 'backwards' });
+        }
+        if (note) {
+          animate(note, [
+            { opacity: 0, transform: 'translateX(-210px) rotate(-5deg) scale(.88)' },
+            { opacity: 1, transform: 'translateX(0) rotate(1.6deg) scale(1)' }
+          ], 560, { delay: 360, fill: 'backwards' });
+        }
+        if (banner) {
+          animate(banner, [
+            { opacity: 0, transform: 'translateX(-240px) rotate(-8deg) scale(.85)' },
+            { opacity: 1, transform: 'translateX(0) rotate(2deg) scale(1)' }
+          ], 520, { delay: 540, fill: 'backwards' });
+        }
+        if (!wishCompleted) {
+          orderedProps.forEach((prop, idx) => {
+            animate(prop, [
+              { opacity: 0, transform: 'translate(calc(-50% - 240px), calc(-50% - 16px)) scale(.68) rotate(-14deg)' },
+              { opacity: 1, transform: 'translate(-50%, -50%) scale(1) rotate(0deg)' }
+            ], 560, { delay: 700 + idx * 145, fill: 'backwards' });
+          });
         }
       }
       if (scene.id === 'greeting') {
@@ -600,6 +872,9 @@
       if (button.hasAttribute('aria-busy')) return;
       const request = ++sceneChange;
       if (button === restart) {
+        resetWishDressup();
+        wish3dCompleted = false;
+        if (greetingNext) greetingNext.hidden = true;
         resetScratchCards();
         arrivedInWuhan = false;
         travelNext.hidden = true;
@@ -623,8 +898,8 @@
         ], 620, holdPose));
       } else if (mailboxLetter) {
         transitions.push(animate(mailboxLetter, [
-          { transform: 'translate(0, 0) rotate(-12deg) scale(1)' },
-          { transform: 'translate(-38px, -52px) rotate(-16deg) scale(1.44)' }
+          { transform: 'translate(0, 0) rotate(-5deg) scale(1)' },
+          { transform: 'translate(-44px, -48px) rotate(-14deg) scale(1.42)' }
         ], 455, holdPose));
       }
       const running = transitions.filter(Boolean);

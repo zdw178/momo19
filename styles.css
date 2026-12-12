@@ -38,12 +38,12 @@ body { margin: 0; background: #1d120f; }
     gap: 24px;
     text-align: center;
   }
-  #birthday-mobile .scene[data-scene="1"] { background-color: #f4e4d8; }
-  #birthday-mobile .scene[data-scene="2"] { background-color: #efe3cd; }
-  #birthday-mobile .scene[data-scene="3"] { background-color: #f1e5cb; gap: 16px; }
-  #birthday-mobile .scene[data-scene="4"] { background-color: #f7ebd4; }
-  #birthday-mobile .scene[data-scene="5"] { background-color: #eae4d3; gap: 12px; }
-  #birthday-mobile .scene[data-scene="6"] { background-color: #f3e1d5; gap: 16px; }
+  #birthday-mobile .scene[data-scene="1"] { background-color: #f4ecdc; }
+  #birthday-mobile .scene[data-scene="2"] { background-color: #f4ecdc; }
+  #birthday-mobile .scene[data-scene="3"] { background-color: #f4ecdc; gap: 16px; }
+  #birthday-mobile .scene[data-scene="4"] { background-color: #f4ecdc; }
+  #birthday-mobile .scene[data-scene="5"] { background-color: #f4ecdc; gap: 12px; }
+  #birthday-mobile .scene[data-scene="6"] { background-color: #f4ecdc; gap: 16px; }
   #birthday-mobile h2 { font-family: inherit; font-size: 36px; line-height: 40px; font-weight: 600; letter-spacing: .04em; text-wrap: balance; margin: 0; }
   #birthday-mobile p { margin: 0; }
   #birthday-mobile button { color: inherit; font: inherit; cursor: pointer; }
@@ -86,7 +86,7 @@ body { margin: 0; background: #1d120f; }
     transform: translateX(-50%);
     border: 1px solid #cab392;
     border-radius: 3px;
-    background: #fffaea url("./paper-grain.webp");
+    background: #fffaea url("assets/paper-grain.webp");
     background-blend-mode: multiply;
     box-shadow: 2px 6px 10px #68473233;
   }
@@ -133,7 +133,7 @@ body { margin: 0; background: #1d120f; }
   #birthday-mobile .travel-stop[aria-pressed="true"] { background: var(--wine); border-color: var(--wine); color: #fff9e9; }
   #birthday-mobile [data-memory="0"] { left: 78%; top: 41%; }
   #birthday-mobile [data-memory="1"] { left: 24%; top: 69%; }
-  #birthday-mobile [data-memory="2"] { left: 43%; top: 25%; }
+  #birthday-mobile [data-memory="2"] { left: 60.357%; top: 45%; }
   #birthday-mobile .travel-note { min-height: 76px; width: min(100%, 280px); text-align: start; }
   #birthday-mobile .travel-note h3 { margin: 0 0 4px; color: var(--wine); font-size: 16px; line-height: 24px; font-weight: 600; }
   #birthday-mobile .travel-note p, #birthday-mobile .wardrobe-note { font-size: 16px; line-height: 24px; }
@@ -147,7 +147,7 @@ body { margin: 0; background: #1d120f; }
     border-radius: 3px 7px 7px 3px;
     background:
       linear-gradient(175deg, #554237, #231e1b 48%, #35251e 79%, #5e4430),
-      url("./paper-grain.webp");
+      url("assets/paper-grain.webp");
     background-blend-mode: multiply;
     mask:
       linear-gradient(#000 0 0) center / 100% calc(100% - 30px) no-repeat,
@@ -334,14 +334,83 @@ body { background: #eee3cc; }
   --line: #b8a589;
 }
 #birthday-mobile .site-header {
-  background: #f5eddc;
+  background: #f6eedee8;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--ink);
-  border-color: #cdbda4;
+  border-bottom: 1px solid #d7c7ad88;
+}
+#birthday-mobile .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: KaiTi, "STKaiti", "Kaiti SC", "Songti SC", serif;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  color: #4f3229;
+}
+#birthday-mobile .wordmark::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #c85256, #8c373c);
+  box-shadow: 0 0 0 2px #8c373c22;
+}
+#birthday-mobile nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-family: KaiTi, "STKaiti", "Kaiti SC", "Songti SC", serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  color: #6b5243;
+}
+#birthday-mobile .site-header nav a {
+  position: relative;
+  padding: 6px 2px;
+  transition: color 200ms ease;
+}
+#birthday-mobile .site-header nav a:hover {
+  color: var(--wine);
+  text-decoration: none;
 }
 #birthday-mobile .site-header a:focus-visible { outline-color: var(--wine); }
-#birthday-mobile .site-header a[aria-current] { color: var(--wine); }
+#birthday-mobile .site-header a[aria-current] {
+  color: var(--wine);
+  text-decoration: none;
+}
+#birthday-mobile .site-header nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--wine) 20%, var(--wine) 80%, transparent);
+}
+#birthday-mobile .postmark {
+  justify-content: flex-end;
+  border-bottom: 0;
+  padding-bottom: 0;
+  font-family: KaiTi, "STKaiti", "Kaiti SC", serif;
+  font-size: 15px;
+  letter-spacing: .16em;
+  color: #8c6c5a;
+}
+#birthday-mobile .postmark span {
+  padding: 3px 12px;
+  border: 1px dashed #c8b39799;
+  border-radius: 999px;
+  background: #fbf4e6a8;
+}
 #birthday-mobile .scene {
-  background-image: url("./paper-grain.webp");
+  background-color: #f4ecdc;
+  background-image: url("assets/paper-grain.webp");
+  background-size: 560px;
   background-blend-mode: multiply;
 }
 #birthday-mobile h1, #birthday-mobile .scene:not(.cover) h2 {
@@ -350,23 +419,44 @@ body { background: #eee3cc; }
   text-wrap: balance;
 }
 #birthday-mobile .cover {
-  display: flex;
+  display: block;
   min-height: calc(100svh - 64px);
-  justify-content: center;
-  gap: 12px;
-  padding: 32px var(--page-gutter) 40px;
-  background-color: #f5eddc;
+  padding: 0;
+  background-color: #f4ecdc;
+  background-image: url("assets/paper-grain.webp");
+  background-size: 560px;
+  background-blend-mode: multiply;
   color: var(--ink);
-  text-align: center;
+  text-align: start;
+  overflow: clip;
 }
-#birthday-mobile .cover-copy { justify-items: center; gap: 8px; }
-#birthday-mobile .cover-deck { color: #674f40; }
-#birthday-mobile .cover-props {
-  width: min(100%, 880px);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: end;
-  justify-items: center;
+#birthday-mobile .cover-stage {
+  position: relative;
+  width: min(100%, 1260px);
+  height: clamp(540px, calc(100svh - 64px), 780px);
+  margin-inline: auto;
+}
+#birthday-mobile .cover-whisper {
+  position: absolute;
+  margin: 0;
+  font-family: KaiTi, "STKaiti", "Kaiti SC", "Songti SC", serif;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: #362820;
+  line-height: 1.7;
+  text-shadow: 0 1px 0 #fff8ea99;
+  user-select: none;
+}
+#birthday-mobile .cover-whisper-phone {
+  top: 23.5%;
+  left: 20.5%;
+  font-size: clamp(23px, 2.35vw, 35px);
+}
+#birthday-mobile .cover-whisper-mail {
+  top: 71.5%;
+  left: 42%;
+  font-size: clamp(21px, 2.1vw, 31px);
+  color: #3f2f26;
 }
 #birthday-mobile .cover-prop,
 #birthday-mobile .film-spool {
@@ -381,42 +471,82 @@ body { background: #eee3cc; }
   color: var(--wine);
 }
 #birthday-mobile .cover-prop {
-  width: min(100%, 330px, 43svh);
+  position: absolute;
+  width: auto;
   min-width: 0;
   cursor: pointer;
 }
-#birthday-mobile .paper-prop {
-  display: block;
-  flex-shrink: 0;
-  width: 100%;
-  aspect-ratio: 1;
-  background: url("./paper-props.webp") no-repeat 0 0 / 300% 200%;
-  mix-blend-mode: multiply;
+#birthday-mobile .phone-prop {
+  top: -4px;
+  left: 9.5%;
+  padding: 0 14px 14px;
+  align-content: start;
 }
-#birthday-mobile .prop-mailbox { background-position: 50% 0; }
-#birthday-mobile .prop-envelope { background-position: 50% 100%; }
+#birthday-mobile .phone-hang {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0%;
+  animation: phone-sway 5.2s ease-in-out infinite;
+}
+#birthday-mobile .phone-cord-svg {
+  display: block;
+  width: clamp(32px, 3.2vw, 44px);
+  height: clamp(185px, 31svh, 275px);
+  overflow: visible;
+  margin-bottom: -14px;
+  z-index: 1;
+}
+#birthday-mobile .phone-cord-svg .cord-shadow {
+  stroke: #5b1b182e;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  transform: translate(2px, 2px);
+}
+#birthday-mobile .phone-cord-svg .cord-main {
+  stroke: #c62429;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+}
+#birthday-mobile .phone-cord-svg .cord-shine {
+  stroke: #eb666088;
+  stroke-width: 1;
+  stroke-linecap: round;
+  transform: translate(-.6px, -.4px);
+}
+#birthday-mobile .cover-phone-img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: clamp(68px, 6.2vw, 88px);
+  height: auto;
+  filter: drop-shadow(4px 9px 9px #4a2a1d3d);
+  transform-origin: 50% 10%;
+  animation: phone-ring 4.2s ease-in-out infinite;
+  transition: transform 280ms cubic-bezier(.22,1,.36,1), filter 280ms ease;
+}
+#birthday-mobile .mailbox-prop {
+  top: 17%;
+  right: 9.5%;
+  width: clamp(255px, 28vw, 370px);
+}
+#birthday-mobile .cover-mailbox-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(4px 10px 12px #5c422c2b);
+  pointer-events: none;
+}
 #birthday-mobile .cover-prop .mailbox-letter {
   position: absolute;
-  width: min(35%, 116px);
+  width: 41%;
   height: auto;
-  top: 43%;
-  left: 15%;
-  filter: drop-shadow(2px 3px 2px #4f302b66);
+  top: 29.5%;
+  left: 6.5%;
+  filter: drop-shadow(3px 6px 6px #4a2d2054);
   pointer-events: none;
-  transform: rotate(-12deg);
-}
-#birthday-mobile .phone-prop .prop-phone {
-  transform-origin: 50% 22%;
-  animation: phone-ring 3.8s ease-in-out infinite;
-}
-#birthday-mobile .phone-cord {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  height: 12%;
-  width: 5px;
-  border-left: 2px dashed var(--wine);
-  opacity: .8;
+  transform: rotate(-5deg);
+  transition: transform 260ms cubic-bezier(.22,1,.36,1), filter 260ms ease;
 }
 #birthday-mobile .prop-label {
   padding: 8px 18px;
@@ -425,32 +555,390 @@ body { background: #eee3cc; }
   font: 500 16px/24px system-ui, sans-serif;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  #birthday-mobile .mailbox-letter { transition: translate 220ms ease-out; }
-  #birthday-mobile .mailbox-prop:hover .mailbox-letter { translate: 0 -6px; }
+  #birthday-mobile .phone-prop:hover .cover-phone-img {
+    transform: rotate(-7deg) scale(1.05);
+    filter: drop-shadow(6px 12px 13px #4a2a1d54);
+  }
+  #birthday-mobile .mailbox-prop:hover .mailbox-letter {
+    transform: translate(-10px, -6px) rotate(-9deg) scale(1.05);
+    filter: drop-shadow(6px 11px 11px #4a2d2068);
+  }
+}
+@keyframes phone-sway {
+  0%, 100% { transform: rotate(-1.3deg); }
+  50% { transform: rotate(1.3deg); }
 }
 @keyframes phone-ring {
-  0%, 12%, 27%, 100% { rotate: 0deg; }
-  16%, 23% { rotate: -9deg; }
-  20% { rotate: 9deg; }
+  0%, 16%, 34%, 100% { rotate: 0deg; }
+  20%, 28% { rotate: -6.5deg; }
+  24% { rotate: 6.5deg; }
 }
 
-#birthday-mobile .birthday-cake {
-  display: grid;
-  grid-template-rows: auto 48px;
-  justify-items: center;
-  align-items: center;
-  gap: 12px;
-  width: min(100%, 390px);
+/* ---------- 第二页：拍立得装扮 + 闭眼许愿互动页 ---------- */
+#birthday-mobile #letter.wish-scene {
+  display: block;
+  min-height: calc(100svh - 64px);
+  padding: 0;
+  background-color: #f4ecdc;
+  background-image: url("assets/paper-grain.webp");
+  background-size: 560px;
+  background-blend-mode: multiply;
+  text-align: start;
+  overflow: clip;
 }
-#birthday-mobile .birthday-cake img {
+#birthday-mobile .wish-stage {
+  position: relative;
+  width: min(100%, 1260px);
+  height: clamp(560px, calc(100svh - 64px), 790px);
+  margin-inline: auto;
+  user-select: none;
+}
+#birthday-mobile .wish-envelope {
+  position: absolute;
+  left: 3.5%;
+  top: 10%;
+  width: clamp(210px, 24vw, 330px);
+  height: auto;
+  filter: drop-shadow(4px 10px 14px #5a3e2829);
+  pointer-events: none;
+  z-index: 1;
+}
+#birthday-mobile .wish-polaroid {
+  position: absolute;
+  left: 19.5%;
+  top: 22%;
+  width: clamp(210px, 24vw, 320px);
+  margin: 0;
+  padding: clamp(10px, 1.2vw, 15px) clamp(10px, 1.2vw, 15px) clamp(34px, 4vw, 52px);
+  background: #fffefb;
+  border-radius: 3px;
+  box-shadow: 0 14px 32px #4c332232, 0 2px 6px #4c33221c;
+  transform: rotate(-3deg);
+  transition: box-shadow 220ms ease, transform 220ms ease;
+  z-index: 3;
+}
+#birthday-mobile .wish-polaroid.is-drop-active {
+  box-shadow: 0 0 0 3px #d9a05b99, 0 18px 38px #4c332240;
+}
+#birthday-mobile .wish-polaroid-frame {
+  position: relative;
+  overflow: hidden;
+  background: #eae2d3;
+  aspect-ratio: 4 / 5;
+}
+#birthday-mobile .wish-polaroid-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 44%, #fffdf814 0%, #f5ece038 100%);
+  pointer-events: none;
+}
+#birthday-mobile .wish-polaroid-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  filter: blur(5.5px) saturate(.96) brightness(1.03);
+  transform: scale(1.07);
+  pointer-events: none;
+}
+#birthday-mobile .wish-note-card {
+  position: absolute;
+  left: 46%;
+  top: 11.5%;
+  width: clamp(236px, 24.5vw, 318px);
+  min-height: clamp(290px, 34vw, 415px);
+  padding: clamp(54px, 6.2vw, 76px) clamp(18px, 2.2vw, 28px) 28px;
+  background: #fff9ee url("assets/paper-grain.webp");
+  background-blend-mode: multiply;
+  border-radius: 2px;
+  box-shadow: 4px 10px 24px #5a3d281f;
+  transform: rotate(1.6deg);
+  z-index: 2;
+}
+#birthday-mobile .wish-wax-seal {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  width: clamp(56px, 5.5vw, 76px);
+  height: auto;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 4px 7px #4d191947);
+  pointer-events: none;
+}
+#birthday-mobile #letter .wish-note-card h2.wish-note-text {
+  margin: 0;
+  font-family: KaiTi, "STKaiti", "Kaiti SC", "Songti SC", serif;
+  font-size: clamp(19px, 1.9vw, 26px);
+  font-weight: 500;
+  line-height: 1.82;
+  letter-spacing: .04em;
+  color: #35271f;
+  white-space: nowrap;
+}
+#birthday-mobile .wish-progress {
+  margin-top: 22px;
+  color: #8c5c49;
+  font: 500 13px/18px system-ui, sans-serif;
+  letter-spacing: .04em;
+}
+#birthday-mobile .wish-banner {
+  position: absolute;
+  top: 7.5%;
+  right: 7.5%;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  transform: rotate(2deg);
+  pointer-events: none;
+  z-index: 2;
+}
+#birthday-mobile .wish-banner .banner-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+#birthday-mobile .wish-banner .b-char {
+  display: inline-block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 3vw, 42px);
+  font-weight: 900;
+  line-height: 1;
+  -webkit-text-stroke: 2px #fffdf8;
+  paint-order: stroke fill;
+  filter: drop-shadow(1px 3px 3px #4b312333);
+}
+#birthday-mobile .wish-banner .c1 { color: #b92c34; transform: rotate(-6deg); }
+#birthday-mobile .wish-banner .c2 { color: #3d6d53; transform: rotate(4deg) translateY(2px); }
+#birthday-mobile .wish-banner .c3 { color: #2f5d84; transform: rotate(-4deg); }
+#birthday-mobile .wish-banner .c4 { color: #d68d2a; transform: rotate(6deg) translateY(-1px); }
+#birthday-mobile .wish-banner .c5 { color: #6d477c; transform: rotate(-5deg) translateY(1px); }
+#birthday-mobile .wish-banner .c6 { color: #c95d36; transform: rotate(5deg); }
+
+#birthday-mobile .wish-prop {
+  position: absolute;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  transform: translate(-50%, -50%);
+  transition: transform 240ms cubic-bezier(.22,1,.36,1), filter 200ms ease, left 420ms cubic-bezier(.22,1,.36,1), top 420ms cubic-bezier(.22,1,.36,1);
+  z-index: 8;
+}
+#birthday-mobile .wish-prop.is-dragging {
+  cursor: grabbing;
+  transition: none;
+  transform: translate(-50%, -50%) scale(1.1);
+  filter: drop-shadow(0 12px 16px #3b24164a);
+  z-index: 25;
+}
+#birthday-mobile .wish-prop[data-placed="true"] {
+  z-index: 12;
+}
+#birthday-mobile .wish-prop img,
+#birthday-mobile .wish-prop svg {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 16px 15px #6b3f3626);
+  pointer-events: none;
+  filter: drop-shadow(0 5px 8px #4a312233);
+}
+#birthday-mobile .prop-hat { left: 89%; top: 37%; width: clamp(68px, 6.8vw, 94px); }
+#birthday-mobile .prop-glasses { left: 79.5%; top: 52%; width: clamp(82px, 8.2vw, 112px); }
+#birthday-mobile .prop-star { left: 74.5%; top: 69%; width: clamp(72px, 7vw, 96px); }
+#birthday-mobile .prop-cake { left: 87.5%; top: 73%; width: clamp(128px, 13.5vw, 184px); }
+#birthday-mobile .wish-prop.prop-star[data-placed="true"] {
+  z-index: 14;
+  animation: star-twinkle 2.6s ease-in-out infinite;
+}
+@keyframes star-twinkle {
+  0%, 100% { filter: drop-shadow(0 0 4px #ffd86b99); }
+  50% { filter: drop-shadow(0 0 12px #ffcf4dcc); }
+}
+
+#birthday-mobile .wish-gift-area {
+  position: absolute;
+  right: 6%;
+  bottom: 8%;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  z-index: 15;
+}
+#birthday-mobile .wish-gift-copy {
+  margin: 0;
+  font-family: KaiTi, "STKaiti", "Kaiti SC", "Songti SC", serif;
+  font-size: clamp(20px, 2vw, 27px);
+  line-height: 1.55;
+  color: #36271f;
+  text-align: left;
+}
+#birthday-mobile .wish-gift-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  width: clamp(120px, 12.5vw, 168px);
+  animation: gift-float 2.4s ease-in-out infinite;
+  transition: transform 240ms cubic-bezier(.22,1,.36,1);
+}
+#birthday-mobile .wish-gift-btn:hover {
+  transform: scale(1.07) rotate(-3deg);
+}
+#birthday-mobile .wish-gift-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 14px #56241d38);
+}
+@keyframes gift-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-6px) rotate(1.5deg); }
+}
+
+/* 闭眼许愿弧形黑幕与流星划过 */
+#birthday-mobile .wish-eyelids {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+}
+#birthday-mobile .wish-eyelids .eyelid {
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  height: 62%;
+  background: #0d0a09;
+}
+#birthday-mobile .wish-eyelids .eyelid-top {
+  top: 0;
+  border-radius: 0 0 50% 50% / 0 0 22% 22%;
+  transform: translateY(-102%);
+}
+#birthday-mobile .wish-eyelids .eyelid-bottom {
+  bottom: 0;
+  border-radius: 50% 50% 0 0 / 22% 22% 0 0;
+  transform: translateY(102%);
+}
+#birthday-mobile .wish-eyelids .wish-meteor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(190px, 24vw, 320px);
+  opacity: 0;
+  filter: drop-shadow(0 0 24px #ffe590ee) drop-shadow(0 0 52px #ffbe4faa);
+}
+#birthday-mobile .wish-eyelids .wish-meteor svg { display: block; width: 100%; height: auto; }
+
+/* ---------- 第三页：手写祝福信纸与 3D 生日蛋糕 ---------- */
+#birthday-mobile #greeting {
+  background-color: #f4ecdc;
+  background-image:
+    radial-gradient(circle at 26% 44%, #ffe5ae66 0%, #f6dfba22 32%, transparent 62%),
+    radial-gradient(circle at 80% 78%, #e4d1b344 0%, transparent 56%),
+    url("assets/paper-grain.webp");
+  background-size: auto, auto, 560px;
+  background-blend-mode: normal, normal, multiply;
+  padding-top: 56px;
+}
+#birthday-mobile .birthday-cake {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 54px;
+  justify-items: center;
+  align-items: center;
+  gap: 18px;
+  width: min(100%, 400px);
+}
+#birthday-mobile .cake-glow {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  width: 76%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffda8a5c 0%, #f7be7229 44%, transparent 72%);
+  pointer-events: none;
+  animation: candle-aura 3.6s ease-in-out infinite alternate;
+}
+@keyframes candle-aura {
+  from { opacity: .78; transform: translateX(-50%) scale(.96); }
+  to { opacity: 1; transform: translateX(-50%) scale(1.04); }
+}
+#birthday-mobile .birthday-cake img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 20px #6b3f362e);
 }
 #birthday-mobile .birthday-cake .open-wish {
-  padding-inline: 24px;
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 28px;
+  border: 1px solid #d9a77a99;
   border-radius: 999px;
+  background: linear-gradient(135deg, #9f3f45, #7b2932);
+  color: #fff8eb;
+  font-family: KaiTi, "STKaiti", "Kaiti SC", serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  box-shadow:
+    inset 0 0 0 2px #fff2d926,
+    0 8px 20px #7b29323d,
+    0 0 0 0 #e7b86f55;
+  transition: transform 240ms cubic-bezier(.22,1,.36,1), box-shadow 240ms ease, filter 240ms ease;
+  animation: wish-btn-glow 2.8s ease-in-out infinite;
+}
+#birthday-mobile .birthday-cake .open-wish:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 0 0 2px #fff2d940,
+    0 12px 24px #7b29324d;
+}
+#birthday-mobile .birthday-cake .open-wish .wish-spark {
+  color: #ffe299;
+  font-size: 15px;
+}
+@keyframes wish-btn-glow {
+  0%, 100% { box-shadow: inset 0 0 0 2px #fff2d926, 0 8px 20px #7b29323d, 0 0 0 0 #e7b86f44; }
+  50% { box-shadow: inset 0 0 0 2px #fff2d938, 0 10px 24px #7b29324a, 0 0 0 7px #e7b86f00; }
+}
+#birthday-mobile .greeting-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 26px;
+  border: 1px solid #b49272;
+  border-radius: 999px;
+  background: #fffaf0;
+  color: #6b2b32;
+  font-family: KaiTi, "STKaiti", "Kaiti SC", serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  box-shadow:
+    inset 0 0 0 2px #efe1c9,
+    0 6px 16px #5d402c1f;
+  transition: transform 220ms cubic-bezier(.22,1,.36,1), background-color 220ms ease, color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+#birthday-mobile .greeting-next:hover {
+  background: #8c373c;
+  border-color: #8c373c;
+  color: #fff9ec;
+  box-shadow:
+    inset 0 0 0 2px #ffffff26,
+    0 10px 22px #7b293238;
+  transform: translateY(-2px);
 }
 #birthday-mobile .birthday-wish {
   width: min(1360px, 100%);
@@ -492,24 +980,73 @@ body { background: #eee3cc; }
 }
 #birthday-mobile #greeting .letter {
   position: relative;
-  padding: clamp(20px, 3.2vw, 44px);
-  gap: 14px;
-  background: #fff9e9 url("./paper-grain.webp");
-  background-blend-mode: multiply;
+  width: min(100%, 576px);
+  padding: clamp(32px, 4vw, 52px) clamp(26px, 4vw, 52px);
+  gap: 16px;
+  border: 1px solid #d5bfa0;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 39px,
+      #ccb79836 39px,
+      #ccb79836 40px
+    ),
+    url("assets/paper-grain.webp"),
+    linear-gradient(170deg, #fffdf7 0%, #fcf4e4 100%);
+  background-blend-mode: normal, multiply, normal;
+  box-shadow:
+    inset 0 0 0 10px transparent,
+    inset 0 0 0 11px #d7c3a566,
+    0 14px 34px #5a3e2924,
+    0 2px 6px #5a3e2914;
+  transform: rotate(.5deg);
+}
+#birthday-mobile #greeting .letter::before {
+  content: "";
+  position: absolute;
+  inset: 5px -4px -5px 6px;
+  z-index: -1;
+  border: 1px solid #d8c5a888;
+  border-radius: 4px;
+  background: #f9efdc;
+  transform: rotate(-1.4deg);
+  box-shadow: 0 8px 20px #5a3e2918;
+}
+#birthday-mobile #greeting .letter-tape {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 112px;
+  height: 26px;
+  transform: translateX(-50%) rotate(-2deg);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      #e6cfa888 0 6px,
+      #f2e2c488 6px 12px
+    );
+  border-left: 1px dashed #c8ae8466;
+  border-right: 1px dashed #c8ae8466;
+  box-shadow: 0 2px 5px #6b4e341f;
+  pointer-events: none;
 }
 #birthday-mobile #greeting .letter h2 {
-  font-size: clamp(25px, 2.6vw, 39px);
-  line-height: 1.45;
-  letter-spacing: 0;
+  font-size: clamp(24px, 2.5vw, 36px);
+  line-height: 1.5;
+  letter-spacing: .03em;
+  color: #3a2a22;
 }
-#birthday-mobile #greeting .letter p { font: 400 clamp(17px, 1.65vw, 23px)/1.65 KaiTi, STKaiti, serif; }
+#birthday-mobile #greeting .letter p { font: 400 clamp(17px, 1.6vw, 22px)/1.75 KaiTi, STKaiti, serif; color: #46352c; }
 #birthday-mobile #greeting .letter-quotes {
   display: grid;
-  gap: 2px;
-  padding-left: 12px;
-  border-left: 2px solid #b68b6c;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 6px 0 6px 16px;
+  border-left: 2.5px solid #a85552;
 }
-#birthday-mobile #greeting .letter-quotes p { font-size: clamp(22px, 2.1vw, 29px); }
+#birthday-mobile #greeting .letter-quotes p { font-size: clamp(22px, 2.05vw, 28px); color: #5c2a2c; }
 #birthday-mobile .pencil-readable {
   position: absolute;
   width: 1px;
@@ -547,24 +1084,190 @@ body { background: #eee3cc; }
   pointer-events: none;
 }
 #birthday-mobile .travel-route {
-  height: clamp(235px, 27vw, 385px);
-  background: #f6eedb url("./travel-map.webp") center / cover no-repeat;
-  color: #7d4b42;
-  transform: rotate(-1deg);
+  width: min(100%, 600px);
+  height: auto;
+  aspect-ratio: 3 / 2;
+  background: #f6eedb url("assets/travel-map.webp") center / 100% 100% no-repeat;
+  color: #8c373c;
+  border: 1px solid #c9b490;
+  box-shadow: 4px 6px 14px #6b523926;
+  transform: rotate(-.8deg);
+}
+#birthday-mobile .travel-leader {
+  stroke: #7d5847;
+  stroke-width: 0.9;
+  stroke-dasharray: 2 1.8;
+  opacity: .72;
+  transition: stroke 220ms ease, opacity 220ms ease, stroke-width 220ms ease;
+}
+#birthday-mobile .travel-route[data-active-stop="0"] .travel-leader[data-leader="0"],
+#birthday-mobile .travel-route[data-active-stop="1"] .travel-leader[data-leader="1"],
+#birthday-mobile .travel-route[data-active-stop="2"] .travel-leader[data-leader="2"] {
+  stroke: var(--wine);
+  stroke-width: 1.25;
+  stroke-dasharray: none;
+  opacity: .95;
+}
+#birthday-mobile .travel-pin .pin-ring {
+  fill: #fff8ea;
+  stroke: #7b5343;
+  stroke-width: 0.9;
+}
+#birthday-mobile .travel-pin .pin-dot {
+  fill: #8d6452;
+  transition: fill 220ms ease;
+}
+#birthday-mobile .travel-pin .pin-pulse {
+  fill: #8c373c40;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+#birthday-mobile .travel-route[data-active-stop="0"] .travel-pin[data-pin="0"] .pin-ring,
+#birthday-mobile .travel-route[data-active-stop="1"] .travel-pin[data-pin="1"] .pin-ring,
+#birthday-mobile .travel-route[data-active-stop="2"] .travel-pin[data-pin="2"] .pin-ring {
+  stroke: var(--wine);
+}
+#birthday-mobile .travel-route[data-active-stop="0"] .travel-pin[data-pin="0"] .pin-dot,
+#birthday-mobile .travel-route[data-active-stop="1"] .travel-pin[data-pin="1"] .pin-dot,
+#birthday-mobile .travel-route[data-active-stop="2"] .travel-pin[data-pin="2"] .pin-dot {
+  fill: var(--wine);
+}
+#birthday-mobile .travel-route[data-active-stop="0"] .travel-pin[data-pin="0"] .pin-pulse,
+#birthday-mobile .travel-route[data-active-stop="1"] .travel-pin[data-pin="1"] .pin-pulse,
+#birthday-mobile .travel-route[data-active-stop="2"] .travel-pin[data-pin="2"] .pin-pulse {
+  opacity: 1;
+  animation: travel-pin-pulse 2s ease-out infinite;
+}
+@keyframes travel-pin-pulse {
+  0% { transform: scale(.65); opacity: .75; }
+  100% { transform: scale(1.7); opacity: 0; }
 }
 #birthday-mobile .travel-stop {
-  box-shadow: 2px 3px #59433430;
-  border-radius: 4px;
-}
-#birthday-mobile .travel-note {
-  display: grid;
-  grid-template-columns: minmax(104px, .8fr) minmax(0, 1fr);
+  display: inline-flex;
   align-items: center;
-  gap: 16px;
-  background: #fff8e6;
-  border: 1px solid #cbb598;
-  padding: 16px;
-  box-shadow: 4px 5px #725b4024;
+  gap: 4px;
+  min-width: auto;
+  min-height: 32px;
+  padding: 4px 10px 4px 7px;
+  white-space: nowrap;
+  border: 1px solid #a88d6e;
+  border-radius: 999px;
+  background: #fff9ecfa;
+  color: #4a3127;
+  font: 600 clamp(12px, 1.1vw, 14px)/1 system-ui, sans-serif;
+  box-shadow: 2px 3px 6px #59433430;
+  transition: transform 200ms cubic-bezier(.22,1,.36,1), background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+  z-index: 2;
+}
+#birthday-mobile .travel-stop::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+#birthday-mobile .travel-stop .stop-num {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #eadbc1;
+  color: #6b4336;
+  font-size: 11px;
+  font-weight: 700;
+}
+#birthday-mobile .travel-stop:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+  border-color: var(--wine);
+}
+#birthday-mobile .travel-stop[aria-pressed="true"] {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: #fff9e9;
+  box-shadow: 2px 4px 10px #6d262b45;
+}
+#birthday-mobile .travel-stop[aria-pressed="true"] .stop-num {
+  background: #fff4df;
+  color: var(--wine);
+}
+/* 错位引线标签坐标（与 SVG leader 末端精确对齐，匹配中东部聚焦水彩地图） */
+#birthday-mobile [data-memory="0"] { left: 84%; top: 49%; }
+#birthday-mobile [data-memory="1"] { left: 18%; top: 79%; }
+#birthday-mobile [data-memory="2"] { left: 41%; top: 33%; }
+#birthday-mobile .travel-note {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(112px, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  background:
+    url("assets/paper-grain.webp"),
+    linear-gradient(168deg, #fffdf8 0%, #fbf3e2 100%);
+  background-blend-mode: multiply, normal;
+  border: 1px solid #d5bfa0;
+  border-radius: 4px;
+  padding: 20px 18px 18px;
+  box-shadow:
+    inset 0 0 0 6px transparent,
+    inset 0 0 0 7px #d9c5a755,
+    0 12px 26px #5a3e2920,
+    0 2px 5px #5a3e2912;
+  transform: rotate(-.5deg);
+}
+#birthday-mobile .travel-note::before {
+  content: "";
+  position: absolute;
+  inset: 4px -3px -4px 4px;
+  z-index: -1;
+  border: 1px solid #d6c2a488;
+  border-radius: 4px;
+  background: #f8eedb;
+  transform: rotate(1.4deg);
+}
+#birthday-mobile .travel-note-tape {
+  position: absolute;
+  top: -11px;
+  left: 26%;
+  width: 78px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: repeating-linear-gradient(-45deg, #e5cda48c 0 5px, #f4e4c78c 5px 10px);
+  border-left: 1px dashed #c8ae8466;
+  border-right: 1px dashed #c8ae8466;
+  box-shadow: 0 2px 4px #6b4e341a;
+  pointer-events: none;
+}
+#birthday-mobile .travel-note-stamp {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px dashed #b27a6d75;
+  border-radius: 50%;
+  color: #a1655a88;
+  font: 700 9px/1.15 Georgia, serif;
+  letter-spacing: .06em;
+  text-align: center;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+#birthday-mobile .travel-note h3 {
+  margin: 0 0 8px;
+  color: var(--wine);
+  font-family: KaiTi, "STKaiti", "Kaiti SC", serif;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+#birthday-mobile .travel-note .memory-copy {
+  font-family: KaiTi, "STKaiti", "Kaiti SC", serif;
+  font-size: 18px;
+  line-height: 1.7;
+  color: #46342a;
 }
 #birthday-mobile .travel-note .travel-order-hint {
   margin-top: 8px;
@@ -582,37 +1285,41 @@ body { background: #eee3cc; }
   height: 48px;
   padding: 0;
   border: 1px solid var(--wine);
-  border-radius: 5px;
+  border-radius: 999px;
   color: #fff9e9;
   background: var(--wine);
-  font: 400 24px/1 system-ui, sans-serif;
+  font: 400 22px/1 system-ui, sans-serif;
+  box-shadow: 0 6px 16px #7b293238;
+  transition: transform 200ms ease, background-color 200ms ease;
 }
-#birthday-mobile .travel-next:hover { background: #5d1f29; }
+#birthday-mobile .travel-next:hover { background: #5d1f29; transform: translateX(2px); }
 #birthday-mobile .memory-photo {
-  background: #f8edda;
-  padding: 5px 5px 12px;
-  box-shadow: 1px 3px 6px #725b4030;
+  background: #fffdf8;
+  padding: 6px 6px 16px;
+  border: 1px solid #e6d8c3;
+  border-radius: 2px;
+  box-shadow: 0 6px 14px #63493529;
   transform: rotate(-2deg);
 }
 #birthday-mobile .memory-photo img {
   display: block;
   width: 100%;
-  height: clamp(126px, 15vw, 198px);
+  height: clamp(158px, 18vw, 248px);
   object-fit: contain;
 }
-#birthday-mobile [data-city="zhengzhou"] {
+#birthday-mobile .travel-note[data-city="hefei"] {
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
-#birthday-mobile [data-city="zhengzhou"] .memory-photo { transform: rotate(-.8deg); }
-#birthday-mobile [data-city="zhengzhou"] .memory-photo img { height: auto; }
+#birthday-mobile .travel-note[data-city="hefei"] .memory-photo { transform: rotate(-.8deg); }
+#birthday-mobile .travel-note[data-city="hefei"] .memory-photo img { height: auto; }
 #birthday-mobile .travel-couple {
   position: absolute;
-  z-index: 1;
-  left: 77.857%;
-  top: 41.25%;
-  width: clamp(56px, 8vw, 115px);
-  transform: translate(-50%, calc(-100% - 17px));
+  z-index: 3;
+  left: 64.58%;
+  top: 55.83%;
+  width: clamp(56px, 6.8vw, 90px);
+  transform: translate(-50%, calc(-100% - 6px));
   pointer-events: none;
 }
 #birthday-mobile .travel-couple img {
@@ -628,40 +1335,130 @@ body { background: #eee3cc; }
   from { transform: translateY(0) rotate(-3deg); }
   to { transform: translateY(-5px) rotate(3deg); }
 }
+/* ---------- 惊喜页：复古蓝框 IT'S YOUR LUCKY DAY 刮刮卡 ---------- */
+#birthday-mobile #surprise h2.surprise-title {
+  font-family: KaiTi, "STKaiti", "Kaiti SC", serif;
+  font-size: clamp(22px, 2.5vw, 34px);
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: #362920;
+}
+#birthday-mobile .luck-doodle {
+  color: #cfa04c;
+  font-size: .95em;
+}
 #birthday-mobile .ticket-tray {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(8px, 2vw, 24px);
-  width: min(100%, 760px);
+  gap: clamp(18px, 3.2vw, 44px);
+  width: min(100%, 960px);
+  padding: 8px 12px;
 }
 #birthday-mobile .scratch-card {
-  border: 4px double #68568a;
-  border-radius: 12px;
-  padding: clamp(8px, 1.5vw, 16px);
-  background: #f0e6ef;
-  color: #4c3b6c;
-  box-shadow: 3px 5px #59433430;
+  position: relative;
+  border: 0;
+  border-radius: 3px;
+  padding: 9px;
+  background: #f7f0e3;
+  color: #36459e;
+  box-shadow: 0 12px 24px #4d392724, 0 2px 6px #4d392714;
+  transition: transform 240ms cubic-bezier(.22,1,.36,1);
 }
-#birthday-mobile .scratch-card:nth-child(2) { background: #f3e1da; border-color: #99615e; color: #75443e; }
-#birthday-mobile .scratch-card:nth-child(3) { background: #e7ebdd; border-color: #617d62; color: #465840; }
-#birthday-mobile .scratch-heading { display: block; margin-bottom: 10px; font-size: 15px; }
+#birthday-mobile .scratch-card:hover {
+  transform: translateY(-3px);
+}
+/* 叠纸阴影票根背板 */
+#birthday-mobile .scratch-card::before,
+#birthday-mobile .scratch-card::after {
+  content: "";
+  position: absolute;
+  inset: 8px -5px 6px -5px;
+  z-index: -1;
+  border: 1px solid #4858b255;
+  background: #efe7da;
+  border-radius: 2px;
+}
+#birthday-mobile .scratch-card::before { transform: rotate(-2.4deg) translateX(-4px); }
+#birthday-mobile .scratch-card::after { transform: rotate(2.1deg) translateX(4px); }
+#birthday-mobile .ticket-inner {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
+  padding: 14px 12px 12px;
+  border: 2px solid #4151ad;
+  outline: 1px solid #4151ad;
+  outline-offset: -5px;
+  background: #f8f1e4;
+}
+#birthday-mobile .ticket-ornament-top,
+#birthday-mobile .ticket-ornament-bottom {
+  position: absolute;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background: #4151ad;
+  border: 2px solid #f8f1e4;
+  box-shadow: 0 0 0 1.5px #4151ad;
+  transform: translateX(-50%) rotate(45deg);
+  pointer-events: none;
+}
+#birthday-mobile .ticket-ornament-top { top: -7px; }
+#birthday-mobile .ticket-ornament-bottom { bottom: -7px; }
+#birthday-mobile .ticket-header {
+  display: grid;
+  justify-items: center;
+  line-height: 1;
+  padding-top: 2px;
+}
+#birthday-mobile .ticket-kicker {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(11px, 1.05vw, 13px);
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: #3a4aa6;
+}
+#birthday-mobile .ticket-arc {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  margin: -4px 0 -6px;
+  overflow: visible;
+}
+#birthday-mobile .ticket-arc text {
+  fill: #3a4aa6;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+#birthday-mobile .ticket-sub {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 10px;
+  color: #6b729c;
+  margin-top: 2px;
+}
 #birthday-mobile .scratch-window {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: clamp(144px, 16vw, 205px);
+  min-height: clamp(152px, 17vw, 206px);
   overflow: hidden;
-  border: 1px solid #796a5956;
-  border-radius: 7px;
-  background: #fff8e9;
+  border: 1px solid #4151ad30;
+  border-radius: 2px;
+  background: #f5ede0;
 }
 #birthday-mobile .scratch-blessing {
-  padding: 10px;
-  font: 700 clamp(17px, 2vw, 25px)/1.5 KaiTi, STKaiti, serif;
+  padding: 14px 12px;
+  color: #362820;
+  font: 600 clamp(17px, 1.75vw, 22px)/1.6 KaiTi, STKaiti, serif;
+  text-wrap: balance;
 }
 #birthday-mobile .scratch-window canvas {
   position: absolute;
   inset: 0;
+  z-index: 2;
   width: 100%;
   height: 100%;
   touch-action: none;
@@ -670,16 +1467,34 @@ body { background: #eee3cc; }
 #birthday-mobile .scratch-keyboard {
   position: absolute;
   clip-path: inset(50%);
-  border: 1px solid var(--wine);
+  border: 1px solid #3a4aa6;
   border-radius: 999px;
   padding: 8px 12px;
   background: #fff8e9;
+  color: #3a4aa6;
 }
 #birthday-mobile .scratch-keyboard:focus-visible { clip-path: none; }
-#birthday-mobile .scratch-next { border-radius: 999px; }
+#birthday-mobile .ticket-footer {
+  margin: 0;
+  padding-bottom: 4px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 10px;
+  line-height: 1.35;
+  color: #6f759a;
+  text-align: center;
+}
+#birthday-mobile .scratch-next {
+  border-radius: 999px;
+  padding: 10px 26px;
+  font-family: KaiTi, "STKaiti", "Kaiti SC", serif;
+  font-size: 17px;
+  letter-spacing: .08em;
+}
 #birthday-mobile .site-header a[aria-disabled="true"] { opacity: .6; }
-#birthday-mobile .confetti { position: absolute; inset: 0; pointer-events: none; }
-#birthday-mobile .confetti span { position: absolute; left: 50%; top: 50%; width: 7px; height: 12px; }
+#birthday-mobile .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+#birthday-mobile .confetti span { position: absolute; left: 50%; top: 48%; width: 8px; height: 14px; border-radius: 2px; }
+#birthday-mobile .confetti span.ribbon { width: 10px; height: 28px; border-radius: 999px; }
 #birthday-mobile .film-assembly {
   --cartridge-width: clamp(72px, 15vw, 216px);
   --film-height: calc(var(--cartridge-width) * 1.04);
@@ -785,6 +1600,185 @@ body { background: #eee3cc; }
   background: linear-gradient(160deg, #49382e, #26201a);
   clip-path: polygon(0 0, 100% 0, 100% 65%, 75% 71%, 68% 100%, 0 100%);
 }
+/* ---------- 第七页：复古水彩卧室与法式奶油白衣柜 ---------- */
+#birthday-mobile #finale.finale-scene {
+  display: block;
+  min-height: calc(100svh - 64px);
+  padding: 0;
+  text-align: start;
+  overflow: clip;
+}
+#birthday-mobile .finale-stage {
+  position: relative;
+  width: min(100%, 1260px);
+  height: clamp(560px, calc(100svh - 64px), 780px);
+  margin-inline: auto;
+}
+#birthday-mobile .room-clock {
+  position: absolute;
+  left: 7.5%;
+  top: 15%;
+  width: clamp(92px, 9.5vw, 134px);
+  filter: drop-shadow(2px 6px 8px #4a3a2c24);
+  pointer-events: none;
+  z-index: 2;
+}
+#birthday-mobile .room-clock svg { display: block; width: 100%; height: auto; }
+#birthday-mobile .room-clock .clock-second {
+  transform-origin: 60px 60px;
+  animation: clock-tick 60s linear infinite;
+}
+@keyframes clock-tick {
+  to { transform: rotate(360deg); }
+}
+#birthday-mobile .room-armchair {
+  position: absolute;
+  left: 5.5%;
+  bottom: 5%;
+  width: clamp(190px, 21vw, 295px);
+  height: auto;
+  filter: drop-shadow(3px 10px 14px #4b392829);
+  pointer-events: none;
+  z-index: 2;
+}
+#birthday-mobile #finale .wardrobe {
+  position: absolute;
+  left: 33%;
+  bottom: 4%;
+  width: clamp(240px, 24.5vw, 330px);
+  height: auto;
+  aspect-ratio: 387 / 820;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  perspective: none;
+  cursor: pointer;
+  z-index: 4;
+  transform-origin: 50% 92%;
+}
+#birthday-mobile #finale .wardrobe[data-open="false"] {
+  animation: wardrobe-rustle 4.6s ease-in-out infinite;
+}
+@keyframes wardrobe-rustle {
+  0%, 74%, 100% { transform: rotate(0deg); }
+  78%, 84% { transform: rotate(-.7deg); }
+  81%, 87% { transform: rotate(.7deg); }
+}
+#birthday-mobile #finale .wardrobe-body {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(4px 12px 16px #4e3b282b);
+  pointer-events: none;
+}
+#birthday-mobile #finale .wardrobe-bay {
+  position: absolute;
+  left: 12.2%;
+  top: 23.6%;
+  width: 75.6%;
+  height: 41.8%;
+  perspective: 820px;
+}
+#birthday-mobile #finale .wardrobe-interior {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, #9a7454 0%, #5e422e 78%, #473020 100%);
+  box-shadow: inset 0 10px 22px #26160c99;
+  border-radius: 2px;
+}
+#birthday-mobile #finale .wardrobe-rod {
+  position: absolute;
+  top: 18%;
+  left: 6%;
+  right: 6%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #d7bc95, #8f6e49);
+  box-shadow: 0 2px 4px #2a180d66;
+}
+#birthday-mobile #finale .wardrobe-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 50%;
+  border: 0;
+  background: transparent;
+  transform-origin: left center;
+  transition: transform 680ms cubic-bezier(.22,1,.36,1);
+  backface-visibility: visible;
+}
+#birthday-mobile #finale .wardrobe-door::before,
+#birthday-mobile #finale .wardrobe-door::after { display: none; }
+#birthday-mobile #finale .wardrobe-door img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+#birthday-mobile #finale .door-right {
+  left: 50%;
+  transform-origin: right center;
+}
+#birthday-mobile #finale .wardrobe[data-open="true"] .door-left { transform: rotateY(-112deg); }
+#birthday-mobile #finale .wardrobe[data-open="true"] .door-right { transform: rotateY(112deg); }
+#birthday-mobile .finale-copy {
+  position: absolute;
+  left: 63.5%;
+  top: 34%;
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  max-width: min(340px, 34%);
+  z-index: 5;
+}
+#birthday-mobile #finale h2.finale-whisper {
+  margin: 0;
+  font-family: KaiTi, "STKaiti", "Kaiti SC", serif;
+  font-size: clamp(24px, 2.5vw, 36px);
+  font-weight: 500;
+  line-height: 1.65;
+  letter-spacing: .06em;
+  color: #362820;
+}
+#birthday-mobile #finale .wardrobe-note {
+  min-height: 24px;
+  color: #7c5b4a;
+  font-family: KaiTi, "STKaiti", "Kaiti SC", serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+#birthday-mobile .finale-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+#birthday-mobile #finale .open-wardrobe {
+  padding: 10px 26px;
+  border-radius: 999px;
+  border: 1px solid #d9a77a99;
+  background: linear-gradient(135deg, #9f3f45, #7b2932);
+  color: #fff8eb;
+  font-family: KaiTi, "STKaiti", "Kaiti SC", serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  box-shadow: inset 0 0 0 2px #fff2d926, 0 8px 18px #7b293230;
+  transition: transform 220ms ease, filter 220ms ease;
+}
+#birthday-mobile #finale .open-wardrobe:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+#birthday-mobile #finale .restart {
+  font-family: KaiTi, "STKaiti", "Kaiti SC", serif;
+  font-size: 16px;
+  letter-spacing: .08em;
+}
 #birthday-mobile .wardrobe-gift {
   width: min(1120px, calc(100% - 32px));
   height: min(900px, calc(100% - 28px));
@@ -857,7 +1851,7 @@ body { background: #eee3cc; }
   gap: 19px;
   min-height: 280px;
   padding: 26px 16px;
-  background: url("./paper-grain.webp"), linear-gradient(145deg, #cd9b69, #a56744);
+  background: url("assets/paper-grain.webp"), linear-gradient(145deg, #cd9b69, #a56744);
   background-blend-mode: multiply;
 }
 #birthday-mobile .phone-radio-disc {
@@ -979,13 +1973,114 @@ body { background: #eee3cc; }
   #birthday-mobile #album h2, #birthday-mobile #album .film-next { align-self: center; }
 }
 @media (max-width: 799px) {
-  #birthday-mobile .cover { min-height: calc(100svh - 56px); gap: 24px; }
-  #birthday-mobile .cover-prop .mailbox-letter { width: 30%; left: 24%; }
+  #birthday-mobile .header-inner { width: calc(100% - 28px); gap: 8px; }
+  #birthday-mobile .wordmark { font-size: 16px; letter-spacing: .06em; gap: 6px; }
+  #birthday-mobile nav { gap: 10px; font-size: 14px; letter-spacing: .03em; flex-wrap: nowrap; }
+  #birthday-mobile .cover { min-height: calc(100svh - 56px); padding: 0; }
+  #birthday-mobile .cover-stage {
+    min-height: calc(100svh - 56px);
+    height: auto;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    align-items: start;
+    gap: 12px 10px;
+    padding: 0 20px 36px 14px;
+  }
+  #birthday-mobile .cover-prop,
+  #birthday-mobile .cover-whisper { position: relative; inset: auto; }
+  #birthday-mobile .phone-prop { grid-area: 1 / 1; padding: 0 6px 8px; }
+  #birthday-mobile .phone-cord-svg { width: 30px; height: clamp(110px, 19svh, 165px); margin-bottom: -10px; }
+  #birthday-mobile .cover-phone-img { width: clamp(54px, 15vw, 68px); }
+  #birthday-mobile .cover-whisper-phone {
+    grid-area: 1 / 2;
+    align-self: center;
+    padding-top: 28px;
+    font-size: clamp(20px, 5.5vw, 26px);
+  }
+  #birthday-mobile .mailbox-prop {
+    grid-area: 2 / 1 / 3 / 3;
+    justify-self: end;
+    width: min(72vw, 280px);
+    margin-top: -12px;
+  }
+  #birthday-mobile .cover-prop .mailbox-letter { width: 42%; top: 29.5%; left: 6%; }
+  #birthday-mobile .cover-whisper-mail {
+    grid-area: 3 / 1 / 4 / 3;
+    justify-self: start;
+    padding-left: 14px;
+    margin-top: -28px;
+    font-size: clamp(19px, 5.1vw, 24px);
+  }
+  #birthday-mobile #letter.wish-scene { min-height: calc(100svh - 56px); }
+  #birthday-mobile .wish-stage {
+    height: clamp(680px, 108svh, 820px);
+    max-width: 480px;
+  }
+  #birthday-mobile .wish-envelope { left: 1%; top: 5%; width: 42%; }
+  #birthday-mobile .wish-polaroid { left: 4.5%; top: 14%; width: 45.5%; padding: 7px 7px 24px; }
+  #birthday-mobile .wish-note-card {
+    left: auto;
+    right: 2.5%;
+    top: 15.5%;
+    width: 46%;
+    min-height: 205px;
+    padding: 34px 10px 14px;
+  }
+  #birthday-mobile .wish-wax-seal { top: -18px; width: 42px; }
+  #birthday-mobile #letter .wish-note-card h2.wish-note-text { font-size: 13.5px; line-height: 1.7; letter-spacing: .02em; }
+  #birthday-mobile .wish-progress { margin-top: 10px; font-size: 11px; }
+  #birthday-mobile .wish-banner { top: 2.5%; right: 4%; }
+  #birthday-mobile .wish-banner .b-char { font-size: 20px; }
+  #birthday-mobile .prop-hat { left: 18%; top: 68%; width: 64px; }
+  #birthday-mobile .prop-glasses { left: 42%; top: 69%; width: 78px; }
+  #birthday-mobile .prop-star { left: 64%; top: 69%; width: 66px; }
+  #birthday-mobile .prop-cake { left: 82%; top: 71%; width: 112px; }
+  #birthday-mobile .wish-gift-area { right: 50%; transform: translateX(50%); bottom: 4%; gap: 6px; }
+  #birthday-mobile .wish-gift-copy { font-size: 18px; text-align: center; }
+  #birthday-mobile .wish-gift-btn { width: 112px; }
   #birthday-mobile .birthday-cake { width: min(68%, 250px); }
+  #birthday-mobile .travel-route { max-width: 480px; }
+  #birthday-mobile .travel-stop { min-height: 28px; padding: 3px 8px 3px 5px; font-size: 12px; }
+  #birthday-mobile .travel-stop .stop-num { width: 15px; height: 15px; font-size: 10px; }
+  #birthday-mobile .travel-couple { width: clamp(44px, 13vw, 62px); transform: translate(-50%, calc(-100% - 5px)); }
   #birthday-mobile .travel-note { text-align: start; gap: 12px; padding: 12px; }
   #birthday-mobile .travel-note p { font-size: 16px; line-height: 24px; }
+  #birthday-mobile #finale.finale-scene { min-height: calc(100svh - 56px); }
+  #birthday-mobile .finale-stage {
+    height: auto;
+    min-height: calc(100svh - 56px);
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    align-content: start;
+    gap: 14px;
+    padding: 58px 20px 36px;
+  }
+  #birthday-mobile .room-clock { left: 16px; top: 18px; width: 74px; }
+  #birthday-mobile .room-armchair { left: 8px; bottom: auto; top: 248px; width: 124px; opacity: .92; }
+  #birthday-mobile #finale .wardrobe { position: relative; left: auto; bottom: auto; width: min(58vw, 224px); margin-left: 44px; }
+  #birthday-mobile .finale-copy {
+    position: relative;
+    left: auto;
+    top: auto;
+    max-width: 100%;
+    justify-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+  #birthday-mobile #finale h2.finale-whisper { font-size: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #birthday-mobile .phone-prop .prop-phone { animation: none; }
+  #birthday-mobile .phone-hang,
+  #birthday-mobile .cover-phone-img,
+  #birthday-mobile .cake-glow,
+  #birthday-mobile .birthday-cake .open-wish,
+  #birthday-mobile .room-clock .clock-second,
+  #birthday-mobile #finale .wardrobe[data-open="false"] { animation: none; }
   #birthday-mobile .travel-couple.is-walking img { animation: none; }
+  #birthday-mobile .travel-pin .pin-pulse { animation: none; }
+  #birthday-mobile .wish-gift-btn,
+  #birthday-mobile .wish-prop.prop-star[data-placed="true"] { animation: none; }
 }

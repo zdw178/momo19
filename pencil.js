@@ -4,6 +4,112 @@ function createBirthdayHandwriting(letter) {
   let glyphs = [];
   let pendingFrame = 0;
 
+  // 轻柔逼真的纸面铅笔「沙沙」摩擦音效引擎（Web Audio API 物理滤波合成）
+  let audioCtx = null;
+  let pencilSound = null;
+
+  function ensureAudioContext() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  function startPencilSound() {
+    stopPencilSound();
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+    try {
+      const sampleRate = ctx.sampleRate;
+      const length = Math.floor(sampleRate * 2.5);
+      const buffer = ctx.createBuffer(1, length, sampleRate);
+      const data = buffer.getChannelData(0);
+      // 生成温润粉红噪底并叠加细微纸纤维颗粒起伏，避免刺耳白噪
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < length; i += 1) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.08;
+        b6 = white * 0.115926;
+        // 微弱颗粒调制模拟纸面纹理
+        const grain = 0.85 + 0.15 * Math.sin(i * 0.019) * Math.sin(i * 0.0073);
+        data[i] = pink * grain;
+      }
+
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 820;
+
+      // 纸面摩擦主体频段
+      const bodyFilter = ctx.createBiquadFilter();
+      bodyFilter.type = 'bandpass';
+      bodyFilter.frequency.value = 2350;
+      bodyFilter.Q.value = 1.05;
+
+      // 石墨笔尖细腻沙沙泛音
+      const airFilter = ctx.createBiquadFilter();
+      airFilter.type = 'bandpass';
+      airFilter.frequency.value = 4600;
+      airFilter.Q.value = 1.5;
+
+      const airGain = ctx.createGain();
+      airGain.gain.value = 0.38;
+
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.0001, ctx.currentTime);
+
+      source.connect(hp);
+      hp.connect(bodyFilter);
+      hp.connect(airFilter);
+      bodyFilter.connect(master);
+      airFilter.connect(airGain);
+      airGain.connect(master);
+      master.connect(ctx.destination);
+      source.start();
+
+      pencilSound = { source, master, bodyFilter };
+    } catch {
+      pencilSound = null;
+    }
+  }
+
+  function updatePencilSound(isDrawing, now) {
+    if (!pencilSound || !audioCtx) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    const t = audioCtx.currentTime;
+    if (isDrawing) {
+      const wave = 0.11 + 0.032 * Math.sin(now * 0.018) + 0.018 * Math.sin(now * 0.047);
+      pencilSound.master.gain.setTargetAtTime(wave, t, 0.028);
+      pencilSound.bodyFilter.frequency.setTargetAtTime(2250 + 320 * Math.sin(now * 0.023), t, 0.04);
+    } else {
+      pencilSound.master.gain.setTargetAtTime(0.003, t, 0.035);
+    }
+  }
+
+  function stopPencilSound() {
+    if (!pencilSound || !audioCtx) return;
+    const { source, master } = pencilSound;
+    pencilSound = null;
+    try {
+      const t = audioCtx.currentTime;
+      master.gain.cancelScheduledValues(t);
+      master.gain.setTargetAtTime(0.0001, t, 0.03);
+      setTimeout(() => {
+        try { source.stop(); source.disconnect(); master.disconnect(); } catch {}
+      }, 160);
+    } catch {}
+  }
+
   function getStrokes(character) {
     if (glyphCache.has(character)) return glyphCache.get(character);
     const data = birthdayPencilStrokes[character];
@@ -120,6 +226,7 @@ function createBirthdayHandwriting(letter) {
   function stop() {
     cancelAnimationFrame(pendingFrame);
     pendingFrame = 0;
+    stopPencilSound();
   }
 
   function play(onComplete) {
@@ -135,6 +242,7 @@ function createBirthdayHandwriting(letter) {
       return;
     }
 
+    startPencilSound();
     const origin = performance.now();
     let index = 0;
     function write(now) {
@@ -149,7 +257,9 @@ function createBirthdayHandwriting(letter) {
         return;
       }
       const glyph = glyphs[index];
-      paint(glyph, Math.max(0, (elapsed - glyph.start) / glyph.duration));
+      const progress = Math.max(0, (elapsed - glyph.start) / glyph.duration);
+      paint(glyph, progress);
+      updatePencilSound(progress > 0 && progress < 1, now);
       pendingFrame = requestAnimationFrame(write);
     }
     pendingFrame = requestAnimationFrame(write);

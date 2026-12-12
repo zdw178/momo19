@@ -27,39 +27,134 @@
   </header>
   <main class="birthday-paper" aria-label="生日贺卡">
     <section id="cover" class="scene cover" data-scene="0">
-      <div class="cover-copy">
-        <h1>今天，有你的信。</h1>
-        <p class="cover-deck">也有人打来电话，想第一个祝你生日快乐。</p>
-      </div>
-      <div class="cover-props">
+      <div class="cover-stage">
         <button class="cover-prop phone-prop" type="button" aria-haspopup="dialog" aria-controls="phone-radio" aria-label="接听电话">
-          <span class="phone-cord" aria-hidden="true"></span>
-          <span class="paper-prop prop-phone" aria-hidden="true"></span>
+          <span class="phone-hang" aria-hidden="true">
+            <svg class="phone-cord-svg" viewBox="0 0 44 260" preserveAspectRatio="none">
+              <path class="cord-shadow" d="M22 0 C31 6 12 13 24 20 C34 26 12 34 24 41 C34 47 12 55 24 62 C34 68 12 76 24 83 C34 89 12 97 24 104 C34 110 12 118 24 125 C34 131 12 139 24 146 C33 152 15 159 23 167 C28 175 18 194 21 224 L22 260" fill="none"/>
+              <path class="cord-main" d="M22 0 C31 6 12 13 24 20 C34 26 12 34 24 41 C34 47 12 55 24 62 C34 68 12 76 24 83 C34 89 12 97 24 104 C34 110 12 118 24 125 C34 131 12 139 24 146 C33 152 15 159 23 167 C28 175 18 194 21 224 L22 260" fill="none"/>
+              <path class="cord-shine" d="M22 0 C31 6 12 13 24 20 C34 26 12 34 24 41 C34 47 12 55 24 62 C34 68 12 76 24 83 C34 89 12 97 24 104 C34 110 12 118 24 125 C34 131 12 139 24 146 C33 152 15 159 23 167 C28 175 18 194 21 224 L22 260" fill="none"/>
+            </svg>
+            <img class="cover-phone-img" src="assets/cover-phone.webp" width="212" height="560" alt="">
+          </span>
         </button>
+
+        <h1 class="cover-whisper cover-whisper-phone">好像有电话打来了...<br>要不要接一下呢？</h1>
+
         <button class="cover-prop mailbox-prop" type="button" data-go="1" aria-label="从邮箱取出信封">
-          <span class="paper-prop prop-mailbox" aria-hidden="true"></span>
-          <img class="mailbox-letter" src="./stamped-envelope.webp" width="1000" height="666" alt="" aria-hidden="true">
+          <img class="cover-mailbox-img" src="assets/cover-mailbox.webp" width="511" height="760" alt="" aria-hidden="true">
+          <img class="mailbox-letter" src="assets/stamped-envelope.webp" width="1000" height="666" alt="" aria-hidden="true">
         </button>
+
+        <p class="cover-whisper cover-whisper-mail">“您有一封新的来信，<br>请到邮箱查收！”</p>
       </div>
     </section>
 
-    <section class="scene" id="letter" data-scene="1" hidden>
-      <header class="postmark"><span>生日来信</span><span>信封</span></header>
-      <h2>有一封信<br>想亲手交给你</h2>
-      <button class="art-button envelope" type="button" data-go="2" aria-label="拆开信封">
-        <span class="envelope-insert" aria-hidden="true"><span></span><span></span><span></span></span>
-        <img class="envelope-art" src="./stamped-envelope.webp" width="1000" height="666" alt="">
-      </button>
-      <p class="hint">点信封，拆开生日来信</p>
+    <section class="scene wish-scene" id="letter" data-scene="1" hidden>
+      <div class="wish-stage">
+        <img class="wish-envelope" src="assets/open-envelope.webp" width="583" height="640" alt="" aria-hidden="true">
+
+        <figure class="wish-polaroid" aria-label="生日拍立得照片">
+          <div class="wish-polaroid-frame">
+            <img src="assets/polaroid-photo.webp" width="637" height="1024" alt="陌陌的生日拍立得">
+          </div>
+        </figure>
+
+        <div class="wish-note-card">
+          <img class="wish-wax-seal" src="assets/sticker-wax-seal.webp" width="217" height="220" alt="" aria-hidden="true">
+          <h2 class="wish-note-text">今天是你的生日，<br>把蛋糕拖到面前，<br>戴上生日帽和墨镜，<br>许个愿吧！</h2>
+          <p class="wish-progress" aria-live="polite">把右侧道具拖到照片上 · 0 / 3</p>
+        </div>
+
+        <div class="wish-banner" aria-hidden="true">
+          <span class="banner-row">
+            <span class="b-char c1">H</span><span class="b-char c2">A</span><span class="b-char c3">P</span><span class="b-char c4">P</span><span class="b-char c5">Y</span>
+          </span>
+          <span class="banner-row">
+            <span class="b-char c6">B</span><span class="b-char c2">I</span><span class="b-char c1">R</span><span class="b-char c3">T</span><span class="b-char c5">H</span><span class="b-char c4">D</span><span class="b-char c6">A</span><span class="b-char c1">Y</span>
+          </span>
+        </div>
+
+        <button class="wish-prop prop-hat" type="button" data-wish-prop="hat" aria-label="拖动或点击戴上生日帽">
+          <img src="assets/sticker-hat.webp" width="249" height="320" alt="" draggable="false">
+        </button>
+
+        <button class="wish-prop prop-glasses" type="button" data-wish-prop="glasses" aria-label="拖动或点击戴上像素墨镜">
+          <svg viewBox="0 0 112 28" aria-hidden="true">
+            <g fill="#ffffff">
+              <rect x="0" y="2" width="112" height="12" rx="2"/>
+              <rect x="6" y="10" width="42" height="16" rx="2"/>
+              <rect x="64" y="10" width="42" height="16" rx="2"/>
+            </g>
+            <g fill="#191919">
+              <rect x="4" y="4" width="104" height="6"/>
+              <rect x="10" y="10" width="34" height="10"/>
+              <rect x="16" y="20" width="22" height="4"/>
+              <rect x="68" y="10" width="34" height="10"/>
+              <rect x="74" y="20" width="22" height="4"/>
+            </g>
+            <g fill="#ffffff">
+              <rect x="14" y="10" width="6" height="4"/>
+              <rect x="20" y="14" width="6" height="4"/>
+              <rect x="26" y="10" width="6" height="4"/>
+              <rect x="72" y="10" width="6" height="4"/>
+              <rect x="78" y="14" width="6" height="4"/>
+              <rect x="84" y="10" width="6" height="4"/>
+            </g>
+          </svg>
+        </button>
+
+        <button class="wish-prop prop-star" type="button" data-wish-prop="star" aria-label="许愿流星">
+          <svg viewBox="0 0 120 110" aria-hidden="true">
+            <g stroke="#ffffff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" fill="none">
+              <path d="M10 92 L78 36 M18 98 L82 46 M28 102 L76 58"/>
+              <polygon points="86,10 92,26 109,27 96,38 100,54 86,44 72,54 76,38 63,27 80,26"/>
+            </g>
+            <path d="M12 90 L76 37" stroke="#d94d42" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M18 96 L80 44" stroke="#4598b5" stroke-width="5" stroke-linecap="round"/>
+            <path d="M26 100 L77 54" stroke="#f0b63a" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M34 101 L72 66" stroke="#6aa36d" stroke-width="3.5" stroke-linecap="round"/>
+            <polygon points="86,10 92,26 109,27 96,38 100,54 86,44 72,54 76,38 63,27 80,26" fill="#f7c839" stroke="#d9961d" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="54" cy="24" r="3.5" fill="#e86f5c"/>
+            <circle cx="96" cy="64" r="3" fill="#529ab2"/>
+            <circle cx="68" cy="76" r="2.6" fill="#f2b830"/>
+          </svg>
+        </button>
+
+        <button class="wish-prop prop-cake" type="button" data-wish-prop="cake" aria-label="拖动或点击把生日蛋糕放到面前">
+          <img src="assets/sticker-cake.webp" width="335" height="351" alt="" draggable="false">
+        </button>
+
+        <div class="wish-gift-area" hidden>
+          <p class="wish-gift-copy">生日快乐！<br>拆开礼物看看吧！</p>
+          <button class="wish-gift-btn" type="button" data-go="2" aria-label="拆开生日礼物，读手写祝福信">
+            <img src="assets/sticker-gift.webp" width="302" height="324" alt="">
+          </button>
+        </div>
+      </div>
+
+      <div class="wish-eyelids" aria-hidden="true" hidden>
+        <div class="eyelid eyelid-top"></div>
+        <div class="eyelid eyelid-bottom"></div>
+        <div class="wish-meteor">
+          <svg viewBox="0 0 120 110">
+            <path d="M12 90 L76 37" stroke="#ef6459" stroke-width="6" stroke-linecap="round"/>
+            <path d="M18 96 L80 44" stroke="#68bdd9" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M26 100 L77 54" stroke="#ffd15c" stroke-width="5" stroke-linecap="round"/>
+            <polygon points="86,10 92,26 109,27 96,38 100,54 86,44 72,54 76,38 63,27 80,26" fill="#ffe169" stroke="#fff7d1" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
     </section>
 
     <section class="scene" id="greeting" data-scene="2" hidden>
-      <header class="postmark"><span>生日来信</span><span>祝福</span></header>
       <div class="birthday-cake">
-        <img src="./wish-cake.webp" width="800" height="760" alt="点着蜡烛的三层生日蛋糕">
-        <button class="action open-wish" type="button" aria-haspopup="dialog" aria-controls="birthday-wish" hidden>许个愿吧</button>
+        <div class="cake-glow" aria-hidden="true"></div>
+        <img src="assets/wish-cake.webp" width="800" height="760" alt="点着蜡烛的三层生日蛋糕">
+        <button class="action open-wish" type="button" aria-haspopup="dialog" aria-controls="birthday-wish" hidden><span class="wish-spark" aria-hidden="true">✦</span> 许个愿吧</button>
       </div>
       <div class="letter">
+        <span class="letter-tape" aria-hidden="true"></span>
         <h2 data-pencil>世界上最好的陌陌，祝你19岁生日快乐！</h2>
         <p data-pencil>很高兴能在今年遇见你，谢谢你陪我度过这大半年。</p>
         <p data-pencil>想用很多话来证明你在我心中有多重要，但我最想说的，只有两句：</p>
@@ -68,89 +163,148 @@
           <p data-pencil data-pencil-slow>“一直在我身边”。</p>
         </div>
       </div>
-      <button class="action" type="button" data-go="3">看看旅行回忆</button>
+      <button class="action greeting-next" type="button" data-go="3" hidden>看看旅行回忆 →</button>
     </section>
 
     <section class="scene" id="travel" data-scene="3" hidden>
-      <header class="postmark"><span>生日来信</span><span>旅行手账</span></header>
+      <header class="postmark"><span>旅行手账</span></header>
       <h2>一起走过的路</h2>
-      <div class="travel-route" role="group" aria-label="旅行路线示意，南京、武汉、郑州">
-        <svg viewBox="0 0 280 160" preserveAspectRatio="none" aria-hidden="true">
-          <path class="travel-leg" d="M218 66 C186 95 129 117 67 110" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
-          <path class="travel-leg" d="M67 110 C51 78 77 46 121 40" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
+      <div class="travel-route" role="group" aria-label="中国中东部旅行路线，南京、武汉、合肥" data-active-stop="0">
+        <svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+          <!-- 错位引线：将三站标签精准连向真实地理点位 -->
+          <line class="travel-leader" data-leader="0" x1="193.8" y1="111.7" x2="252" y2="98" />
+          <line class="travel-leader" data-leader="1" x1="110.0" y1="145.8" x2="54" y2="158" />
+          <line class="travel-leader" data-leader="2" x1="161.3" y1="115.0" x2="123" y2="66" />
+          <!-- 南京 -> 武汉 -> 合肥 舒展虚线行程 -->
+          <path class="travel-leg" d="M193.8 111.7 Q162 150 110.0 145.8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4.5 3.5" stroke-linecap="round"/>
+          <path class="travel-leg" d="M110.0 145.8 Q126 112 161.3 115.0" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4.5 3.5" stroke-linecap="round"/>
+          <!-- 真实地理定位圆点 -->
+          <g class="travel-pin" data-pin="0">
+            <circle class="pin-pulse" cx="193.8" cy="111.7" r="6.5"/>
+            <circle class="pin-ring" cx="193.8" cy="111.7" r="4.0"/>
+            <circle class="pin-dot" cx="193.8" cy="111.7" r="2.4"/>
+          </g>
+          <g class="travel-pin" data-pin="1">
+            <circle class="pin-pulse" cx="110.0" cy="145.8" r="6.5"/>
+            <circle class="pin-ring" cx="110.0" cy="145.8" r="4.0"/>
+            <circle class="pin-dot" cx="110.0" cy="145.8" r="2.4"/>
+          </g>
+          <g class="travel-pin" data-pin="2">
+            <circle class="pin-pulse" cx="161.3" cy="115.0" r="6.5"/>
+            <circle class="pin-ring" cx="161.3" cy="115.0" r="4.0"/>
+            <circle class="pin-dot" cx="161.3" cy="115.0" r="2.4"/>
+          </g>
         </svg>
-        <button type="button" class="travel-stop" data-memory="0" aria-pressed="true">1 南京</button>
-        <button type="button" class="travel-stop" data-memory="1" aria-pressed="false">2 武汉</button>
-        <button type="button" class="travel-stop" data-memory="2" aria-pressed="false">3 郑州</button>
-        <div class="travel-couple" aria-hidden="true"><img src="./travel-couple.webp" alt=""></div>
+        <button type="button" class="travel-stop" data-memory="0" aria-pressed="true"><span class="stop-num">1</span> 南京</button>
+        <button type="button" class="travel-stop" data-memory="1" aria-pressed="false"><span class="stop-num">2</span> 武汉</button>
+        <button type="button" class="travel-stop" data-memory="2" aria-pressed="false"><span class="stop-num">3</span> 合肥</button>
+        <div class="travel-couple" aria-hidden="true"><img src="assets/travel-couple.webp" alt=""></div>
       </div>
       <div class="travel-note" aria-live="polite" data-city="nanjing">
-        <div class="memory-photo"><img src="./nanjing-memory.webp" alt="两个人牵着手"></div>
+        <span class="travel-note-tape" aria-hidden="true"></span>
+        <span class="travel-note-stamp" aria-hidden="true">POST<br>19th</span>
+        <div class="memory-photo"><img src="assets/nanjing-memory.webp" alt="两个人牵着手"></div>
         <div class="memory-text">
           <h3 class="memory-title">第一站 · 南京</h3>
           <p class="memory-copy">在这里，我们第一次见面，小心翼翼地牵起你的手，不会再放开。</p>
-          <p class="travel-order-hint" hidden>先到武汉，再走到郑州。</p>
+          <p class="travel-order-hint" hidden>先到武汉，再走到合肥。</p>
         </div>
       </div>
       <button class="travel-next" type="button" data-go="4" aria-label="下一页，挑一张好运卡" hidden>→</button>
     </section>
 
     <section class="scene" id="surprise" data-scene="4" hidden>
-      <header class="postmark"><span>生日来信</span><span>惊喜</span></header>
-      <h2 tabindex="-1">今天的好运</h2>
-      <div class="ticket-tray" role="group" aria-label="三张生日祝福卡">
+      <header class="postmark"><span>惊喜</span></header>
+      <h2 class="surprise-title" tabindex="-1"><span class="luck-doodle" aria-hidden="true">✦</span> 刮开看看有没有中奖吧 ~ 祝你好运！</h2>
+      <div class="ticket-tray" role="group" aria-label="三张生日好运刮刮卡">
         <article class="scratch-card">
-          <span class="scratch-heading">第一张</span>
-          <div class="scratch-window">
-            <p class="scratch-blessing" aria-hidden="true">愿你想做的事，都能从今天迈出第一步。</p>
-            <canvas width="320" height="260" aria-hidden="true"></canvas>
-            <button class="scratch-keyboard" type="button" aria-label="揭晓第一张祝福">揭晓这张祝福</button>
+          <div class="ticket-inner">
+            <div class="ticket-ornament-top" aria-hidden="true"></div>
+            <div class="ticket-header" aria-hidden="true">
+              <span class="ticket-kicker">IT'S YOUR</span>
+              <svg class="ticket-arc" viewBox="0 0 220 44">
+                <defs><path id="lucky-arc-1" d="M 18 38 Q 110 8 202 38"/></defs>
+                <text><textPath href="#lucky-arc-1" startOffset="50%" text-anchor="middle">LUCKY DAY!</textPath></text>
+              </svg>
+              <span class="ticket-sub">you're already a winner, momo</span>
+            </div>
+            <div class="scratch-window">
+              <p class="scratch-blessing" aria-hidden="true">愿你想做的事，都能从今天迈出第一步。</p>
+              <canvas width="320" height="260" aria-hidden="true"></canvas>
+              <button class="scratch-keyboard" type="button" aria-label="揭晓第一张祝福">揭晓这张祝福</button>
+            </div>
+            <p class="ticket-footer" aria-hidden="true">for the sweetest 19th birthday<br>lucky edition</p>
+            <div class="ticket-ornament-bottom" aria-hidden="true"></div>
           </div>
         </article>
         <article class="scratch-card">
-          <span class="scratch-heading">第二张</span>
-          <div class="scratch-window">
-            <p class="scratch-blessing" aria-hidden="true">愿你每天都能睡个香香软软的好觉</p>
-            <canvas width="320" height="260" aria-hidden="true"></canvas>
-            <button class="scratch-keyboard" type="button" aria-label="揭晓第二张祝福">揭晓这张祝福</button>
+          <div class="ticket-inner">
+            <div class="ticket-ornament-top" aria-hidden="true"></div>
+            <div class="ticket-header" aria-hidden="true">
+              <span class="ticket-kicker">IT'S YOUR</span>
+              <svg class="ticket-arc" viewBox="0 0 220 44">
+                <defs><path id="lucky-arc-2" d="M 18 38 Q 110 8 202 38"/></defs>
+                <text><textPath href="#lucky-arc-2" startOffset="50%" text-anchor="middle">LUCKY DAY!</textPath></text>
+              </svg>
+              <span class="ticket-sub">you're already a winner, momo</span>
+            </div>
+            <div class="scratch-window">
+              <p class="scratch-blessing" aria-hidden="true">愿你每天都能睡个香香软软的好觉</p>
+              <canvas width="320" height="260" aria-hidden="true"></canvas>
+              <button class="scratch-keyboard" type="button" aria-label="揭晓第二张祝福">揭晓这张祝福</button>
+            </div>
+            <p class="ticket-footer" aria-hidden="true">for the sweetest 19th birthday<br>lucky edition</p>
+            <div class="ticket-ornament-bottom" aria-hidden="true"></div>
           </div>
         </article>
         <article class="scratch-card">
-          <span class="scratch-heading">第三张</span>
-          <div class="scratch-window">
-            <p class="scratch-blessing" aria-hidden="true">愿我们新的一岁，多见几面，多拍几张合照。</p>
-            <canvas width="320" height="260" aria-hidden="true"></canvas>
-            <button class="scratch-keyboard" type="button" aria-label="揭晓第三张祝福">揭晓这张祝福</button>
+          <div class="ticket-inner">
+            <div class="ticket-ornament-top" aria-hidden="true"></div>
+            <div class="ticket-header" aria-hidden="true">
+              <span class="ticket-kicker">IT'S YOUR</span>
+              <svg class="ticket-arc" viewBox="0 0 220 44">
+                <defs><path id="lucky-arc-3" d="M 18 38 Q 110 8 202 38"/></defs>
+                <text><textPath href="#lucky-arc-3" startOffset="50%" text-anchor="middle">LUCKY DAY!</textPath></text>
+              </svg>
+              <span class="ticket-sub">you're already a winner, momo</span>
+            </div>
+            <div class="scratch-window">
+              <p class="scratch-blessing" aria-hidden="true">愿我们新的一岁，多见几面，多拍几张合照。</p>
+              <canvas width="320" height="260" aria-hidden="true"></canvas>
+              <button class="scratch-keyboard" type="button" aria-label="揭晓第三张祝福">揭晓这张祝福</button>
+            </div>
+            <p class="ticket-footer" aria-hidden="true">for the sweetest 19th birthday<br>lucky edition</p>
+            <div class="ticket-ornament-bottom" aria-hidden="true"></div>
           </div>
         </article>
       </div>
       <div class="confetti" aria-hidden="true"></div>
-      <p class="hint scratch-message" aria-live="polite">按住并拖动，擦开三张卡片 · 0 / 3</p>
+      <p class="hint scratch-message" aria-live="polite">按住并拖动，擦开三张好运卡 · 0 / 3</p>
       <button class="action scratch-next" type="button" data-go="5" aria-label="下一页，去翻胶卷" hidden>去翻胶卷 →</button>
     </section>
 
     <section class="scene" id="album" data-scene="5" hidden>
-      <header class="postmark"><span>生日来信</span><span>胶卷相册</span></header>
+      <header class="postmark"><span>胶卷相册</span></header>
       <h2>把那天留住</h2>
       <div class="film-assembly">
         <button class="film-spool" type="button" aria-expanded="false" aria-controls="film-strip">
-          <img src="./hand-drawn-film-cartridge.png" width="369" height="589" alt="">
+          <img src="assets/hand-drawn-film-cartridge.png" width="369" height="589" alt="">
           <span class="prop-label">拉开胶卷</span>
         </button>
         <figure class="film" id="film-strip" hidden>
           <div class="film-transport">
             <div class="film-print" role="group" aria-label="胶卷照片">
             <button class="film-frame" data-film-index="0" type="button" aria-pressed="true" aria-label="和你的第一张合照。">
-              <img src="./film-photo-1.jpg" alt="">
+              <img src="assets/film-photo-1.jpg" alt="">
             </button>
             <button class="film-frame" data-film-index="1" type="button" aria-pressed="false" aria-label="面要多吃，面要多见。">
-              <img src="./film-photo-2.jpg" alt="">
+              <img src="assets/film-photo-2.jpg" alt="">
             </button>
             <button class="film-frame" data-film-index="2" type="button" aria-pressed="false" aria-label="为了不让我留遗憾，送给我一张合照。">
-              <img src="./film-photo-3.jpg" alt="">
+              <img src="assets/film-photo-3.jpg" alt="">
             </button>
             <button class="film-frame film-frame-sideways" data-film-index="3" type="button" aria-pressed="false" aria-label="当摩天轮转到最高处。">
-              <img src="./film-photo-4.jpg" alt="">
+              <img src="assets/film-photo-4.jpg" alt="">
             </button>
             </div>
             <div class="film-curl" aria-hidden="true" hidden></div>
@@ -166,29 +320,64 @@
       <button class="action film-next" type="button" data-go="6" hidden>看看最后一个彩蛋</button>
     </section>
 
-    <section class="scene" id="finale" data-scene="6" hidden>
-      <header class="postmark"><span>生日来信</span><span>最后一件事</span></header>
-      <h2>衣柜里有动静</h2>
-      <div class="wardrobe" data-open="false">
-        <div class="wardrobe-interior" aria-hidden="true"></div>
-        <div class="wardrobe-door door-left" aria-hidden="true"></div>
-        <div class="wardrobe-door door-right" aria-hidden="true"></div>
+    <section class="scene finale-scene" id="finale" data-scene="6" hidden>
+      <header class="postmark"><span>最后一件事</span></header>
+      <div class="finale-stage">
+        <div class="room-clock" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="#fbf7ef" stroke="#2d74b8" stroke-width="11"/>
+            <circle cx="60" cy="60" r="46.5" fill="none" stroke="#1e558c44" stroke-width="1.5"/>
+            <g fill="#42362d" font-family="KaiTi, STKaiti, serif" font-size="11.5" font-weight="600" text-anchor="middle" dominant-baseline="central">
+              <text x="60" y="23">12</text><text x="79" y="28">1</text><text x="92" y="42">2</text>
+              <text x="97" y="60">3</text><text x="92" y="79">4</text><text x="79" y="92">5</text>
+              <text x="60" y="97">6</text><text x="41" y="92">7</text><text x="28" y="79">8</text>
+              <text x="23" y="60">9</text><text x="28" y="42">10</text><text x="41" y="28">11</text>
+            </g>
+            <line x1="60" y1="60" x2="73" y2="50" stroke="#362b24" stroke-width="3" stroke-linecap="round"/>
+            <line x1="60" y1="60" x2="78" y2="74" stroke="#362b24" stroke-width="2.2" stroke-linecap="round"/>
+            <line class="clock-second" x1="60" y1="66" x2="60" y2="27" stroke="#c83c3c" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="60" cy="60" r="3" fill="#362b24"/>
+          </svg>
+        </div>
+
+        <img class="room-armchair" src="assets/wardrobe-armchair.webp" width="472" height="560" alt="" aria-hidden="true">
+
+        <div class="wardrobe" data-open="false" role="button" tabindex="0" aria-label="点击打开衣柜">
+          <img class="wardrobe-body" src="assets/wardrobe-cabinet.webp" width="387" height="820" alt="奶油白法式复古木衣柜，柜顶放着一盆小花">
+          <div class="wardrobe-bay">
+            <div class="wardrobe-interior" aria-hidden="true">
+              <span class="wardrobe-rod"></span>
+            </div>
+            <div class="wardrobe-door door-left" aria-hidden="true">
+              <img src="assets/wardrobe-door-left.webp" alt="">
+            </div>
+            <div class="wardrobe-door door-right" aria-hidden="true">
+              <img src="assets/wardrobe-door-right.webp" alt="">
+            </div>
+          </div>
+        </div>
+
+        <div class="finale-copy">
+          <h2 class="finale-whisper">衣柜里好像有动静...<br>起身去看看？</h2>
+          <p class="wardrobe-note" aria-live="polite">点一点衣柜，看看藏着什么。</p>
+          <div class="finale-actions">
+            <button class="action open-wardrobe" type="button" aria-expanded="false" aria-controls="wardrobe-gift" aria-haspopup="dialog">打开衣柜</button>
+            <button class="reveal restart" type="button" data-go="0" hidden>从头再看</button>
+          </div>
+        </div>
       </div>
-      <button class="action open-wardrobe" type="button" aria-expanded="false" aria-controls="wardrobe-gift" aria-haspopup="dialog">打开衣柜</button>
-      <p class="wardrobe-note" aria-live="polite">好像有人在里面等你。</p>
-      <button class="reveal restart" type="button" data-go="0" hidden>从头再看</button>
     </section>
   </main>
   <dialog class="phone-radio" id="phone-radio" aria-labelledby="phone-radio-title">
     <div class="phone-radio-art">
-      <div class="phone-radio-disc"><img src="./phone-photo.jpg" width="959" height="960" alt="和猫咪的合照"></div>
+      <div class="phone-radio-disc"><img src="assets/phone-photo.jpg" width="959" height="960" alt="和猫咪的合照"></div>
       <div class="phone-radio-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
     </div>
     <div class="phone-radio-content">
       <button class="phone-hangup" type="button">挂断</button>
       <h2 id="phone-radio-title">电话那头</h2>
       <p class="phone-radio-note">每次拨打时间或长或短，但总能见到你的模样</p>
-      <audio src="./phone-message.mp3" preload="metadata"></audio>
+      <audio src="assets/phone-message.mp3" preload="metadata"></audio>
       <div class="phone-radio-controls">
         <button class="phone-play" type="button" aria-label="播放录音">播放</button>
         <div class="phone-radio-track">
