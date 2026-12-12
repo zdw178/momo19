@@ -86,7 +86,7 @@ body { margin: 0; background: #1d120f; }
     transform: translateX(-50%);
     border: 1px solid #cab392;
     border-radius: 3px;
-    background: #fffaea url("assets/paper-grain.webp");
+    background: #fffaea url("./paper-grain.webp");
     background-blend-mode: multiply;
     box-shadow: 2px 6px 10px #68473233;
   }
@@ -147,7 +147,7 @@ body { margin: 0; background: #1d120f; }
     border-radius: 3px 7px 7px 3px;
     background:
       linear-gradient(175deg, #554237, #231e1b 48%, #35251e 79%, #5e4430),
-      url("assets/paper-grain.webp");
+      url("./paper-grain.webp");
     background-blend-mode: multiply;
     mask:
       linear-gradient(#000 0 0) center / 100% calc(100% - 30px) no-repeat,
@@ -409,7 +409,7 @@ body { background: #eee3cc; }
 }
 #birthday-mobile .scene {
   background-color: #f4ecdc;
-  background-image: url("assets/paper-grain.webp");
+  background-image: url("./paper-grain.webp");
   background-size: 560px;
   background-blend-mode: multiply;
 }
@@ -423,7 +423,7 @@ body { background: #eee3cc; }
   min-height: calc(100svh - 64px);
   padding: 0;
   background-color: #f4ecdc;
-  background-image: url("assets/paper-grain.webp");
+  background-image: url("./paper-grain.webp");
   background-size: 560px;
   background-blend-mode: multiply;
   color: var(--ink);
@@ -580,7 +580,7 @@ body { background: #eee3cc; }
   min-height: calc(100svh - 64px);
   padding: 0;
   background-color: #f4ecdc;
-  background-image: url("assets/paper-grain.webp");
+  background-image: url("./paper-grain.webp");
   background-size: 560px;
   background-blend-mode: multiply;
   text-align: start;
@@ -650,7 +650,7 @@ body { background: #eee3cc; }
   width: clamp(236px, 24.5vw, 318px);
   min-height: clamp(290px, 34vw, 415px);
   padding: clamp(54px, 6.2vw, 76px) clamp(18px, 2.2vw, 28px) 28px;
-  background: #fff9ee url("assets/paper-grain.webp");
+  background: #fff9ee url("./paper-grain.webp");
   background-blend-mode: multiply;
   border-radius: 2px;
   box-shadow: 4px 10px 24px #5a3d281f;
@@ -838,7 +838,7 @@ body { background: #eee3cc; }
   background-image:
     radial-gradient(circle at 26% 44%, #ffe5ae66 0%, #f6dfba22 32%, transparent 62%),
     radial-gradient(circle at 80% 78%, #e4d1b344 0%, transparent 56%),
-    url("assets/paper-grain.webp");
+    url("./paper-grain.webp");
   background-size: auto, auto, 560px;
   background-blend-mode: normal, normal, multiply;
   padding-top: 56px;
@@ -993,7 +993,7 @@ body { background: #eee3cc; }
       #ccb79836 39px,
       #ccb79836 40px
     ),
-    url("assets/paper-grain.webp"),
+    url("./paper-grain.webp"),
     linear-gradient(170deg, #fffdf7 0%, #fcf4e4 100%);
   background-blend-mode: normal, multiply, normal;
   box-shadow:
@@ -1087,7 +1087,7 @@ body { background: #eee3cc; }
   width: min(100%, 600px);
   height: auto;
   aspect-ratio: 3 / 2;
-  background: #f6eedb url("assets/travel-map.webp") center / 100% 100% no-repeat;
+  background: #f6eedb url("./travel-map.webp") center / 100% 100% no-repeat;
   color: #8c373c;
   border: 1px solid #c9b490;
   box-shadow: 4px 6px 14px #6b523926;
@@ -1201,7 +1201,7 @@ body { background: #eee3cc; }
   align-items: center;
   gap: 18px;
   background:
-    url("assets/paper-grain.webp"),
+    url("./paper-grain.webp"),
     linear-gradient(168deg, #fffdf8 0%, #fbf3e2 100%);
   background-blend-mode: multiply, normal;
   border: 1px solid #d5bfa0;
@@ -1851,7 +1851,7 @@ body { background: #eee3cc; }
   gap: 19px;
   min-height: 280px;
   padding: 26px 16px;
-  background: url("assets/paper-grain.webp"), linear-gradient(145deg, #cd9b69, #a56744);
+  background: url("./paper-grain.webp"), linear-gradient(145deg, #cd9b69, #a56744);
   background-blend-mode: multiply;
 }
 #birthday-mobile .phone-radio-disc {
