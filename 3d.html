@@ -122,30 +122,33 @@
       align-items: center;
       gap: 6px;
       height: 38px;
-      padding: 0 13px;
+      padding: 0 14px;
       border-radius: 999px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      color: var(--text);
+      border: 1px solid rgba(246, 206, 138, 0.28);
+      background: linear-gradient(180deg, rgba(38, 28, 60, 0.72), rgba(18, 13, 32, 0.76));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #fdf6e8;
       font-size: 13px;
       font-weight: 500;
+      letter-spacing: 0.02em;
       cursor: pointer;
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 246, 224, 0.16), 0 6px 18px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(246, 196, 106, 0.5);
-      transform: translateY(-1px);
+      background: linear-gradient(180deg, rgba(56, 40, 82, 0.84), rgba(28, 19, 46, 0.86));
+      border-color: rgba(246, 206, 138, 0.58);
+      box-shadow: inset 0 1px 0 rgba(255, 248, 228, 0.26), 0 8px 22px rgba(246, 196, 106, 0.18);
+      transform: translateY(-1.5px);
     }
 
     .icon-btn.active {
-      background: rgba(246, 196, 106, 0.22);
-      border-color: rgba(246, 196, 106, 0.72);
-      color: #fff4d2;
-      box-shadow: 0 0 18px rgba(246, 196, 106, 0.25);
+      background: linear-gradient(135deg, rgba(246, 196, 106, 0.26), rgba(232, 146, 178, 0.22));
+      border-color: rgba(246, 206, 138, 0.78);
+      color: #fff5d8;
+      box-shadow: inset 0 1px 0 rgba(255, 250, 234, 0.32), 0 0 22px rgba(246, 196, 106, 0.28);
     }
 
     .btn-label {
@@ -333,13 +336,13 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 10px;
-      border-radius: 20px;
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.38);
+      padding: 7px 10px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(34, 24, 54, 0.76), rgba(16, 11, 29, 0.84));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(246, 206, 138, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 246, 224, 0.16), 0 14px 38px rgba(0, 0, 0, 0.46);
       max-width: calc(100vw - 24px);
       overflow-x: auto;
       scrollbar-width: none;
@@ -356,32 +359,36 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      min-width: 62px;
-      padding: 7px 10px;
-      border-radius: 14px;
-      border: 1px solid transparent;
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text);
+      min-width: 64px;
+      padding: 7px 11px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 245, 225, 0.05);
+      background: rgba(255, 248, 236, 0.04);
+      color: #fbf3e4;
       font-size: 11px;
+      letter-spacing: 0.03em;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .dock-btn .emoji {
       font-size: 18px;
       line-height: 1;
+      filter: drop-shadow(0 2px 6px rgba(246, 196, 106, 0.24));
     }
 
     .dock-btn:hover {
-      background: rgba(255, 255, 255, 0.13);
-      border-color: rgba(246, 196, 106, 0.4);
+      background: rgba(246, 206, 138, 0.14);
+      border-color: rgba(246, 206, 138, 0.44);
+      box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.2);
       transform: translateY(-2px);
     }
 
     .dock-btn.active {
-      background: rgba(246, 196, 106, 0.24);
-      border-color: rgba(246, 196, 106, 0.72);
-      color: #fff6dc;
+      background: linear-gradient(135deg, rgba(246, 196, 106, 0.28), rgba(235, 148, 178, 0.22));
+      border-color: rgba(246, 206, 138, 0.78);
+      color: #fff7df;
+      box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.3), 0 4px 16px rgba(246, 196, 106, 0.22);
     }
 
     /* Camera Preview PiP */
@@ -526,9 +533,13 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at 50% 40%, rgba(34, 21, 58, 0.88), rgba(9, 10, 24, 0.96));
-      backdrop-filter: blur(14px);
-      transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), visibility 180ms;
+      background:
+        radial-gradient(ellipse 64% 48% at 50% 42%, rgba(246, 196, 106, 0.13), transparent 64%),
+        radial-gradient(ellipse 52% 40% at 24% 26%, rgba(196, 118, 178, 0.16), transparent 68%),
+        radial-gradient(circle at 50% 44%, rgba(30, 19, 52, 0.76), rgba(8, 7, 20, 0.90));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 220ms;
     }
 
     .welcome-overlay.hidden {
@@ -538,82 +549,162 @@
     }
 
     .welcome-card {
-      width: min(440px, 100%);
-      padding: 32px 26px;
-      border-radius: 26px;
-      background: rgba(24, 22, 46, 0.78);
-      border: 1px solid rgba(255, 225, 165, 0.25);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      position: relative;
+      width: min(444px, 100%);
+      padding: 36px 30px 32px;
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse 90% 55% at 50% 0%, rgba(246, 196, 106, 0.13), transparent 65%),
+        linear-gradient(164deg, rgba(32, 22, 54, 0.88) 0%, rgba(15, 11, 30, 0.95) 100%);
+      border: 1px solid rgba(246, 206, 138, 0.34);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 248, 228, 0.22),
+        0 28px 80px rgba(0, 0, 0, 0.62),
+        0 0 60px rgba(246, 196, 106, 0.10);
       text-align: center;
+      overflow: hidden;
+    }
+
+    .welcome-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(246, 206, 138, 0.14);
+      pointer-events: none;
+    }
+
+    .welcome-crest {
+      width: 48px;
+      height: 30px;
+      margin: 0 auto 10px;
+      display: block;
+      filter: drop-shadow(0 0 10px rgba(246, 196, 106, 0.45));
     }
 
     .welcome-badge {
-      display: inline-block;
-      padding: 5px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 15px;
       border-radius: 999px;
-      background: rgba(246, 196, 106, 0.16);
-      border: 1px solid rgba(246, 196, 106, 0.42);
-      color: #ffe2a3;
-      font-size: 12px;
+      background: rgba(246, 196, 106, 0.12);
+      border: 1px solid rgba(246, 206, 138, 0.38);
+      color: #f7dba0;
+      font-family: var(--serif);
+      font-size: 13px;
+      letter-spacing: 0.12em;
       margin-bottom: 14px;
     }
 
     .welcome-card h1 {
-      font-family: 'Noto Serif SC', serif;
-      font-size: clamp(24px, 5vw, 32px);
-      margin-bottom: 10px;
-      background: linear-gradient(120deg, #fff8e2, #f6c46a, #ff99c2);
+      font-family: var(--serif);
+      font-size: clamp(26px, 5.2vw, 34px);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-bottom: 12px;
+      background: linear-gradient(125deg, #fffaf0 0%, #f8d688 52%, #f4a8c4 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 16px rgba(246, 196, 106, 0.18));
+    }
+
+    .welcome-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 14px;
+      width: 168px;
+      color: rgba(246, 206, 138, 0.72);
+      font-size: 10px;
+    }
+
+    .welcome-divider::before,
+    .welcome-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(246, 206, 138, 0.55), transparent);
     }
 
     .welcome-card p {
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--text-muted);
-      margin-bottom: 22px;
+      font-size: 13.5px;
+      line-height: 1.8;
+      letter-spacing: 0.03em;
+      color: rgba(251, 243, 228, 0.78);
+      margin-bottom: 24px;
     }
 
     .welcome-actions {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .primary-cta {
+      position: relative;
+      overflow: hidden;
       width: 100%;
-      padding: 13px 20px;
-      border-radius: 14px;
-      border: none;
-      background: linear-gradient(135deg, #f6c46a 0%, #f59e6c 55%, #ff7eb3 100%);
-      color: #1c1026;
-      font-size: 15px;
+      padding: 13.5px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 245, 214, 0.55);
+      background: linear-gradient(135deg, #fbe4a8 0%, #e7b560 48%, #d99174 100%);
+      color: #24131f;
+      font-size: 14.5px;
       font-weight: 700;
+      letter-spacing: 0.06em;
       cursor: pointer;
-      box-shadow: 0 10px 28px rgba(246, 196, 106, 0.32);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 253, 245, 0.75),
+        0 10px 28px rgba(235, 178, 96, 0.30);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .primary-cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.38) 48%, transparent 72%);
+      transform: translateX(-115%);
+      animation: ctaSheen 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes ctaSheen {
+      0%, 62% { transform: translateX(-115%); }
+      100% { transform: translateX(115%); }
     }
 
     .primary-cta:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(246, 196, 106, 0.44);
+      filter: brightness(1.04);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 253, 245, 0.85),
+        0 14px 34px rgba(235, 178, 96, 0.42);
     }
 
     .secondary-cta {
       width: 100%;
-      padding: 11px 18px;
-      border-radius: 14px;
-      border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 206, 138, 0.30);
+      background: rgba(255, 248, 236, 0.055);
+      color: #f7ecda;
       font-size: 13px;
       font-weight: 500;
+      letter-spacing: 0.04em;
       cursor: pointer;
-      transition: background 0.18s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 248, 228, 0.12);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
 
     .secondary-cta:hover {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(246, 206, 138, 0.13);
+      border-color: rgba(246, 206, 138, 0.56);
+      transform: translateY(-1px);
     }
 
     /* Photo Lightbox Modal */
@@ -642,65 +733,211 @@
     }
 
     #lightbox-modal {
-      background: radial-gradient(ellipse at center, var(--photo-glow, #2a1836) 0%, rgba(8, 9, 20, 0.92) 76%);
+      background: radial-gradient(ellipse at center, var(--photo-glow, #2a1836) 0%, rgba(8, 9, 20, 0.93) 76%);
+    }
+
+    /* Enchanted Winged Book-Sprite Stage & Ribbon (Photo #6 Easter Egg Only) */
+    .book-sprite-stage {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 5;
+    }
+
+    .book-page-bloom {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 248, 214, 0.92) 0%, rgba(246, 196, 106, 0.45) 45%, rgba(246, 196, 106, 0) 74%);
+      transform: translate(-50%, -50%) scale(0.2);
+      filter: blur(2px);
+    }
+
+    .flying-book-sprite {
+      position: absolute;
+      width: 56px;
+      height: 44px;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 0 12px rgba(255, 224, 140, 0.88));
+    }
+
+    .flying-book-sprite svg,
+    .bookmark-sprite-crest svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .sprite-wing-l {
+      transform-origin: 28px 22px;
+      animation: spriteWingL 0.42s ease-in-out infinite alternate;
+    }
+
+    .sprite-wing-r {
+      transform-origin: 28px 22px;
+      animation: spriteWingR 0.42s ease-in-out infinite alternate;
+    }
+
+    @keyframes spriteWingL {
+      0% { transform: rotate(-16deg) scaleX(0.95); opacity: 0.85; }
+      100% { transform: rotate(18deg) scaleX(0.68); opacity: 1; }
+    }
+
+    @keyframes spriteWingR {
+      0% { transform: rotate(16deg) scaleX(0.95); opacity: 0.85; }
+      100% { transform: rotate(-18deg) scaleX(0.68); opacity: 1; }
+    }
+
+    .sprite-sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffef5 0%, #f8d483 55%, rgba(248, 212, 131, 0) 100%);
+      box-shadow: 0 0 8px rgba(255, 224, 146, 0.9);
+      transform: translate(-50%, -50%);
     }
 
     .photo-bookmark {
       position: relative;
-      width: min(88%, 340px);
-      margin: -28px auto 0;
-      padding: 12px 16px 16px;
-      color: #fff2d8;
-      background: #6e1e36;
-      border: 1px solid #c99868;
-      border-radius: 4px 4px 12px 12px;
-      box-shadow: 0 8px 18px rgba(55, 17, 31, 0.28);
-      font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'Microsoft YaHei', serif;
+      width: min(86%, 326px);
+      margin: -34px auto 2px;
+      padding: 20px 22px 17px;
+      color: #fff6e4;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(246, 196, 106, 0.18), transparent 68%),
+        linear-gradient(155deg, rgba(48, 24, 48, 0.93) 0%, rgba(25, 14, 34, 0.96) 100%);
+      border: 1px solid rgba(235, 194, 122, 0.56);
+      border-radius: 18px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 246, 220, 0.24),
+        0 14px 32px rgba(24, 10, 28, 0.38),
+        0 0 26px rgba(246, 196, 106, 0.20);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       text-align: center;
+      z-index: 3;
+    }
+
+    .photo-bookmark::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 13px;
+      border: 1px solid rgba(246, 206, 138, 0.22);
+      pointer-events: none;
+    }
+
+    .photo-bookmark.is-settled {
+      animation: bookmarkGlowPulse 3.6s ease-in-out infinite;
+    }
+
+    @keyframes bookmarkGlowPulse {
+      0%, 100% {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 246, 220, 0.24),
+          0 14px 32px rgba(24, 10, 28, 0.36),
+          0 0 22px rgba(246, 196, 106, 0.18);
+      }
+      50% {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 248, 228, 0.34),
+          0 16px 36px rgba(24, 10, 28, 0.42),
+          0 0 34px rgba(246, 196, 106, 0.34);
+      }
     }
 
     .photo-bookmark.waiting-for-photo {
       visibility: hidden;
     }
 
-    .photo-bookmark-copy,
-    .photo-bookmark-lead,
-    .photo-bookmark strong {
+    .bookmark-sprite-crest {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      width: 48px;
+      height: 36px;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 0 10px rgba(255, 222, 138, 0.85));
+      animation: spriteHover 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spriteHover {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-4px); }
+    }
+
+    .photo-bookmark-copy {
       display: block;
+      position: relative;
+      z-index: 1;
     }
 
     .photo-bookmark-lead {
-      font-size: 18px;
-      line-height: 1.35;
-      letter-spacing: 0.18em;
-      color: #f4d1ae;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: "STKaiti", "Kaiti SC", KaiTi, "BiauKai", "Noto Serif SC", serif;
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0.38em;
+      padding-left: 0.38em;
+      color: #f3d29b;
+      margin-bottom: 5px;
+    }
+
+    .photo-bookmark-lead::before,
+    .photo-bookmark-lead::after {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(243, 210, 155, 0.7), transparent);
     }
 
     .photo-bookmark strong {
-      font-size: clamp(24px, 7.6vw, 34px);
-      line-height: 1.25;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      display: block;
+      font-family: "STXingkai", "STKaiti", "Kaiti SC", KaiTi, "BiauKai", "Noto Serif SC", serif;
+      font-size: clamp(27px, 6.8vw, 35px);
+      line-height: 1.28;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      padding-left: 0.24em;
+      background: linear-gradient(120deg, #fffdf6 0%, #fce1a6 48%, #f8c4d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(246, 196, 106, 0.32));
+    }
+
+    .photo-bookmark .bm-char {
+      display: inline-block;
     }
 
     .lightbox-card:has(.photo-bookmark:not([hidden])) .lightbox-img-wrap {
-      max-height: min(64svh, calc(100svh - 285px));
+      max-height: min(62svh, calc(100svh - 296px));
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #lightbox-modal, #lightbox-modal .lightbox-card, .welcome-overlay {
+      #lightbox-modal, #lightbox-modal .lightbox-card, .welcome-overlay,
+      .primary-cta::after, .sprite-wing-l, .sprite-wing-r, .bookmark-sprite-crest, .photo-bookmark.is-settled {
         transition: none;
+        animation: none;
       }
     }
 
     .lightbox-card {
       position: relative;
       width: min(460px, 94vw);
-      background: #fdfbf7;
-      color: #262030;
-      border-radius: 18px;
-      padding: 16px 16px 20px;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      background: linear-gradient(180deg, #fffdf8 0%, #f6efe2 100%);
+      color: #2b2130;
+      border: 1px solid rgba(224, 198, 154, 0.55);
+      border-radius: 22px;
+      padding: 14px 14px 18px;
+      box-shadow: 0 30px 84px rgba(0, 0, 0, 0.68), 0 0 40px rgba(246, 196, 106, 0.10);
       transform: scale(0.92);
       transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.2, 1.05);
     }
@@ -713,10 +950,11 @@
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 5;
-      max-height: min(64svh, calc(100svh - 230px));
-      border-radius: 10px;
+      max-height: min(64svh, calc(100svh - 236px));
+      border-radius: 14px;
       overflow: hidden;
-      background: #1a1626;
+      background: #171322;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
 
     .lightbox-img-wrap img {
@@ -727,23 +965,26 @@
     }
 
     .lightbox-meta {
-      margin-top: 14px;
+      margin-top: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      padding: 0 4px;
     }
 
     .lightbox-caption {
-      font-family: 'Noto Serif SC', serif;
-      font-size: 16px;
+      font-family: var(--serif);
+      font-size: 16.5px;
       font-weight: 700;
-      color: #251d33;
+      letter-spacing: 0.06em;
+      color: #3a2431;
     }
 
     .lightbox-date {
-      font-size: 12px;
-      color: #7c728c;
+      font-family: var(--serif);
+      font-size: 13px;
+      color: #856b76;
       margin-top: 2px;
     }
 
@@ -752,65 +993,81 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .photo-ring-hint {
       flex-basis: 100%;
       margin: 0;
-      color: #685b73;
-      font-size: 13px;
+      color: #7c6876;
+      font-size: 12.5px;
       line-height: 1.45;
       text-align: center;
     }
 
     .photo-ring-controls .lb-btn[aria-pressed="true"] {
-      background: #f5e5c4;
-      border-color: #b78a4d;
+      background: linear-gradient(135deg, #f8e5bf 0%, #eed09b 100%);
+      border-color: #c2914b;
+      color: #532634;
+      box-shadow: 0 3px 10px rgba(194, 145, 75, 0.22);
     }
 
     .lightbox-nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid #ece6dc;
+      margin-top: 13px;
+      padding-top: 11px;
+      border-top: 1px solid rgba(214, 194, 162, 0.45);
       gap: 8px;
     }
 
     .lb-btn {
-      padding: 7px 12px;
-      border-radius: 10px;
-      border: 1px solid #dfd7cc;
-      background: #fff;
-      color: #362c47;
-      font-size: 12px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid #dfd0b8;
+      background: rgba(255, 253, 248, 0.92);
+      color: #4a3442;
+      font-size: 12.5px;
       font-weight: 600;
+      letter-spacing: 0.03em;
       cursor: pointer;
-      transition: background 0.16s ease;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
     }
 
     .lb-btn:hover {
-      background: #f5efe6;
+      background: #f9efdd;
+      border-color: #c8a268;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(138, 102, 54, 0.12);
     }
 
     .lb-close {
       position: absolute;
-      top: -14px;
-      right: -14px;
+      top: 10px;
+      right: 10px;
+      z-index: 6;
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: #1b172b;
-      color: #fff;
-      font-size: 18px;
+      border: 1px solid rgba(246, 206, 138, 0.42);
+      background: rgba(20, 14, 34, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fff6e6;
+      font-size: 15px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+      transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .lb-close:hover {
+      background: rgba(42, 24, 58, 0.94);
+      border-color: rgba(246, 206, 138, 0.75);
+      transform: scale(1.06);
     }
 
     /* Settings / Customize Modal */
@@ -1082,9 +1339,22 @@
   <!-- Welcome Overlay -->
   <div class="welcome-overlay" id="welcome-overlay">
     <div class="welcome-card">
+      <svg class="welcome-crest" viewBox="0 0 64 40" fill="none" aria-hidden="true">
+        <path d="M35.5 7.5C29.8 8.3 25.5 13.2 25.5 19.1C25.5 25.6 30.8 30.8 37.3 30.8C40.1 30.8 42.7 29.8 44.7 28.1C41.8 28.9 38.6 28.2 36.2 25.9C32.4 22.3 32.1 16.3 35.5 12.2C36.7 10.7 38.2 9.6 39.9 8.9C38.5 8.1 37 7.6 35.5 7.5Z" fill="url(#crestGold)"/>
+        <path d="M16 14L17.4 17.6L21 19L17.4 20.4L16 24L14.6 20.4L11 19L14.6 17.6L16 14Z" fill="#fde5a8"/>
+        <path d="M49 11L50 13.5L52.5 14.5L50 15.5L49 18L48 15.5L45.5 14.5L48 13.5L49 11Z" fill="#f7bdd4"/>
+        <defs>
+          <linearGradient id="crestGold" x1="25" y1="7" x2="45" y2="31" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#fff8e0"/>
+            <stop offset="0.55" stop-color="#f6c96c"/>
+            <stop offset="1" stop-color="#e39d72"/>
+          </linearGradient>
+        </defs>
+      </svg>
       <div class="welcome-badge">✦ 献给陌陌的 19 岁星夜</div>
       <h1>点亮你的许愿星空</h1>
-      <p>三层奶油烛光、环绕的 27 帧珍藏回忆与温暖八音盒旋律。支持摄像头手势互动，也可以直接用鼠标或触屏畅玩。</p>
+      <div class="welcome-divider" aria-hidden="true">✦</div>
+      <p>三层法式烛光、27 帧珍藏回忆与温暖八音盒旋律。<br />支持摄像头手势互动，也可直接用鼠标或触屏畅玩。</p>
       <div class="welcome-actions">
         <button class="primary-cta" id="btn-start-full">🕯️ 点亮蛋糕 · 开启音乐与手势</button>
         <button class="secondary-cta" id="btn-start-simple">🎵 仅开启音乐（鼠标 / 触屏畅玩）</button>
@@ -1095,11 +1365,46 @@
   <!-- Photo Lightbox Modal -->
   <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="放大查看照片">
     <div class="lightbox-card">
+      <div class="book-sprite-stage" id="book-sprite-stage" aria-hidden="true"></div>
       <button class="lb-close" id="btn-close-lightbox" aria-label="关闭大图">✕</button>
       <div class="lightbox-img-wrap">
         <img id="lightbox-img" src="" alt="回忆照片" />
       </div>
-      <p id="photo-bookmark" class="photo-bookmark" hidden><span class="photo-bookmark-copy"><span class="photo-bookmark-lead">我们会</span><strong>永远在一起</strong></span></p>
+      <div id="photo-bookmark" class="photo-bookmark" hidden>
+        <span class="bookmark-sprite-crest" aria-hidden="true">
+          <svg viewBox="0 0 56 44" fill="none">
+            <g class="sprite-wing-l">
+              <path d="M27 22C21 10 8 7 4 15C2 20 8 25 17 24C11 26 8 32 13 35C18 37 24 31 27 24Z" fill="url(#wingGlowL)" stroke="#ffe9b5" stroke-width="0.9"/>
+            </g>
+            <g class="sprite-wing-r">
+              <path d="M29 22C35 10 48 7 52 15C54 20 48 25 39 24C45 26 48 32 43 35C38 37 32 31 29 24Z" fill="url(#wingGlowR)" stroke="#ffe9b5" stroke-width="0.9"/>
+            </g>
+            <circle cx="28" cy="22" r="7.5" fill="url(#spriteAura)"/>
+            <path d="M28 13.5L29.9 19.6L36 21.5L29.9 23.4L28 29.5L26.1 23.4L20 21.5L26.1 19.6L28 13.5Z" fill="#fffdf4"/>
+            <defs>
+              <radialGradient id="spriteAura" cx="0.5" cy="0.5" r="0.5">
+                <stop stop-color="#fffef5"/>
+                <stop offset="0.5" stop-color="#f8d27a" stop-opacity="0.75"/>
+                <stop offset="1" stop-color="#f8d27a" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="wingGlowL" x1="4" y1="10" x2="27" y2="33" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fff6db" stop-opacity="0.82"/>
+                <stop offset="0.6" stop-color="#f7c873" stop-opacity="0.48"/>
+                <stop offset="1" stop-color="#f4a8c4" stop-opacity="0.32"/>
+              </linearGradient>
+              <linearGradient id="wingGlowR" x1="52" y1="10" x2="29" y2="33" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fff6db" stop-opacity="0.82"/>
+                <stop offset="0.6" stop-color="#f7c873" stop-opacity="0.48"/>
+                <stop offset="1" stop-color="#f4a8c4" stop-opacity="0.32"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="photo-bookmark-copy">
+          <span class="photo-bookmark-lead">我们会</span>
+          <strong><span class="bm-char">永</span><span class="bm-char">远</span><span class="bm-char">在</span><span class="bm-char">一</span><span class="bm-char">起</span></strong>
+        </span>
+      </div>
       <div class="lightbox-meta">
         <div>
           <div class="lightbox-caption" id="lightbox-caption">美好瞬间</div>
@@ -2874,52 +3179,183 @@
         return bestIdx;
       }
 
+      const bookSpriteStage = document.getElementById('book-sprite-stage');
+      const bookmarkLead = photoBookmark.querySelector('.photo-bookmark-lead');
+      const bookmarkChars = Array.from(photoBookmark.querySelectorAll('.bm-char'));
+      const bookmarkSpriteCrest = photoBookmark.querySelector('.bookmark-sprite-crest');
+      let spriteAnimations = [];
+      let spriteTimers = [];
+
       function cancelBookmarkReveal() {
         bookmarkRevealVersion += 1;
         bookmarkFlight?.cancel();
         bookmarkLettering?.cancel();
-        photoBookmark.classList.remove('waiting-for-photo');
+        spriteAnimations.forEach((a) => a.cancel());
+        spriteAnimations = [];
+        spriteTimers.forEach((id) => clearTimeout(id));
+        spriteTimers = [];
+        if (bookSpriteStage) bookSpriteStage.innerHTML = '';
+        photoBookmark.classList.remove('waiting-for-photo', 'is-settled');
+        if (bookmarkSpriteCrest) bookmarkSpriteCrest.style.opacity = '';
+      }
+
+      function createFlyingSpriteElement() {
+        const el = document.createElement('div');
+        el.className = 'flying-book-sprite';
+        el.innerHTML = bookmarkSpriteCrest ? bookmarkSpriteCrest.innerHTML : '';
+        return el;
       }
 
       async function revealBookstoreBookmark(wasOpen) {
         cancelBookmarkReveal();
-        if (reducedMotion.matches) return;
+        if (reducedMotion.matches) {
+          photoBookmark.classList.add('is-settled');
+          return;
+        }
         const version = bookmarkRevealVersion;
         photoBookmark.classList.add('waiting-for-photo');
         try {
           await lightboxImg.decode();
         } catch {
-          if (version === bookmarkRevealVersion) photoBookmark.classList.remove('waiting-for-photo');
+          if (version === bookmarkRevealVersion) {
+            photoBookmark.classList.remove('waiting-for-photo');
+            photoBookmark.classList.add('is-settled');
+          }
           return;
         }
         if (version !== bookmarkRevealVersion) return;
 
-        // Convert the book's location in the source photo to its position inside the fitted image.
+        // Open book pages position inside the fitted bookstore photo
         const boxWidth = lightboxImg.clientWidth;
         const boxHeight = lightboxImg.clientHeight;
         const fit = Math.min(boxWidth / lightboxImg.naturalWidth, boxHeight / lightboxImg.naturalHeight);
         const imageWidth = lightboxImg.naturalWidth * fit;
         const imageHeight = lightboxImg.naturalHeight * fit;
-        const bookX = lightboxImageWrap.offsetLeft + (boxWidth - imageWidth) / 2 + imageWidth * 0.51;
-        const bookY = lightboxImageWrap.offsetTop + (boxHeight - imageHeight) / 2 + imageHeight * 0.62;
-        const x = bookX - (photoBookmark.offsetLeft + photoBookmark.offsetWidth / 2);
-        const y = bookY - (photoBookmark.offsetTop + photoBookmark.offsetHeight / 2);
-        const delay = wasOpen ? 270 : 390;
-        const flightDuration = 1550;
+        const bookX = lightboxImageWrap.offsetLeft + (boxWidth - imageWidth) / 2 + imageWidth * 0.44;
+        const bookY = lightboxImageWrap.offsetTop + (boxHeight - imageHeight) / 2 + imageHeight * 0.55;
+        const restX = photoBookmark.offsetLeft + photoBookmark.offsetWidth / 2;
+        const restY = photoBookmark.offsetTop - 2;
 
+        const delay = wasOpen ? 200 : 300;
+        const flightDuration = 1320;
+
+        // 1. Warm golden page-awakening light bloom over the open book
+        const bloom = document.createElement('div');
+        bloom.className = 'book-page-bloom';
+        bloom.style.left = `${bookX}px`;
+        bloom.style.top = `${bookY}px`;
+        bookSpriteStage.appendChild(bloom);
+        spriteAnimations.push(
+          bloom.animate([
+            { transform: 'translate(-50%, -50%) scale(0.15)', opacity: 0 },
+            { transform: 'translate(-50%, -50%) scale(1.25)', opacity: 0.92, offset: 0.36 },
+            { transform: 'translate(-50%, -50%) scale(1.85)', opacity: 0 }
+          ], { duration: 920, delay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' })
+        );
+
+        // 2. Luminous winged book sprite lifts out of the book along a graceful S-curve
+        const sprite = createFlyingSpriteElement();
+        sprite.style.left = '0px';
+        sprite.style.top = '0px';
+        bookSpriteStage.appendChild(sprite);
+
+        const waypoints = [
+          { x: bookX, y: bookY, rot: -18, scale: 0.28, opacity: 0, offset: 0 },
+          { x: bookX - 38, y: bookY - 58, rot: -12, scale: 1.08, opacity: 1, offset: 0.26 },
+          { x: (bookX + restX) * 0.5 + 48, y: bookY - 74, rot: 14, scale: 1.15, opacity: 1, offset: 0.56 },
+          { x: restX + 14, y: restY - 22, rot: 5, scale: 1.0, opacity: 1, offset: 0.84 },
+          { x: restX, y: restY, rot: 0, scale: 0.9, opacity: 0, offset: 1 }
+        ];
+        spriteAnimations.push(
+          sprite.animate(
+            waypoints.map((w) => ({
+              transform: `translate(${w.x}px, ${w.y}px) translate(-50%, -50%) rotate(${w.rot}deg) scale(${w.scale})`,
+              opacity: w.opacity,
+              offset: w.offset
+            })),
+            { duration: flightDuration, delay: delay + 60, easing: 'cubic-bezier(0.32, 0.08, 0.24, 1)', fill: 'both' }
+          )
+        );
+
+        // Shed glittering golden fairy-dust motes along the sprite's flight arc
+        const dustPoints = [
+          [0.08, bookX - 10, bookY - 18],
+          [0.18, bookX - 28, bookY - 44],
+          [0.28, bookX - 36, bookY - 60],
+          [0.38, bookX - 8, bookY - 72],
+          [0.48, (bookX + restX) * 0.5 + 24, bookY - 76],
+          [0.58, (bookX + restX) * 0.5 + 46, bookY - 68],
+          [0.68, restX + 34, (bookY + restY) * 0.5 - 12],
+          [0.78, restX + 18, restY - 24],
+          [0.88, restX + 4, restY - 8],
+          [0.94, restX - 12, restY + 2]
+        ];
+        dustPoints.forEach(([tFrac, px, py], idx) => {
+          const timerId = setTimeout(() => {
+            if (version !== bookmarkRevealVersion) return;
+            const mote = document.createElement('span');
+            mote.className = 'sprite-sparkle';
+            const size = 5 + (idx % 3) * 2.5;
+            mote.style.width = `${size}px`;
+            mote.style.height = `${size}px`;
+            mote.style.left = `${px}px`;
+            mote.style.top = `${py}px`;
+            bookSpriteStage.appendChild(mote);
+            const driftX = (idx % 2 === 0 ? 1 : -1) * (8 + (idx % 4) * 4);
+            const driftY = -(14 + (idx % 3) * 8);
+            const anim = mote.animate([
+              { transform: 'translate(-50%, -50%) scale(0.3)', opacity: 0 },
+              { transform: `translate(calc(-50% + ${driftX * 0.4}px), calc(-50% + ${driftY * 0.4}px)) scale(1.1)`, opacity: 0.95, offset: 0.3 },
+              { transform: `translate(calc(-50% + ${driftX}px), calc(-50% + ${driftY}px)) scale(0.15)`, opacity: 0 }
+            ], { duration: 860, easing: 'ease-out', fill: 'forwards' });
+            spriteAnimations.push(anim);
+            anim.onfinish = () => mote.remove();
+          }, delay + 60 + Math.round(flightDuration * tFrac));
+          spriteTimers.push(timerId);
+        });
+
+        // 3. Soft silk-velvet ribbon unfurls cleanly as the sprite lands
+        const cardDelay = delay + Math.round(flightDuration * 0.72);
         photoBookmark.classList.remove('waiting-for-photo');
-        bookmarkFlight = photoBookmark.animate([
-          { transform: `translate(${x}px, ${y}px) rotate(-26deg) scale(.04, .08)`, backgroundColor: '#efd098', opacity: 0, offset: 0 },
-          { transform: `translate(${x - 12}px, ${y - 31}px) rotate(-26deg) scale(.09, .44)`, backgroundColor: '#efd098', opacity: 1, offset: 0.24 },
-          { transform: `translate(${x - 42}px, ${y - 65}px) rotate(19deg) scale(.11, .57)`, backgroundColor: '#a54456', opacity: 1, offset: 0.49 },
-          { transform: `translate(${x * 0.34 - 16}px, ${y * 0.3 - 12}px) rotate(8deg) scale(.68, .87)`, backgroundColor: '#6e1e36', opacity: 1, offset: 0.76 },
-          { transform: 'translate(0, 0) rotate(0) scale(1)', backgroundColor: '#6e1e36', opacity: 1, offset: 1 }
-        ], { duration: flightDuration, delay, easing: 'cubic-bezier(.3, .2, .5, 1)', fill: 'backwards' });
+        if (bookmarkSpriteCrest) {
+          spriteAnimations.push(
+            bookmarkSpriteCrest.animate([
+              { opacity: 0, transform: 'translateX(-50%) scale(0.6)' },
+              { opacity: 1, transform: 'translateX(-50%) scale(1)' }
+            ], { duration: 360, delay: delay + flightDuration - 160, easing: 'ease-out', fill: 'backwards' })
+          );
+        }
 
-        bookmarkLettering = bookmarkCopy.animate([
-          { transform: 'translateY(8px)', opacity: 0 },
-          { transform: 'translateY(0)', opacity: 1 }
-        ], { duration: 300, delay: delay + flightDuration, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' });
+        bookmarkFlight = photoBookmark.animate([
+          { transform: 'translateY(-16px) scale(0.88)', opacity: 0, filter: 'blur(6px)' },
+          { transform: 'translateY(2px) scale(1.01)', opacity: 1, filter: 'blur(0px)', offset: 0.75 },
+          { transform: 'translateY(0) scale(1)', opacity: 1, filter: 'blur(0px)' }
+        ], { duration: 640, delay: cardDelay, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
+
+        // 4. Poetic misty ink-fade calligraphy reveal ("我们会" -> "永 远 在 一 起")
+        if (bookmarkLead) {
+          bookmarkLettering = bookmarkLead.animate([
+            { transform: 'translateY(6px)', opacity: 0, filter: 'blur(4px)' },
+            { transform: 'translateY(0)', opacity: 1, filter: 'blur(0px)' }
+          ], { duration: 480, delay: cardDelay + 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
+        }
+
+        bookmarkChars.forEach((ch, idx) => {
+          spriteAnimations.push(
+            ch.animate([
+              { transform: 'translateY(9px) scale(0.92)', opacity: 0, filter: 'blur(6px)' },
+              { transform: 'translateY(0) scale(1)', opacity: 1, filter: 'blur(0px)' }
+            ], { duration: 520, delay: cardDelay + 420 + idx * 95, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' })
+          );
+        });
+
+        const settleTimer = setTimeout(() => {
+          if (version !== bookmarkRevealVersion) return;
+          photoBookmark.classList.add('is-settled');
+          sprite.remove();
+          bloom.remove();
+        }, delay + flightDuration + 900);
+        spriteTimers.push(settleTimer);
       }
 
       function openLightbox(index, greeting = '') {
