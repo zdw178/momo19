@@ -943,35 +943,56 @@ body { background: #eee3cc; }
 #birthday-mobile .birthday-wish {
   width: min(1360px, 100%);
   height: min(940px, 100dvh);
-  max-width: calc(100% - 24px);
-  max-height: calc(100dvh - 24px);
+  max-width: calc(100% - 20px);
+  max-height: calc(100dvh - 20px);
   margin: auto;
   padding: 0;
-  border: 1px solid #8e6e76;
-  border-radius: 16px;
-  background: #1f1535;
+  border: 1px solid #d9b07c55;
+  border-radius: 18px;
+  background: #120d21;
+  box-shadow: 0 28px 80px #070412b8, 0 0 0 1px #f6c46a1c;
   overflow: hidden;
 }
 #birthday-mobile .birthday-wish[open] {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
 }
-#birthday-mobile .birthday-wish::backdrop { background: #251825cb; }
+#birthday-mobile .birthday-wish::backdrop {
+  background: radial-gradient(circle at 50% 45%, #241634d6, #0b0816e8);
+  backdrop-filter: blur(6px);
+}
 #birthday-mobile .birthday-wish-bar {
   display: flex;
-  justify-content: flex-end;
-  padding: 6px 12px;
-  background: #241831;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 14px;
+  background: linear-gradient(90deg, #161028, #1e1330 55%, #161028);
+  border-bottom: 1px solid #f6c46a24;
+}
+#birthday-mobile .birthday-wish-bar::before {
+  content: "✦ 陌陌的 19 岁许愿星空";
+  color: #f3d6a4d9;
+  font-family: KaiTi, "STKaiti", "Kaiti SC", serif;
+  font-size: 15px;
+  letter-spacing: .12em;
 }
 #birthday-mobile .close-wish {
-  min-height: 44px;
+  min-height: 36px;
   padding: 0 16px;
-  border: 1px solid #9f7d80;
+  border: 1px solid #e2bc8466;
   border-radius: 999px;
-  color: #fff4e5;
-  background: #3f2945;
+  color: #fff3da;
+  background: #ffffff10;
+  font-family: KaiTi, "STKaiti", "Kaiti SC", serif;
+  font-size: 15px;
+  letter-spacing: .08em;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
 }
-#birthday-mobile .close-wish:hover { background: #59364e; }
+#birthday-mobile .close-wish:hover {
+  background: #f6c46a29;
+  border-color: #f6c46aa8;
+  transform: translateY(-1px);
+}
 #birthday-mobile .birthday-wish iframe {
   display: block;
   width: 100%;
